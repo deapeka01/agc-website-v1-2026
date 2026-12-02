@@ -1,6 +1,8 @@
 # AGC website
 
-Website for the Albanian Gaming Community (AGC).
+Website for the Albanian Gaming Community (AGC), a grassroots community started in 2023 that brings together players, developers, artists, and aspiring creators to learn, make games, and grow the games scene in Albania. The design uses pixel art inspired by traditional Albanian qilim (rug) patterns and a few game-like touches, and the site presents AGC's programs: Game Jam Albania, GameON: From Players to Creators, and Community that Matters by One.
+
+**Live demo:** https://deapeka01.github.io/agc-website-v1-2026/
 
 ## Status
 

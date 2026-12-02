@@ -8,7 +8,16 @@ Website for the Albanian Gaming Community (AGC), a grassroots community started 
 
 MVP prototype for team review. It is a single static page (`index.html`) with no build step and no backend yet. Open it in a browser or serve the folder with any static host.
 
-## What's in the prototype
+## What's in the prototype (v2, "We weave it together")
+
+- Pixel-art Tirana hero scene (Pyramid, clock tower, Dajti, painted facades) that turns to night in dark mode
+- Community qilim: one pixel per member, coloured by class, with hover names and a filter
+- Programs as game cartridges; program pages styled like the back of a game box (specs, how to play, achievements)
+- Game Jam page: edition level select, game shelf with itch.io links, player quotes
+- Event photos shown as pixel art that turns to full colour on hover
+- Ticket-style events with countdowns, credits roll in the footer, pixel page transitions, optional 8-bit sounds
+
+### Earlier v1 features
 
 - Homepage: hero, Coming Up (with countdowns), short About, program cards, Get Involved form, footer
 - About page

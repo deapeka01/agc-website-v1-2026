@@ -3,192 +3,281 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AGC Website MVP</title>
+<title>Albanian Gaming Community</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Space+Grotesk:wght@400;500;700&family=Silkscreen&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Space+Grotesk:wght@400;500;700&family=Silkscreen&display=swap" rel="stylesheet">
 <style>
-/* VOICE occasion: a community site that plays like a game, bright but tidy
-   IDEA an Albanian qilim woven on a pixel grid, read like a game's level map
-   PICTURE a large pixel qilim emblem that weaves itself in and reacts to the cursor
-   COLOUR AGC logo: cobalt dominant, cyan support, lime as the rare power-up; white by day, deep cobalt-navy at night
-   TYPE Unbounded display + Space Grotesk text, Silkscreen only for tiny game badges
-   LAYOUT hero text left with emblem right on laptop; phone stacks title, emblem, buttons */
+/* VOICE occasion: a grassroots games community, warm and playful but well made
+   IDEA a qilim the community weaves together, one pixel per person, set in a pixel Tirana
+   PICTURE a living pixel-art Tirana street (Pyramid, clock tower, Dajti, painted facades) that turns to night in dark mode
+   COLOUR AGC logo: cobalt leads, cyan supports, lime as the rare power-up; Tirana facade orange and pink only inside illustrations
+   TYPE Unbounded display + Space Grotesk text; Silkscreen only on tiny game labels
+   LAYOUT title across the top, scene full-bleed beneath; phone stacks title, scene, buttons */
 :root{color-scheme:light dark;
---bg:light-dark(#ffffff,#0c1433);--bg2:light-dark(#eff3ff,#111b45);--card:light-dark(#ffffff,#152052);
---ink:light-dark(#111A3A,#eef2ff);--ink2:light-dark(#4a5580,#aab6e4);--line:light-dark(#d9e1f7,#26336e);
---cobalt:#124BD8;--cyan:#00DDEB;--lime:#A5F500;--navy:#111A3A;
---link:light-dark(#124BD8,#6f97ff);--cyanText:light-dark(#00808a,#00DDEB);--limeText:light-dark(#3f6a00,#A5F500)}
+--bg:light-dark(#ffffff,#0e1638);--bg2:light-dark(#f1f4fd,#131d48);--card:light-dark(#ffffff,#18235a);
+--ink:light-dark(#111A3A,#eef2ff);--ink2:light-dark(#4a5580,#aab6e4);--line:light-dark(#d7def5,#2a3878);
+--cobalt:#124BD8;--cyan:#00DDEB;--lime:#A5F500;--navy:#111A3A;--orange:#FF8A3D;--pink:#FF6FA5;
+--link:light-dark(#124BD8,#7fa2ff);--cyanT:light-dark(#007f89,#00DDEB);--limeT:light-dark(#3f6a00,#A5F500)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:96px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Space Grotesk",system-ui,sans-serif;overflow-x:clip;transition:background .3s,color .3s}
-h1,h2,h3{font-family:Unbounded,"Space Grotesk",sans-serif;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0 0 .5em}
-h1{font-size:clamp(34px,5.2vw,58px);font-weight:700}
-h2{font-size:clamp(26px,3.4vw,38px);font-weight:700}
+html{scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Space Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,"Space Grotesk",sans-serif;line-height:1.06;letter-spacing:-.02em;text-wrap:balance;margin:0 0 .45em}
+h1{font-size:clamp(34px,5.4vw,64px);font-weight:800}
+h2{font-size:clamp(26px,3.4vw,42px);font-weight:700}
 h3{font-size:19px;font-weight:500}
-p{margin:0 0 1em;max-width:66ch}
+p{margin:0 0 1em;max-width:64ch}
 a{color:var(--link)}
+img{max-width:100%;display:block}
 .wrap{max-width:1240px;margin:0 auto}
-.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.band{padding:clamp(48px,7vw,104px) max(5vw,16px)}
 .alt{background:var(--bg2)}
-.px{font-family:Silkscreen,monospace;font-size:13px;letter-spacing:0}
+.blue{background:var(--cobalt);color:#fff}
+.blue h2,.blue h1{color:#fff}
+.lead{font-size:clamp(17px,1.5vw,19.5px);color:var(--ink2)}
+.blue .lead{color:#d6e2ff}
+.px{font-family:Silkscreen,monospace;font-size:13px}
 .muted{color:var(--ink2)}
-.btn{font:500 16px "Space Grotesk",sans-serif;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:12px 20px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;text-decoration:none;transition:transform .14s,box-shadow .14s,background .2s}
+.note{font-size:13.5px;color:var(--ink2);margin:0}
+.btn{font:500 16px "Space Grotesk",sans-serif;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:12px 22px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;text-decoration:none;transition:transform .14s,box-shadow .14s,background .2s,color .2s}
 .btn.pri{background:var(--lime);color:var(--navy);border-color:var(--navy);box-shadow:5px 5px 0 var(--cobalt)}
 .btn.pri:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--cobalt)}
 .btn.pri:active{transform:translate(5px,5px);box-shadow:0 0 0 var(--cobalt)}
 .btn.sec:hover{background:var(--ink);color:var(--bg)}
-.btn:focus-visible,.chip:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.nav a:focus-visible,.nav button:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
-.badge{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;font-family:Silkscreen,monospace;font-size:13px}
+.blue .btn.sec{color:#fff;border-color:#fff}.blue .btn.sec:hover{background:#fff;color:var(--cobalt)}
+.blue .btn.pri{box-shadow:5px 5px 0 var(--navy)}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;font:13px Silkscreen,monospace;white-space:nowrap}
 .b-live{background:var(--lime);color:var(--navy)}
-.b-soon{border:1.5px solid currentColor;color:var(--cyanText)}
 .b-live i{width:8px;height:8px;background:var(--navy);animation:blink 1.1s steps(1) infinite}
+.b-soon{border:1.5px solid currentColor;color:var(--cyanT)}
+.blue .b-soon{color:var(--cyan)}
 @keyframes blink{50%{opacity:0}}
-.cut{clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px)}
-header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.bar{display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);max-width:1340px;margin:0 auto}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:32px}
+.sec-head h2{margin:0}
+.sec-head p{margin:0}
+
+header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:14px;padding:10px max(5vw,16px);max-width:1340px;margin:0 auto}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);flex:none}
-.logo svg{height:34px;width:auto}
-.logo span{font-weight:500;font-size:14px;line-height:1.15;max-width:120px}
-.nav{display:flex;align-items:center;gap:4px;margin-left:auto}
-.nav>a,.nav>.dd>button{font:500 15px "Space Grotesk",sans-serif;color:var(--ink);text-decoration:none;background:none;border:0;padding:10px 12px;cursor:pointer;min-height:44px}
-.nav>a:hover,.nav>.dd>button:hover{color:var(--link)}
+.logo svg{height:32px;width:auto}
+.logo span{font-weight:500;font-size:13.5px;line-height:1.15;max-width:110px}
+.nav{display:flex;align-items:center;gap:2px;margin-left:auto}
+.nav>a,.dd>button{font:500 15px "Space Grotesk",sans-serif;color:var(--ink);text-decoration:none;background:none;border:0;padding:10px 12px;cursor:pointer;min-height:44px}
+.nav>a:hover,.dd>button:hover{color:var(--link)}
 .dd{position:relative}
-.menu{position:absolute;top:100%;left:0;min-width:270px;background:var(--card);border:2px solid var(--ink);padding:6px;display:none;box-shadow:6px 6px 0 var(--cobalt)}
+.menu{position:absolute;top:100%;left:0;min-width:290px;background:var(--card);border:2px solid var(--ink);padding:6px;display:none;box-shadow:6px 6px 0 var(--cobalt)}
 .dd.open .menu{display:block}
 .menu a{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;color:var(--ink);text-decoration:none}
 .menu a:hover{background:var(--bg2)}
 .tools{display:flex;gap:6px;align-items:center}
-.ic{width:44px;height:44px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;display:grid;place-items:center;font:500 13px "Space Grotesk"}
+.ic{width:44px;height:44px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;display:grid;place-items:center}
 .ic:hover{border-color:var(--ink)}
+.ic[aria-pressed=true]{background:var(--lime);color:var(--navy);border-color:var(--navy)}
 .lang{display:flex;border:1.5px solid var(--line);height:44px}
 .lang button{border:0;background:transparent;color:var(--ink2);font:500 13px "Space Grotesk";padding:0 10px;cursor:pointer}
 .lang button.on{background:var(--ink);color:var(--bg)}
 .burger{display:none}
-.xp{display:flex;align-items:center;gap:10px;padding:0 max(5vw,16px) 8px;max-width:1340px;margin:0 auto}
-.xp .track{flex:1;height:8px;display:flex;gap:2px}
+.xp{display:flex;align-items:center;gap:10px;padding:0 max(5vw,16px) 7px;max-width:1340px;margin:0 auto}
+.xp .track{flex:1;height:6px;display:flex;gap:2px}
 .xp .track b{flex:1;background:var(--line);transition:background .2s}
 .xp .track b.f{background:var(--cyan)}
-.xp .track b.f:last-of-type{background:var(--lime)}
-.xp .lv{color:var(--limeText);white-space:nowrap;min-width:150px;text-align:right}
-.qilim{height:28px;background-repeat:repeat-x;background-size:56px 28px;animation:weave 6s linear infinite}
-@keyframes weave{to{background-position:56px 0}}
-.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,64px);align-items:center}
-.eyebrow{color:var(--cyanText);font-family:Silkscreen,monospace;font-size:14px;margin-bottom:14px}
-.lead{font-size:clamp(17px,1.5vw,19px);color:var(--ink2)}
-.ctas{display:flex;gap:14px;flex-wrap:wrap;margin-top:26px}
-.emb{position:relative;aspect-ratio:1;max-width:480px;width:100%;justify-self:center}
-.emb svg{width:100%;height:100%;display:block}
-.emb rect{transform-box:fill-box;transform-origin:center;animation:pop .5s backwards cubic-bezier(.3,1.6,.5,1);transition:fill .25s}
-@keyframes pop{from{transform:scale(0);opacity:0}}
-.k1{fill:var(--cobalt)}.k2{fill:var(--cyan)}.k3{fill:var(--lime)}.k4{fill:var(--ink)}
-.emb rect.hot{fill:var(--lime)}
-.emb small{position:absolute;bottom:-6px;right:0;color:var(--ink2)}
-.sec-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
-.sec-head h2{margin:0}
-.ev{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px}
-.evc{background:var(--card);border:2px solid var(--ink);padding:26px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-content:start}
-.date{background:var(--cobalt);color:#fff;text-align:center;padding:14px 12px;min-width:92px;align-self:start}
-.date b{display:block;font:700 34px/1 Unbounded}
-.date span{font-family:Silkscreen;font-size:13px}
-.evc h3{font-size:22px;margin-bottom:8px}
-.meta{color:var(--ink2);font-size:15px;margin-bottom:14px}
+.xp .lv{color:var(--limeT);white-space:nowrap;min-width:150px;text-align:right;font-size:12px}
+
+.qilim{height:24px;background-repeat:repeat-x;background-size:48px 24px}
+.qilim.move{animation:weave 8s linear infinite}
+@keyframes weave{to{background-position:48px 0}}
+
+.hero-top{padding:clamp(36px,5vw,72px) max(5vw,16px) clamp(22px,3vw,40px)}
+.hero-top .wrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:clamp(20px,4vw,64px);align-items:end}
+.eyebrow{color:var(--cyanT);font:14px Silkscreen,monospace;margin-bottom:14px}
+.ctas{display:flex;gap:14px;flex-wrap:wrap;margin-top:24px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;border:2px solid var(--ink);background:var(--ink)}
+.stats div{background:var(--bg);padding:14px 12px}
+.stats b{display:block;font:800 clamp(24px,2.6vw,34px)/1 Unbounded;color:var(--link)}
+.stats span{font-size:13.5px;color:var(--ink2)}
+.scene{position:relative;overflow:hidden;line-height:0}
+.scene canvas{position:absolute;left:0;bottom:0;width:100%;height:auto;image-rendering:pixelated;display:block;cursor:crosshair}
+.scene .cap{position:absolute;right:max(5vw,16px);bottom:34px;line-height:1.3;background:var(--navy);color:#eef2ff;padding:6px 10px;font-size:12.5px;max-width:260px}
+
+.tickets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:26px}
+.ticket{display:grid;grid-template-columns:minmax(0,1fr) 128px;filter:drop-shadow(6px 6px 0 var(--cobalt))}
+.t-main,.t-stub{background:var(--card);border:2px solid var(--ink);padding:24px}
+.t-main{border-right:0;-webkit-mask:radial-gradient(circle at 100% 0,transparent 12px,#000 13px) top/100% 51% no-repeat,radial-gradient(circle at 100% 100%,transparent 12px,#000 13px) bottom/100% 51% no-repeat;mask:radial-gradient(circle at 100% 0,transparent 12px,#000 13px) top/100% 51% no-repeat,radial-gradient(circle at 100% 100%,transparent 12px,#000 13px) bottom/100% 51% no-repeat}
+.t-stub{border-left:2px dashed var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:4px;background:var(--cobalt);color:#fff;-webkit-mask:radial-gradient(circle at 0 0,transparent 12px,#000 13px) top/100% 51% no-repeat,radial-gradient(circle at 0 100%,transparent 12px,#000 13px) bottom/100% 51% no-repeat;mask:radial-gradient(circle at 0 0,transparent 12px,#000 13px) top/100% 51% no-repeat,radial-gradient(circle at 0 100%,transparent 12px,#000 13px) bottom/100% 51% no-repeat}
+.t-stub.lime{background:var(--lime);color:var(--navy)}
+.t-stub b{font:800 46px/1 Unbounded}
+.t-stub .px{font-size:13px}
+.ticket h3{font-size:22px;margin:12px 0 8px}
+.meta{color:var(--ink2);font-size:15px;margin-bottom:12px}
 .cd{display:flex;gap:6px;margin:4px 0 18px;flex-wrap:wrap}
-.cd div{background:var(--bg2);border:1px solid var(--line);padding:6px 10px;text-align:center;min-width:58px}
-.cd b{display:block;font:700 20px/1.1 Unbounded;font-variant-numeric:tabular-nums}
+.cd div{background:var(--bg2);border:1px solid var(--line);padding:5px 9px;text-align:center;min-width:56px}
+.cd b{display:block;font:700 19px/1.1 Unbounded;font-variant-numeric:tabular-nums}
 .cd span{font-size:12px;color:var(--ink2)}
-.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}
-.areas{display:grid;gap:14px}
-.area{display:grid;grid-template-columns:52px minmax(0,1fr);gap:16px;align-items:start;background:var(--card);border:1.5px solid var(--line);padding:18px}
-.area svg{width:52px;height:52px}
-.area h3{margin:0 0 4px;font-size:17px}
-.area p{margin:0;font-size:15px;color:var(--ink2)}
-.quests{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px}
-.quest{background:var(--card);border:2px solid var(--ink);padding:24px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:12px;transition:transform .15s,box-shadow .15s}
-.quest:hover{transform:translate(-3px,-3px);box-shadow:7px 7px 0 var(--cyan)}
-.quest h3{font-size:21px;margin:0}
-.quest p{color:var(--ink2);margin:0;flex:1}
-.quest .go{display:flex;justify-content:space-between;align-items:center;font-weight:500;border-top:1.5px solid var(--line);padding-top:12px}
+
+.loom{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:clamp(24px,4vw,56px);align-items:center}
+.qwrap{position:relative;border:2px solid var(--ink);background:var(--card);padding:12px;box-shadow:8px 8px 0 var(--cobalt)}
+.qwrap canvas{width:100%;height:auto;display:block;image-rendering:pixelated;cursor:pointer;touch-action:manipulation}
+.tip{position:absolute;pointer-events:none;background:var(--navy);color:#eef2ff;border:2px solid var(--lime);padding:6px 10px;font-size:13.5px;line-height:1.35;white-space:nowrap;transform:translate(-50%,-115%);opacity:0;transition:opacity .12s;z-index:5}
+.tip.on{opacity:1}
+.tip b{font-weight:700}
+.qcount{display:flex;gap:24px;flex-wrap:wrap;margin:18px 0}
+.qcount b{display:block;font:800 34px/1 Unbounded;color:var(--link);font-variant-numeric:tabular-nums}
+.qcount span{font-size:14px;color:var(--ink2)}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.legend button{display:inline-flex;align-items:center;gap:8px;font:500 14px "Space Grotesk";padding:7px 11px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;min-height:40px}
+.legend button i{width:12px;height:12px;display:inline-block}
+.legend button[aria-pressed=true]{border-color:var(--ink);background:var(--bg2)}
+
+.carts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:34px;align-items:end}
+.cart{display:block;text-decoration:none;color:#eef2ff;transition:transform .2s cubic-bezier(.3,1.5,.5,1)}
+.cart:hover,.cart:focus-visible{transform:translateY(-12px) rotate(-1deg)}
+.cart-body{background:#28305a;padding:16px 16px 0;clip-path:polygon(0 0,70% 0,74% 14px,100% 14px,100% 100%,0 100%);position:relative;box-shadow:inset -6px 0 0 rgba(0,0,0,.25)}
+.cart-label{background:#f4f1e8;color:var(--navy);padding:10px;border:3px solid #10173a;margin-top:6px}
+.cart-label svg{width:100%;height:auto;display:block;image-rendering:pixelated}
+.cart-label h3{font-size:17px;margin:10px 0 4px;color:var(--navy)}
+.cart-label p{font-size:13.5px;margin:0;color:#3a4470}
+.cart-foot{display:flex;justify-content:space-between;align-items:center;padding:12px 2px 10px;font-size:14px}
+.ridges{height:16px;background:repeating-linear-gradient(90deg,#1b2246 0 10px,#28305a 10px 16px)}
+.sticker{position:absolute;top:30px;right:-6px;transform:rotate(6deg);z-index:2}
+
+.about-short{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,4vw,64px);align-items:start}
+.moments{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.moments .ph:nth-child(1){grid-column:span 4}
+.moments .ph:nth-child(2){grid-column:span 2}
+.moments .ph:nth-child(3),.moments .ph:nth-child(4),.moments .ph:nth-child(5){grid-column:span 2}
+.ph{margin:0}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.ph .in{position:relative;overflow:hidden;background:var(--navy);aspect-ratio:4/3}
+.ph img{width:100%;height:100%;object-fit:cover}
+.ph canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;transition:opacity .45s steps(5)}
+.ph:hover canvas,.ph:focus-within canvas,.ph.open canvas{opacity:0}
+.ph figcaption{font-size:13.5px;color:var(--ink2);padding-top:7px;line-height:1.35}
+.ph figcaption b{color:var(--ink);font-weight:500}
+.ph .in:focus-visible{outline:3px solid var(--cyan)}
+.areas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:28px;margin-top:8px}
+.area svg{width:44px;height:44px;margin-bottom:10px}
+.area h3{margin-bottom:6px}
+.area p{color:var(--ink2);margin:0}
+
 .join{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,72px);align-items:start}
-form{display:grid;gap:18px;background:var(--card);border:2px solid var(--ink);padding:clamp(20px,3vw,32px)}
+form{display:grid;gap:18px;background:var(--card);border:2px solid var(--ink);padding:clamp(20px,3vw,32px);box-shadow:8px 8px 0 var(--cobalt)}
 label{font-weight:500;font-size:15px;display:block;margin-bottom:6px}
 input,select,textarea{width:100%;font:16px "Space Grotesk",sans-serif;padding:12px 14px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:0}
 textarea{min-height:110px;resize:vertical}
-.err{color:#d93a2b;font-size:14px;margin-top:6px;min-height:0}
+.err{color:#e0412f;font-size:14px;margin-top:6px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{font:500 15px "Space Grotesk";min-height:44px;padding:8px 14px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);transition:background .15s,border-color .15s}
-.chip[aria-pressed=true]{background:var(--lime);border-color:var(--navy);color:var(--navy)}
+.chip{display:inline-flex;align-items:center;gap:8px;font:500 15px "Space Grotesk";min-height:44px;padding:8px 14px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
+.chip i{width:12px;height:12px;display:inline-block}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .check{display:flex;gap:10px;align-items:flex-start;font-weight:400}
 .check input{width:20px;height:20px;flex:none;margin-top:2px}
-.note{font-size:13px;color:var(--ink2);margin:0}
-.won{text-align:center;padding:24px 8px}
-.won .px{color:var(--limeText);font-size:16px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px)}
+.won{border:2px solid var(--ink);background:var(--card);padding:32px 24px;text-align:center;box-shadow:8px 8px 0 var(--lime)}
+.won .px{color:var(--limeT);font-size:15px}
+
+.pback{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(24px,5vw,64px);align-items:center}
+.pback .cart{max-width:360px;pointer-events:none}
+.crumb{color:#c2d3ff;font-size:15px;margin-bottom:16px}.crumb a{color:#fff}
+.specs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:2px solid var(--ink);background:var(--card)}
+.specs div{padding:16px;border-right:2px solid var(--ink)}
+.specs div:last-child{border-right:0}
+.specs span{display:block;font:12px Silkscreen,monospace;color:var(--cyanT);margin-bottom:6px}
+.specs b{font-weight:500;font-size:16px;line-height:1.3;display:block}
+.route{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));margin-top:18px;counter-reset:st}
+.stop{position:relative;padding:44px 12px 0 0;font-weight:500;font-size:15px}
+.stop::before{content:"";position:absolute;top:12px;left:0;right:0;height:4px;background:repeating-linear-gradient(90deg,var(--cyan) 0 8px,transparent 8px 12px)}
+.stop::after{counter-increment:st;content:counter(st);position:absolute;top:0;left:0;width:28px;height:28px;background:var(--cobalt);color:#fff;font:13px/28px Silkscreen;text-align:center}
+.stop:last-child::after{background:var(--lime);color:var(--navy)}
+.achs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}
+.ach{display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;align-items:center;background:var(--card);border:2px solid var(--ink);padding:14px}
+.ach svg{width:48px;height:48px}
+.ach b{display:block;font:700 22px/1.1 Unbounded;color:var(--link)}
+.ach span{font-size:14px;color:var(--ink2)}
+.ach.locked{border-style:dashed;opacity:.85}
+.ach.locked b{color:var(--ink2)}
+.levels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.lvl{font:inherit;text-align:left;background:var(--card);color:var(--ink);border:2px solid var(--ink);padding:16px;cursor:pointer;min-height:132px;display:flex;flex-direction:column;gap:6px;transition:transform .12s}
+.lvl:hover{transform:translateY(-3px)}
+.lvl .px{color:var(--cyanT)}
+.lvl b{font:800 28px/1 Unbounded}
+.lvl span{font-size:14px;color:var(--ink2)}
+.lvl[aria-pressed=true]{background:var(--cobalt);color:#fff;border-color:var(--cobalt)}
+.lvl[aria-pressed=true] .px,.lvl[aria-pressed=true] span{color:#d6e2ff}
+.lvl.lock{border-style:dashed}
+.lvl-panel{border:2px solid var(--ink);border-top:0;background:var(--card);padding:22px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:start}
+.lvl-panel .nums{display:flex;flex-wrap:wrap;gap:18px;margin:10px 0 14px}
+.lvl-panel .nums b{display:block;font:800 26px/1 Unbounded;color:var(--link)}
+.lvl-panel .nums span{font-size:13.5px;color:var(--ink2)}
+.shelf{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4px 18px}
+.game{flex:0 0 min(78%,270px);scroll-snap-align:start;background:var(--card);border:2px solid var(--ink);display:flex;flex-direction:column}
+.game .spine{background:var(--cobalt);color:#fff;padding:10px 14px;display:flex;justify-content:space-between;gap:10px;font-size:13px}
+.game .spine.e1{background:#7A5CFF}.game .spine.e2{background:var(--cobalt)}.game .spine.e3{background:#0f8a95}
+.game div.b{padding:14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.game h3{font-size:17px;margin:0}
+.game p{font-size:14.5px;color:var(--ink2);margin:0;flex:1}
+.shelf-nav{display:flex;gap:8px}
+.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:22px}
+.dbox{position:relative;background:var(--navy);color:#eef2ff;border:3px solid #eef2ff;outline:3px solid var(--navy);padding:26px 20px 18px;margin-top:16px}
+.dbox .who{position:absolute;top:-16px;left:14px;background:var(--lime);color:var(--navy);font:13px Silkscreen,monospace;padding:4px 10px;border:2px solid var(--navy)}
+.dbox p{margin:0;font-size:15.5px}
+.dbox .more{position:absolute;right:12px;bottom:6px;color:var(--lime);animation:blink 1s steps(1) infinite}
+.tl{display:grid;border-left:4px solid var(--cobalt);margin-left:6px}
+.tl>div{position:relative;padding:0 0 22px 24px}
+.tl>div::before{content:"";position:absolute;left:-12px;top:4px;width:20px;height:20px;background:var(--cobalt)}
+.tl>div:last-child::before{background:var(--lime)}
+.tl b{display:block;font-family:Unbounded;font-size:16px}
+.journey{display:grid;gap:0}
+.jrow{display:grid;grid-template-columns:110px minmax(0,1fr) minmax(0,280px);gap:22px;padding:22px 0;border-top:2px solid var(--line);align-items:start}
+.jrow .yr{font:800 30px/1 Unbounded;color:var(--link)}
+.jrow ul{margin:0;padding-left:18px}
+.jrow li{margin-bottom:6px}
+.ctaband{background:var(--lime);color:var(--navy)}
+.ctaband .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.ctaband h2{margin:0 0 6px;color:var(--navy)}
+.ctaband p{margin:0}
+.ctaband .btn.pri{background:var(--navy);color:var(--lime);box-shadow:5px 5px 0 var(--cobalt)}
+.big-q{font:500 clamp(22px,2.6vw,32px)/1.28 Unbounded;letter-spacing:-.01em;max-width:26ch}
+.banner{display:flex;gap:12px;align-items:center;background:var(--bg2);border:1.5px dashed var(--cyanT);padding:12px 16px;margin-bottom:22px;font-size:15px}
+
 footer{background:var(--navy);color:#eef2ff}
-footer .band{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:end}
-footer .flogo{width:min(100%,360px);color:#eef2ff}
+.fgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:48px;align-items:start}
+.flogo{width:min(100%,340px);color:#eef2ff}
 footer a,footer button.lk{color:#eef2ff;font:500 16px "Space Grotesk";background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
-.flinks{display:flex;gap:22px;flex-wrap:wrap;align-items:center;justify-content:flex-end}
+.flinks{display:flex;gap:20px;flex-wrap:wrap;align-items:center;margin-top:22px}
 .discord{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:10px 18px;background:#124BD8;color:#fff;border:2px solid #fff;font:500 16px "Space Grotesk";cursor:pointer;box-shadow:5px 5px 0 var(--cyan);transition:transform .14s,box-shadow .14s}
 .discord:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--lime)}
 .discord svg{width:26px;height:26px}
 .discord.go{animation:disco .9s steps(1)}
 @keyframes disco{0%{background:#00DDEB;color:#111A3A}20%{background:#A5F500;color:#111A3A}40%{background:#124BD8;color:#fff}60%{background:#00DDEB;color:#111A3A}80%{background:#A5F500;color:#111A3A}}
+.credits{border:2px solid #2a3878;padding:0 20px;height:300px;overflow:hidden;position:relative;-webkit-mask:linear-gradient(transparent,#000 14%,#000 86%,transparent);mask:linear-gradient(transparent,#000 14%,#000 86%,transparent)}
+.credits .roll{animation:roll 60s linear infinite;padding-top:20px}
+.credits:hover .roll{animation-play-state:paused}
+@keyframes roll{to{transform:translateY(-50%)}}
+.credits h4{font:13px Silkscreen,monospace;color:var(--lime);margin:22px 0 6px;font-weight:400}
+.credits p{margin:0;color:#c9d3f5;font-size:15px;line-height:1.7}
 .legal{border-top:1px solid #26336e;padding:16px max(5vw,16px);font-size:13px;color:#aab6e4;max-width:1340px;margin:0 auto}
-.phero{background:var(--cobalt);color:#fff}
-.phero h1{color:#fff;max-width:18ch}
-.phero .lead{color:#dbe5ff}
-.phero .crumb{color:#bcd0ff;font-size:15px;margin-bottom:18px}
-.phero .crumb a{color:#fff}
-.phero .b-soon{color:var(--cyan)}
-.pgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:start}
-.pgrid section{margin-bottom:40px}
-.side{position:sticky;top:120px;background:var(--card);border:2px solid var(--ink);padding:24px;box-shadow:7px 7px 0 var(--cobalt)}
-.side dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;margin:0 0 20px;font-size:15px}
-.side dt{color:var(--ink2)}
-.side dd{margin:0;font-weight:500}
-.age{font:700 clamp(40px,6vw,64px)/1 Unbounded;color:var(--link);margin:4px 0 10px}
-.route{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:0;margin-top:18px;counter-reset:st}
-.stop{position:relative;padding:44px 12px 0 0;font-weight:500;font-size:15px}
-.stop::before{content:"";position:absolute;top:12px;left:0;right:0;height:4px;background:repeating-linear-gradient(90deg,var(--cyan) 0 8px,transparent 8px 12px)}
-.stop::after{counter-increment:st;content:counter(st);position:absolute;top:0;left:0;width:28px;height:28px;background:var(--cobalt);color:#fff;font:13px/28px Silkscreen;text-align:center}
-.stop:last-child::after{background:var(--lime);color:var(--navy)}
-.acts{display:grid;gap:10px;margin-top:14px}
-.act{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;padding:12px 14px;border:1.5px solid var(--line);background:var(--card)}
-.act .px{white-space:nowrap}
-.done{color:var(--ink2)}
-.score{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:18px}
-.sc{background:var(--card);border:2px solid var(--ink);padding:20px}
-.sc b{display:block;font:700 clamp(38px,5vw,56px)/1 Unbounded;color:var(--link);font-variant-numeric:tabular-nums}
-.sc span{color:var(--ink2)}
-.tl{display:grid;gap:0;border-left:4px solid var(--cobalt);margin-left:6px}
-.tl div{position:relative;padding:0 0 22px 24px}
-.tl div::before{content:"";position:absolute;left:-12px;top:4px;width:20px;height:20px;background:var(--cobalt)}
-.tl div:last-child::before{background:var(--lime)}
-.tl b{display:block;font-family:Unbounded;font-size:16px;white-space:nowrap}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px)}
-.ctaband{background:var(--lime);color:var(--navy)}
-.ctaband .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
-.ctaband h2{margin:0 0 6px}
-.ctaband p{margin:0}
-.ctaband .btn{border-color:var(--navy);color:var(--navy)}
-.ctaband .btn.pri{background:var(--navy);color:var(--lime);box-shadow:5px 5px 0 var(--cobalt)}
-.big-q{font:500 clamp(22px,2.6vw,30px)/1.3 Unbounded;letter-spacing:-.01em;max-width:28ch}
-.banner{display:flex;gap:12px;align-items:center;background:var(--bg2);border:1.5px dashed var(--cyanText);padding:12px 16px;margin-bottom:22px;font-size:15px}
-.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140%);background:var(--navy);color:#fff;border:2px solid var(--lime);padding:14px 18px;display:flex;gap:12px;align-items:center;z-index:50;transition:transform .35s cubic-bezier(.3,1.4,.5,1);max-width:calc(100vw - 32px);box-shadow:6px 6px 0 var(--cobalt)}
-.toast.show{transform:translate(-50%,0)}
+.toast{visibility:hidden;position:fixed;left:50%;bottom:24px;transform:translate(-50%,160%);background:var(--navy);color:#fff;border:2px solid var(--lime);padding:14px 18px;display:flex;gap:12px;align-items:center;z-index:80;transition:transform .35s cubic-bezier(.3,1.4,.5,1);max-width:calc(100vw - 32px);box-shadow:6px 6px 0 var(--cobalt)}
+.toast.show{transform:translate(-50%,0);visibility:visible}
 .toast .px{color:var(--lime)}
-.rain{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
-.rain i{position:absolute;top:-20px;width:14px;height:14px;animation:fall linear forwards}
-@keyframes fall{to{transform:translateY(110vh) rotate(90deg)}}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:90;image-rendering:pixelated}
 [data-view]{display:none}[data-view].on{display:block}
-@media(max-width:900px){
+@media(max-width:960px){
 .nav{position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;background:var(--bg);border-bottom:2px solid var(--ink);padding:8px max(5vw,16px) 16px;display:none}
 .nav.open{display:flex}.burger{display:grid}.menu{position:static;box-shadow:none;border-width:1.5px;margin:4px 0 8px}
 .logo span{display:none}.tools{margin-left:auto}
-.pgrid,.two,.join,.about,footer .band{grid-template-columns:minmax(0,1fr)}.side{position:static}.flinks{justify-content:flex-start}}
-@media(max-width:700px){.hero{grid-template-columns:minmax(0,1fr)}.emb{max-width:340px}.xp .lv{min-width:0;font-size:12px}.evc{grid-template-columns:minmax(0,1fr)}.date{display:flex;gap:10px;align-items:baseline;justify-content:flex-start;padding:10px 14px}.date b{font-size:24px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.hero-top .wrap,.loom,.about-short,.join,.two,.pback,.fgrid,.lvl-panel{grid-template-columns:minmax(0,1fr)}
+.specs{grid-template-columns:repeat(2,minmax(0,1fr))}.specs div{border-bottom:2px solid var(--ink)}.specs div:nth-child(2n){border-right:0}
+.levels{grid-template-columns:repeat(2,minmax(0,1fr))}
+.jrow{grid-template-columns:minmax(0,1fr)}
+.pback .cart{max-width:280px}}
+@media(max-width:600px){
+.ticket{grid-template-columns:minmax(0,1fr) 92px}.t-stub b{font-size:32px}.t-main{padding:18px}
+.xp .lv{min-width:0;font-size:11px}.lang{display:none}
+.moments{grid-template-columns:repeat(2,minmax(0,1fr))}.moments .ph:nth-child(n){grid-column:span 1}.moments .ph:nth-child(1){grid-column:span 2}
+.scene .cap{display:none}.stats div{padding:10px 8px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.credits{overflow:auto;-webkit-mask:none;mask:none}}
 </style>
 </head>
 <body>
@@ -196,19 +285,19 @@ footer a,footer button.lk{color:#eef2ff;font:500 16px "Space Grotesk";background
 <g id="mk"><path fill="#124BD8" fill-rule="evenodd" d="M 475.0,193.0 L 537.0,193.0 L 558.0,201.0 L 569.0,210.0 L 753.0,488.0 L 754.0,492.0 L 619.0,491.0 L 687.0,582.0 L 697.0,591.0 L 717.0,598.0 L 454.0,599.0 L 548.0,534.0 L 615.0,492.0 L 608.0,477.0 L 499.0,313.0 L 495.0,313.0 L 306.0,597.0 L 177.0,597.0 L 429.0,222.0 L 450.0,202.0 Z M 1273.0,195.0 L 1603.0,195.0 L 1526.0,300.0 L 1323.0,299.0 L 1303.0,307.0 L 1294.0,317.0 L 1215.0,456.0 L 1211.0,466.0 L 1213.0,481.0 L 1221.0,488.0 L 1234.0,491.0 L 1470.0,490.0 L 1386.0,599.0 L 1203.0,600.0 L 1175.0,599.0 L 1161.0,595.0 L 1139.0,578.0 L 1092.0,511.0 L 1086.0,497.0 L 1085.0,477.0 L 1089.0,464.0 L 1148.0,354.0 L 1213.0,242.0 L 1226.0,222.0 L 1242.0,207.0 Z M 905.0,353.0 L 1132.0,354.0 L 980.0,446.0 L 841.0,446.0 Z M 461.0,417.0 L 474.0,419.0 L 551.0,462.0 L 561.0,471.0 L 561.0,476.0 L 556.0,482.0 L 471.0,534.0 L 462.0,534.0 L 456.0,527.0 L 455.0,425.0 Z"/><path fill="#00DDEB" fill-rule="evenodd" d="M 841.0,195.0 L 1188.0,197.0 L 1111.0,301.0 L 880.0,300.0 L 864.0,306.0 L 752.0,457.0 L 696.0,371.0 L 797.0,221.0 L 817.0,203.0 Z M 1131.0,353.0 L 1131.0,358.0 L 995.0,599.0 L 715.0,599.0 L 690.0,586.0 L 617.0,492.0 L 751.0,492.0 L 752.0,488.0 L 753.0,491.0 L 764.0,492.0 L 950.0,492.0 L 978.0,450.0 L 978.0,446.0 L 975.0,445.0 L 982.0,445.0 Z"/><path fill="#A5F500" fill-rule="evenodd" d="M 1504.0,451.0 L 1631.0,453.0 L 1519.0,599.0 L 1386.0,599.0 L 1463.0,498.0 Z"/></g>
 <path id="wm" fill="currentColor" fill-rule="evenodd" d="M 698.0,634.0 L 716.0,637.0 L 725.0,646.0 L 717.0,653.0 L 706.0,647.0 L 691.0,649.0 L 683.0,660.0 L 684.0,673.0 L 690.0,680.0 L 699.0,683.0 L 713.0,680.0 L 713.0,672.0 L 700.0,672.0 L 700.0,660.0 L 728.0,661.0 L 727.0,684.0 L 714.0,693.0 L 704.0,695.0 L 687.0,693.0 L 678.0,688.0 L 672.0,681.0 L 668.0,669.0 L 669.0,655.0 L 676.0,643.0 L 685.0,637.0 Z M 1001.0,634.0 L 1017.0,636.0 L 1026.0,641.0 L 1028.0,646.0 L 1021.0,653.0 L 1010.0,647.0 L 993.0,650.0 L 986.0,662.0 L 987.0,671.0 L 992.0,679.0 L 1001.0,683.0 L 1017.0,679.0 L 1017.0,672.0 L 1003.0,672.0 L 1003.0,660.0 L 1031.0,660.0 L 1031.0,684.0 L 1020.0,692.0 L 1008.0,695.0 L 994.0,694.0 L 983.0,689.0 L 976.0,682.0 L 971.0,667.0 L 972.0,656.0 L 978.0,645.0 L 989.0,637.0 Z M 197.0,635.0 L 213.0,635.0 L 237.0,693.0 L 221.0,693.0 L 217.0,682.0 L 191.0,682.0 L 187.0,693.0 L 171.0,693.0 Z M 245.0,635.0 L 259.0,636.0 L 259.0,681.0 L 287.0,681.0 L 287.0,693.0 L 244.0,693.0 Z M 297.0,635.0 L 332.0,636.0 L 342.0,642.0 L 344.0,654.0 L 339.0,664.0 L 345.0,669.0 L 346.0,682.0 L 340.0,690.0 L 333.0,693.0 L 296.0,693.0 Z M 421.0,635.0 L 434.0,636.0 L 458.0,666.0 L 461.0,666.0 L 461.0,636.0 L 475.0,636.0 L 476.0,693.0 L 462.0,693.0 L 438.0,662.0 L 435.0,662.0 L 435.0,693.0 L 420.0,693.0 Z M 1084.0,635.0 L 1104.0,636.0 L 1117.0,644.0 L 1108.0,654.0 L 1096.0,647.0 L 1086.0,648.0 L 1075.0,659.0 L 1075.0,671.0 L 1082.0,680.0 L 1094.0,683.0 L 1107.0,676.0 L 1112.0,679.0 L 1116.0,685.0 L 1108.0,692.0 L 1098.0,695.0 L 1078.0,693.0 L 1072.0,690.0 L 1061.0,676.0 L 1060.0,658.0 L 1064.0,648.0 L 1072.0,640.0 Z M 1145.0,635.0 L 1166.0,636.0 L 1174.0,640.0 L 1184.0,652.0 L 1185.0,675.0 L 1181.0,683.0 L 1167.0,693.0 L 1140.0,693.0 L 1123.0,677.0 L 1121.0,661.0 L 1125.0,649.0 L 1132.0,641.0 Z M 1518.0,635.0 L 1565.0,636.0 L 1565.0,648.0 L 1546.0,648.0 L 1546.0,693.0 L 1531.0,693.0 L 1531.0,648.0 L 1512.0,648.0 L 1512.0,636.0 Z M 1569.0,635.0 L 1585.0,635.0 L 1600.0,656.0 L 1603.0,656.0 L 1617.0,635.0 L 1633.0,635.0 L 1609.0,670.0 L 1609.0,693.0 L 1594.0,693.0 L 1594.0,671.0 Z M 374.0,636.0 L 391.0,637.0 L 413.0,693.0 L 398.0,693.0 L 393.0,682.0 L 370.0,682.0 L 365.0,693.0 L 350.0,693.0 Z M 488.0,636.0 L 503.0,636.0 L 503.0,693.0 L 488.0,693.0 Z M 535.0,636.0 L 551.0,636.0 L 574.0,693.0 L 559.0,693.0 L 554.0,682.0 L 531.0,682.0 L 526.0,693.0 L 511.0,693.0 Z M 582.0,636.0 L 596.0,636.0 L 620.0,666.0 L 623.0,666.0 L 623.0,636.0 L 637.0,636.0 L 637.0,693.0 L 624.0,693.0 L 599.0,662.0 L 596.0,662.0 L 596.0,693.0 L 582.0,693.0 Z M 756.0,636.0 L 772.0,636.0 L 796.0,693.0 L 780.0,693.0 L 775.0,682.0 L 752.0,682.0 L 747.0,693.0 L 731.0,693.0 Z M 803.0,636.0 L 816.0,636.0 L 834.0,663.0 L 838.0,662.0 L 855.0,636.0 L 868.0,636.0 L 868.0,693.0 L 854.0,693.0 L 854.0,664.0 L 851.0,664.0 L 839.0,683.0 L 831.0,683.0 L 820.0,664.0 L 817.0,664.0 L 817.0,693.0 L 802.0,693.0 Z M 880.0,636.0 L 895.0,636.0 L 895.0,693.0 L 880.0,693.0 Z M 907.0,636.0 L 920.0,636.0 L 945.0,667.0 L 948.0,667.0 L 948.0,636.0 L 962.0,636.0 L 962.0,693.0 L 949.0,693.0 L 924.0,662.0 L 921.0,662.0 L 921.0,693.0 L 907.0,693.0 Z M 1196.0,636.0 L 1210.0,636.0 L 1228.0,663.0 L 1234.0,660.0 L 1249.0,636.0 L 1263.0,636.0 L 1263.0,693.0 L 1249.0,693.0 L 1249.0,663.0 L 1246.0,663.0 L 1234.0,683.0 L 1226.0,683.0 L 1213.0,663.0 L 1210.0,663.0 L 1210.0,693.0 L 1196.0,693.0 Z M 1276.0,636.0 L 1289.0,636.0 L 1307.0,663.0 L 1310.0,663.0 L 1327.0,636.0 L 1341.0,636.0 L 1341.0,693.0 L 1327.0,693.0 L 1327.0,664.0 L 1324.0,664.0 L 1312.0,683.0 L 1305.0,683.0 L 1294.0,665.0 L 1290.0,664.0 L 1290.0,693.0 L 1276.0,693.0 Z M 1353.0,636.0 L 1368.0,636.0 L 1368.0,673.0 L 1370.0,678.0 L 1377.0,682.0 L 1384.0,682.0 L 1392.0,676.0 L 1393.0,636.0 L 1408.0,636.0 L 1408.0,675.0 L 1399.0,690.0 L 1376.0,695.0 L 1362.0,690.0 L 1357.0,685.0 L 1353.0,674.0 Z M 1420.0,636.0 L 1433.0,636.0 L 1458.0,667.0 L 1461.0,667.0 L 1461.0,636.0 L 1475.0,636.0 L 1475.0,693.0 L 1462.0,693.0 L 1437.0,662.0 L 1434.0,662.0 L 1434.0,693.0 L 1420.0,693.0 Z M 1488.0,636.0 L 1503.0,636.0 L 1503.0,693.0 L 1488.0,693.0 Z M 311.0,647.0 L 310.0,658.0 L 326.0,658.0 L 330.0,654.0 L 326.0,647.0 Z M 1151.0,647.0 L 1139.0,654.0 L 1136.0,668.0 L 1142.0,679.0 L 1159.0,682.0 L 1169.0,675.0 L 1171.0,660.0 L 1164.0,650.0 Z M 204.0,653.0 L 197.0,670.0 L 211.0,670.0 L 208.0,657.0 Z M 542.0,654.0 L 536.0,671.0 L 549.0,671.0 L 545.0,655.0 Z M 381.0,655.0 L 375.0,671.0 L 389.0,671.0 L 384.0,655.0 Z M 763.0,655.0 L 757.0,671.0 L 771.0,671.0 L 767.0,658.0 Z M 311.0,669.0 L 310.0,682.0 L 327.0,682.0 L 332.0,677.0 L 327.0,669.0 Z"/>
 </defs></svg>
-
+<canvas id="fx" aria-hidden="true"></canvas>
 <header>
 <div class="bar">
-<a class="logo" href="#home" data-top aria-label="Albanian Gaming Community, home"><svg viewBox="170 185 1470 420" role="img" aria-hidden="true"><use href="#mk"/></svg><span>Albanian Gaming Community</span></a>
+<a class="logo" href="#home" data-top aria-label="Albanian Gaming Community, home"><svg viewBox="170 185 1470 420" aria-hidden="true"><use href="#mk"/></svg><span>Albanian Gaming Community</span></a>
 <nav class="nav" id="nav" aria-label="Main">
-<div class="dd" id="dd"><button aria-expanded="false" aria-controls="pmenu" id="ddb">Programs ▾</button>
-<div class="menu" id="pmenu"></div></div>
+<div class="dd" id="dd"><button aria-expanded="false" aria-controls="pmenu" id="ddb">Programs ▾</button><div class="menu" id="pmenu"></div></div>
 <a href="#home" data-go="about-short">About AGC</a>
 <a href="#home" data-go="join">Get involved</a>
 </nav>
 <div class="tools">
 <div class="lang" role="group" aria-label="Language"><button class="on" aria-pressed="true">EN</button><button id="sq" aria-pressed="false">SQ</button></div>
-<button class="ic" id="theme" aria-label="Switch light or dark mode"></button>
+<button class="ic" id="snd" aria-label="Game sounds" aria-pressed="false" title="Game sounds"></button>
+<button class="ic" id="theme" aria-label="Switch light or dark mode" title="Light or dark"></button>
 <button class="ic burger" id="burger" aria-label="Open menu" aria-expanded="false">☰</button>
 </div>
 </div>
@@ -216,80 +305,105 @@ footer a,footer button.lk{color:#eef2ff;font:500 16px "Space Grotesk";background
 </header>
 
 <main data-view="home">
-<section class="band" id="top"><div class="wrap hero">
+<section class="hero-top" id="top"><div class="wrap">
 <div>
 <div class="eyebrow">Albanian Gaming Community</div>
-<h1>Building Albania’s gaming community, together.</h1>
+<h1 data-decode>Building Albania’s gaming community, together.</h1>
 <p class="lead">We bring players, developers, artists, and aspiring creators together to learn, make games, and grow the local games scene.</p>
-<div class="ctas"><a class="btn pri" href="#home" data-go="quests">Explore programs</a><a class="btn sec" href="#home" data-go="join">Get involved</a></div>
+<div class="ctas"><a class="btn pri" href="#home" data-go="quests" data-snd>Explore programs</a><a class="btn sec" href="#home" data-go="join">Get involved</a></div>
 </div>
-<div class="emb"><svg id="emb" viewBox="0 0 23 23" role="img" aria-label="A pixel qilim pattern in AGC colours"></svg></div>
+<div class="stats" aria-label="AGC in numbers">
+<div><b>250+</b><span>Game Jam participants</span></div>
+<div><b>3</b><span>Game Jam editions</span></div>
+<div><b>~40%</b><span>women in 2025</span></div>
+</div>
 </div></section>
-<div class="qilim" aria-hidden="true"></div>
+<div class="scene" id="scene"><canvas id="city" width="400" height="120" role="img" aria-label="Pixel-art Tirana street with the Pyramid, the clock tower, colourful painted buildings and Mount Dajti behind. A person walks by with a laptop."></canvas><div class="cap">Tirana, rendered in pixels. Hover a building to light it up.</div></div>
+<div class="qilim move" aria-hidden="true"></div>
 
 <section class="band alt" id="coming"><div class="wrap">
 <div class="sec-head"><h2>Coming up</h2><span class="badge b-live"><i></i>Next level loading</span></div>
-<div class="ev">
-<article class="evc cut"><div class="date"><b>19</b><span>Dec 2026</span></div><div>
+<div class="tickets">
+<article class="ticket"><div class="t-main">
 <span class="badge b-soon">Workshop</span>
-<h3 style="margin-top:10px">Getting Started with Unity</h3>
+<h3>Getting Started with Unity</h3>
 <p class="muted">Curious about making games? Join this beginner-friendly workshop to explore Unity and build a simple interactive scene.</p>
 <div class="meta">18:00–21:00 · Coolab, Tirana</div>
 <div class="cd" data-cd="2026-12-19T18:00:00+01:00" data-done="Happening now"></div>
-<a class="btn pri" href="#community">View event details</a></div></article>
-<article class="evc cut"><div class="date" style="background:var(--lime);color:var(--navy)"><b>14</b><span>Dec 2026</span></div><div>
+<a class="btn pri" href="#community" data-snd>View event details</a>
+</div><div class="t-stub"><span class="px">Dec</span><b>19</b><span class="px">2026</span><span class="px">18:00</span></div></article>
+<article class="ticket"><div class="t-main">
 <span class="badge b-soon">Applications</span>
-<h3 style="margin-top:10px">GameON: From Players to Creators</h3>
-<p class="muted">Play games, then learn how to make them. Applications open for young people aged 15–30, with Discovery Days in Tirana, Vlora, and Kukës.</p>
+<h3>GameON: From Players to Creators</h3>
+<p class="muted">Play games, then learn how to make them. For ages 15–30, with Discovery Days in Tirana, Vlora, and Kukës.</p>
 <div class="meta">Registration opens 14 December · First Discovery Day 9 January, Tirana</div>
 <div class="cd" data-cd="2026-12-14T00:00:00+01:00" data-done="Applications are open"></div>
-<a class="btn pri" href="#apply-gameon">Apply now</a></div></article>
-</div></div></section>
+<a class="btn pri" href="#apply-gameon" data-snd>Apply now</a>
+</div><div class="t-stub lime"><span class="px">Opens</span><b>14</b><span class="px">Dec</span><span class="px">2026</span></div></article>
+</div>
+</div></section>
 
-<section class="band" id="about-short"><div class="wrap about">
+<section class="band" id="qilim-sec"><div class="wrap loom">
 <div>
+<div class="eyebrow">The community qilim</div>
+<h2>Every pixel is a person.</h2>
+<p class="lead">Each time someone joins AGC, applies to a program, mentors, or volunteers, one pixel is woven into this qilim, in the colour of their class. Hover to see who’s in it.</p>
+<div class="qcount"><div><b id="qn">0</b><span>pixels woven</span></div><div><b id="qleft">0</b><span>to finish this qilim</span></div></div>
+<div class="legend" id="legend" aria-label="Filter by class"></div>
+<p class="note" style="margin-top:14px">Demo with sample pixels. On the live site, pixels come from real sign-ups, and names only show for people who agree.</p>
+</div>
+<div class="qwrap" id="qwrap"><canvas id="qcv" width="560" height="210" role="img" aria-label="A pixel qilim pattern partly filled with coloured pixels, one per community member"></canvas><div class="tip" id="tip"></div></div>
+</div></section>
+
+<section class="band alt" id="quests"><div class="wrap">
+<div class="sec-head"><div><div class="eyebrow">Programs</div><h2>Pick a cartridge.</h2></div><p class="muted">Three programs, one community. Each one is a different way in.</p></div>
+<div class="carts" id="carts"></div>
+</div></section>
+
+<section class="band" id="about-short"><div class="wrap about-short">
+<div>
+<div class="eyebrow">About AGC</div>
 <h2>A community where games bring people together</h2>
 <p class="lead">Since 2023, AGC has been connecting people who care about games and game development in Albania. Through game jams, workshops, talks, and partnerships, we create opportunities to learn, collaborate, and take the next step in games.</p>
 <a class="btn sec" href="#about">More about AGC</a>
 </div>
-<div class="areas" id="areas"></div>
+<div class="moments" id="moments"></div>
 </div></section>
 
-<section class="band alt" id="quests"><div class="wrap">
-<div class="sec-head"><h2>Choose your quest</h2><p class="muted" style="margin:0">Three programs, one community.</p></div>
-<div class="quests" id="qlist"></div>
-</div></section>
-
-<section class="band" id="join"><div class="wrap join">
+<section class="band alt" id="join"><div class="wrap join">
 <div>
+<div class="eyebrow">Get involved</div>
 <h2>There’s a place for you in the game community.</h2>
 <p class="lead">Want to make games, share your skills, volunteer, mentor, or partner with AGC? Tell us how you’d like to get involved.</p>
-<p class="note">Prototype: this form doesn’t save anything yet. In the real site it goes to the database and the team gets notified.</p>
+<p class="lead" style="color:var(--ink)">Pick your class, and your pixel joins the qilim.</p>
+<p class="note">Prototype: nothing is saved to a server yet. Your pixel stays in this browser only.</p>
 </div>
 <div id="joinbox">
 <form id="jf" novalidate>
 <div><label for="jn">Name</label><input id="jn" autocomplete="name" placeholder="Arta Hoxha"><div class="err" id="jn-e"></div></div>
 <div><label for="je">Email</label><input id="je" type="email" autocomplete="email" placeholder="arta@example.com"><div class="err" id="je-e"></div></div>
-<div><label id="jc-l">I’m interested in… <span class="muted" style="font-weight:400">(pick your class)</span></label><div class="chips" id="jc" role="group" aria-labelledby="jc-l"></div><div class="err" id="jc-e"></div></div>
+<div><label id="jc-l">I’m interested in…</label><div class="chips" id="jc" role="group" aria-labelledby="jc-l"></div><div class="err" id="jc-e"></div></div>
 <div><label for="jm">Message</label><textarea id="jm" placeholder="I’m a 3D artist and would love to help at the next jam."></textarea></div>
+<label class="check"><input type="checkbox" id="jshow" checked> Show my first name on my pixel</label>
 <div><button class="btn pri" type="submit">Send my interest</button></div>
 </form></div>
 </div></section>
 </main>
 
 <main data-view="about">
-<section class="phero band"><div class="wrap">
+<section class="band blue"><div class="wrap">
 <div class="crumb"><a href="#home">Home</a> / About AGC</div>
-<h1>A community built by the people who love games</h1>
+<h1 data-decode>A community built by the people who love games</h1>
 <p class="lead">The Albanian Gaming Community (AGC) is a grassroots initiative started in 2023 by people passionate about games and the potential of the industry in Albania.</p>
 </div></section>
-<div class="qilim" aria-hidden="true"></div>
+<div class="qilim move" aria-hidden="true"></div>
 <section class="band"><div class="wrap two">
 <div><h2>Why we started</h2><p>At the time, there were few opportunities for people interested in making games to meet, learn, and build together. We believed that Albania had young people with the talent and drive to create games, and that bringing them together could help the industry grow.</p></div>
 <div><h2>Our mission</h2><p class="big-q">AGC helps people turn their passion for games into the skills, connections, and opportunities to build games and pursue a career in the industry.</p></div>
 </div></section>
-<section class="band alt"><div class="wrap"><h2>We work across three areas</h2><div class="quests" id="areas2" style="margin-top:24px"></div></div></section>
-<section class="band"><div class="wrap two">
+<section class="band alt"><div class="wrap"><h2>We work across three areas</h2><div class="areas" id="areas"></div></div></section>
+<section class="band"><div class="wrap"><div class="sec-head"><h2>Our journey so far</h2><p class="muted">Hover a photo to see it in full colour.</p></div><div class="journey" id="journey"></div></div></section>
+<section class="band alt"><div class="wrap two">
 <div><h2>A community built by the community</h2><p>AGC is open to anyone who loves games and wants to learn more, get involved, or help create opportunities for others. People can take part in events, volunteer, mentor, or contribute in their own way.</p></div>
 <div><p class="big-q">The community is not just who we serve. It’s what we build together.</p></div>
 </div></section>
@@ -299,15 +413,15 @@ footer a,footer button.lk{color:#eef2ff;font:500 16px "Space Grotesk";background
 <main data-view="program" id="prog"></main>
 
 <main data-view="apply-gameon">
-<section class="phero band"><div class="wrap">
+<section class="band blue"><div class="wrap">
 <div class="crumb"><a href="#home">Home</a> / <a href="#gameon">GameON</a> / Apply</div>
-<h1>Apply to GameON</h1>
+<h1 data-decode>Apply to GameON</h1>
 <p class="lead">From players to creators. Tell us a bit about you and which part of game-making you want to try.</p>
 </div></section>
 <section class="band"><div class="wrap two">
 <div>
 <div class="banner"><span class="badge b-soon">Preview</span><span>Applications open 14 December 2026. This is how the form will look.</span></div>
-<h2 style="font-size:24px">What happens next</h2>
+<h2 style="font-size:24px">Quest log</h2>
 <div class="tl" style="margin-top:18px">
 <div><b>Apply</b><span class="muted">Fill in the form. You get a confirmation email.</span></div>
 <div><b>Discovery Day</b><span class="muted">Join a public day in Tirana, Vlora, or Kukës.</span></div>
@@ -335,21 +449,22 @@ footer a,footer button.lk{color:#eef2ff;font:500 16px "Space Grotesk";background
 </main>
 
 <footer>
-<div class="qilim" aria-hidden="true" style="opacity:.9"></div>
-<div class="band wrap">
+<div class="qilim move" aria-hidden="true"></div>
+<div class="band"><div class="wrap fgrid">
 <div>
 <svg class="flogo" viewBox="148 171 1508 546" role="img" aria-label="AGC, Albanian Gaming Community"><use href="#mk"/><use href="#wm"/></svg>
 <p style="margin-top:18px;color:#aab6e4">Connecting people who play, make, and support games in Albania.</p>
-</div>
 <div class="flinks">
 <a href="#home" data-go="quests">Programs</a>
 <button class="lk" data-link="instagram">Instagram</button>
 <button class="lk" data-link="linkedin">LinkedIn</button>
 <button class="lk" data-link="email">Email</button>
-<button class="discord" id="discord"><svg viewBox="0 0 13 10" aria-hidden="true" shape-rendering="crispEdges"><path fill="currentColor" d="M2 1h3v1h3V1h3v1h1v2h1v4h-1v1h-2V8H3v1H1V8H0V4h1V2h1z"/><path fill="#111A3A" d="M3 4h2v2H3zM8 4h2v2H8z"/></svg>Join our Discord</button>
 </div>
+<div style="margin-top:24px"><button class="discord" id="discord"><svg viewBox="0 0 13 10" aria-hidden="true" shape-rendering="crispEdges"><path fill="currentColor" d="M2 1h3v1h3V1h3v1h1v2h1v4h-1v1h-2V8H3v1H1V8H0V4h1V2h1z"/><path fill="#111A3A" d="M3 4h2v2H3zM8 4h2v2H8z"/></svg>Join our Discord</button></div>
 </div>
-<div class="legal">© 2026 Albanian Gaming Community · Prototype for team review</div>
+<div><div class="px" style="color:#aab6e4;margin-bottom:10px">Credits · hover to pause</div><div class="credits"><div class="roll" id="roll"></div></div></div>
+</div></div>
+<div class="legal">© 2026 Albanian Gaming Community · Prototype for team review · Photos from AGC and Coolab events</div>
 </footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"><span class="px" id="tt">Achievement</span><span id="tm"></span></div>
@@ -359,76 +474,187 @@ footer a,footer button.lk{color:#eef2ff;font:500 16px "Space Grotesk";background
 const LINKS={discord:"",instagram:"",linkedin:"",email:""};
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const root=document.documentElement;
+const isDark=()=>root.dataset.theme?root.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const PAL={n:"#111A3A",b:"#124BD8",c:"#00DDEB",l:"#A5F500",w:"#FFFFFF",k:"#F2C59B",o:"#FF8A3D",p:"#FF6FA5",y:"#FFD447",g:"#8A93B2",d:"#5A6385",v:"#7A5CFF"};
+const spr=(m,ox,oy,s,pal=PAL)=>m.map((r,y)=>[...r].map((ch,x)=>ch!=="."&&pal[ch]?`<rect x="${ox+x*s}" y="${oy+y*s}" width="${s}" height="${s}" fill="${pal[ch]}"/>`:"").join("")).join("");
 
-const qsvg=c=>`<svg xmlns='http://www.w3.org/2000/svg' width='56' height='28' shape-rendering='crispEdges'><g fill='${c[0]}'><rect x='24' y='0' width='8' height='4'/><rect x='20' y='4' width='16' height='4'/><rect x='16' y='8' width='8' height='4'/><rect x='32' y='8' width='8' height='4'/><rect x='12' y='12' width='8' height='4'/><rect x='36' y='12' width='8' height='4'/><rect x='16' y='16' width='8' height='4'/><rect x='32' y='16' width='8' height='4'/><rect x='20' y='20' width='16' height='4'/><rect x='24' y='24' width='8' height='4'/></g><rect x='26' y='12' width='4' height='4' fill='${c[2]}'/><g fill='${c[1]}'><rect x='0' y='12' width='4' height='4'/><rect x='52' y='12' width='4' height='4'/><rect x='4' y='8' width='4' height='4'/><rect x='4' y='16' width='4' height='4'/><rect x='48' y='8' width='4' height='4'/><rect x='48' y='16' width='4' height='4'/></g></svg>`;
-const qurl="url(\"data:image/svg+xml,"+encodeURIComponent(qsvg(["#124BD8","#00DDEB","#A5F500"]))+"\")";
-$$(".qilim").forEach(q=>q.style.backgroundImage=qurl);
+/* qilim strip */
+const qsvg=`<svg xmlns='http://www.w3.org/2000/svg' width='48' height='24' shape-rendering='crispEdges'><g fill='#124BD8'><rect x='21' y='0' width='6' height='3'/><rect x='18' y='3' width='12' height='3'/><rect x='15' y='6' width='6' height='3'/><rect x='27' y='6' width='6' height='3'/><rect x='12' y='9' width='6' height='6'/><rect x='30' y='9' width='6' height='6'/><rect x='15' y='15' width='6' height='3'/><rect x='27' y='15' width='6' height='3'/><rect x='18' y='18' width='12' height='3'/><rect x='21' y='21' width='6' height='3'/></g><rect x='22' y='10' width='4' height='4' fill='#A5F500'/><g fill='#00DDEB'><rect x='0' y='10' width='3' height='4'/><rect x='45' y='10' width='3' height='4'/><rect x='3' y='7' width='3' height='3'/><rect x='3' y='14' width='3' height='3'/><rect x='42' y='7' width='3' height='3'/><rect x='42' y='14' width='3' height='3'/></g></svg>`;
+const qurl="url(\"data:image/svg+xml,"+encodeURIComponent(qsvg)+"\")";
+const paintQ=()=>$$(".qilim").forEach(q=>q.style.backgroundImage=qurl);paintQ();
 
+/* sounds */
+let snd=false,ac=null;
+function beep(f=660,d=.07,type="square"){if(!snd)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.06,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
+const tune=n=>n.forEach((f,i)=>setTimeout(()=>beep(f,.08),i*80));
+const sndIcon=on=>`<svg width="20" height="20" viewBox="0 0 8 8" shape-rendering="crispEdges"><path fill="currentColor" d="M0 3h2v2H0zM2 2h1v4H2zM3 1h1v6H3z"/>${on?'<path fill="currentColor" d="M5 2h1v1H5zM5 5h1v1H5zM6 3h1v2H6z"/>':'<path fill="currentColor" d="M5 2h1v1H5zM7 2h1v1H7zM6 3h1v2H6zM5 5h1v1H5zM7 5h1v1H7z"/>'}</svg>`;
+const sb=$("#snd");sb.innerHTML=sndIcon(false);
+sb.addEventListener("click",()=>{snd=!snd;sb.setAttribute("aria-pressed",snd);sb.innerHTML=sndIcon(snd);if(snd)tune([523,659,784])});
+document.addEventListener("click",e=>{if(e.target.closest("[data-snd],.btn.pri"))beep(880,.06)});
+
+/* data */
 const P={
-"game-jam":{name:"Game Jam Albania",status:"soon",hero:"Make a game. Find your team. Bring an idea to life.",sub:"Game Jam Albania brings people together to create original games in a collaborative, 48-hour sprint.",short:"Create an original game with a team in a 48-hour sprint.",
+"game-jam":{name:"Game Jam Albania",short:"Make a game in 48 hours with a team, a secret theme, and mentors at your side.",status:"soon",hero:"Make a game. Find your team. Bring an idea to life.",sub:"Game Jam Albania brings people together to create original games in a collaborative, 48-hour sprint.",
+art:"jam",specs:[["Players","16–35"],["Play time","48 hours"],["Mode","Co-op, teams up to 4"],["Where","Tirana"],["Next","29 Jan–1 Feb 2027"]],
 about:"Organized by the Albanian Gaming Community, Game Jam Albania is a hands-on opportunity to meet other creators, experiment with ideas, and build a game together. Teams work from a shared prompt and develop a prototype during the jam.",
-who:"Young people interested in games, including developers, designers, artists, writers, musicians, and first-time jammers.",age:"16–35",
+who:"Young people aged 16–35 interested in games, including developers, designers, artists, writers, musicians, and first-time jammers.",
 action:"Participants form teams, develop their game concepts, and get support from mentors. The jam concludes with teams presenting their work to the community.",
-steps:["Get the prompt","Form teams","Build with mentors","Present your game"],
-hlLabel:"The 2025 edition",hl:[[150,"+","participants"],[29,"","teams"],[27,"","games submitted"]],
+steps:["Discover the secret theme","Form your team","Build with mentors","Playtest","Present your game"],
+achs:[["150+","jammers in 2025"],["27","games shipped in 2025"],["~40%","women participants"],["12","mentors from the region"],["4","international jury members"],["Gamescom","trip for the 2024 winners"]],
+photos:[["gj3-edition-backdrop","Game Jam 3.0 backdrop","October 2025, Tirana"],["gj3-stage-storybook-presentation","Teams presenting","Game Jam 3.0 showcase"],["jammers-coding-film","Heads down","48 hours of building"],["gj3-participants-evening","Jam night","Snacks, energy drinks, ideas"]],
 next:"Game Jam Albania 4.0 is planned for 29 January–1 February 2027 in Tirana. Follow AGC for registration details and updates.",
-dates:[["29 Jan–1 Feb 2027","Game Jam Albania 4.0, Tirana"],["20 Feb 2027","Game Jam Playtest"]],nextShort:"29 Jan–1 Feb 2027",where:"Tirana",
-partners:"Game Jam Albania is organized by AGC with support from mentors, partners, and the wider gaming community.",
-cta:["Registration isn’t open yet","Leave your details and we’ll let you know when registration opens.","Get notified","join"]},
-"gameon":{name:"GameON: From Players to Creators",status:"soon",hero:"Play games. Learn how to make them.",sub:"GameON helps young people in Albania take their interest in games from playing to creating.",short:"Go from playing games to making them, with Unity, mentors, and a national showcase.",
+dates:[["29 Jan–1 Feb 2027","Game Jam Albania 4.0, Tirana"],["20 Feb 2027","Game Jam Playtest"]],
+partners:"Game Jam Albania is organized by AGC with support from mentors, partners, and the wider gaming community. Past supporters include EU Code Week, Junior Achievement of Albania, EU4Innovation, the Agency for the Creative Industries, Outerlynx, Tika Studio, LeFuture, Geekroom, and Coolab.",
+cta:["Registration isn’t open yet","Leave your details and we’ll let you know when registration opens.","Get notified","join"],extra:"jam"},
+"gameon":{name:"GameON: From Players to Creators",short:"Go from playing games to making them, with Unity, mentors, and a national showcase.",status:"soon",hero:"Play games. Learn how to make them.",sub:"GameON helps young people in Albania take their interest in games from playing to creating.",
+art:"on",specs:[["Players","15–30"],["Play time","Dec 2026–Jun 2027"],["Mode","Solo, then teams"],["Where","Tirana, Vlora, Kukës + online"],["Next","Registration 14 Dec"]],
 about:"GameON: From Players to Creators builds practical skills in game development, digital content, and game entrepreneurship. Participants will work with tools such as Unity and learn from examples across the U.S. gaming industry.",
-who:"High school and university students, young professionals, and aspiring tech creators interested in gaming and esports.",age:"15–30",
+who:"Young people aged 15–30, including high school and university students, young professionals, and aspiring tech creators interested in gaming and esports.",
 action:"The program will include public Discovery Days at the American Corners in Tirana, Vlora, and Kukës. Around 40 selected participants will join a four-week hybrid Creator Lab covering Unity, art and digital content, games as a business, and pitching. Around 10 teams will then develop game prototypes remotely, with one-on-one mentoring, before Build & Demo Days and a national showcase in Tirana.",
 steps:["Discovery Days","Creator Lab","Remote prototyping","Build & Demo Days","National showcase"],
-hlLabel:"Program targets",hl:[[300,"","young people reached"],[40,"","Creator Track participants"],[10,"","playable prototypes"],[1,"","free beginner’s guide to games"]],
-next:"Registration opens 14 December 2026. The program runs until June 2027.",
-dates:[["14 Dec 2026","Registration opens"],["9 Jan 2027","First Discovery Day, Tirana"],["5 Jun 2027","National showcase, Tirana"]],nextShort:"9 Jan 2027",where:"Tirana, Vlora, Kukës",
+achs:[["300","young people reached",1],["40","complete the Creator Track",1],["10","playable prototypes",1],["1","free beginner’s guide to games",1]],achNote:"Program goals, unlocked as GameON runs.",
+photos:[["game-on-neon-sign","Game on","Spotted at Gamescom 2024"],["panel-agc-embassy-banners","AGC and the U.S. Embassy Tirana","GameChangers talk, 2024"]],
+next:"Registration opens 14 December 2026. The first Discovery Day is planned for 9 January 2027 in Tirana. The program runs until June 2027, ending with a national showcase on 5 June 2027 in Tirana.",
+dates:[["14 Dec 2026","Registration opens"],["9 Jan 2027","First Discovery Day, Tirana"],["5 Jun 2027","National showcase, Tirana"]],
 contact:"For questions, contact GameON Coordinator Lorena Gjana at lorena.gjana@gmail.com.",
 partners:"Funded by the U.S. Embassy Tirana’s Public Affairs Section and delivered with the American Corners in Tirana, Vlora, and Kukës.",
 legal:"The opinions, findings, and conclusions expressed are those of the author and do not necessarily reflect those of the U.S. Department of State.",
 cta:["Ready to create?","Applications open 14 December 2026.","Apply now","apply-gameon"]},
-"community":{name:"Community that Matters by One",status:"live",hero:"A stronger community makes more room to create.",sub:"Community that Matters by One supports the growth of Albania’s gaming community through opportunities to meet, learn, make games, and share ideas.",short:"Meet, learn, make games, and share ideas through talks, workshops, and playtests.",
+"community":{name:"Community that Matters by One",short:"Meet, learn, make games, and share ideas through talks, workshops, and playtests.",status:"live",hero:"A stronger community makes more room to create.",sub:"Community that Matters by One supports the growth of Albania’s gaming community through opportunities to meet, learn, make games, and share ideas.",
+art:"com",specs:[["Players","Everyone"],["Play time","Ongoing"],["Mode","Drop in"],["Where","Coolab, Tirana"],["Next","19 Dec 2026"]],
 about:"This collaboration between AGC, ONE, and Coolab supports activities that help Albania’s gaming community grow and connect. The program brings together game creators, players, students, and people curious about the industry.",
-who:"Gamers, developers, students, aspiring creators, and others interested in Albania’s gaming community.",age:"Open to all",
-action:"Completed and upcoming activities in the program:",
-acts:[["Done","Community Spotlight Podcast: Building the Albanian Gaming Community",1],["Done","AGC Talks: Albanian Games, Culture & Tourism",1],["19 Dec 2026","Getting Started with Unity",0],["29 Jan–1 Feb 2027","Game Jam Albania 4.0",0],["20 Feb 2027","Game Jam Playtest",0]],
-hlText:"The program connects conversations about Albanian-made games with practical opportunities to learn, create prototypes, and get feedback from the community.",
+who:"Gamers, developers, students, aspiring creators, and others interested in Albania’s gaming community.",
+action:"Completed activities include the Community Spotlight Podcast and AGC Talks. Upcoming gaming activities are listed below.",
+achs:[["Done","Community Spotlight Podcast: Building the Albanian Gaming Community"],["Done","AGC Talks: Albanian Games, Culture & Tourism"],["19 Dec","Getting Started with Unity",1],["29 Jan","Game Jam Albania 4.0",1],["20 Feb","Game Jam Playtest",1]],achNote:"Completed activities are unlocked. Upcoming ones unlock as they happen.",
+photos:[["game-screenshot-fortune-teller","Carnival of Souls","A game shown at an AGC gaming meetup, 2024"],["talk-agc-banner","Game Divas","Women in games talks, Tirana 2025"],["coolab-workshop-group","Community at Coolab","Workshop night, 2025"]],photoNote:"Earlier AGC community events",
 next:"Join an upcoming activity or follow AGC for dates, registration details, and announcements.",
-dates:[["19 Dec 2026","Getting Started with Unity, Coolab"],["29 Jan–1 Feb 2027","Game Jam Albania 4.0"],["20 Feb 2027","Game Jam Playtest"]],nextShort:"19 Dec 2026",where:"Coolab, Tirana",
+dates:[["19 Dec 2026","Getting Started with Unity, Coolab"],["29 Jan–1 Feb 2027","Game Jam Albania 4.0"],["20 Feb 2027","Game Jam Playtest"]],
 partners:"A collaboration between the Albanian Gaming Community, ONE, and Coolab.",
 cta:["Join an upcoming activity","Tell us you’re interested and we’ll send you the details.","Get involved","join"]}
 };
-const badge=s=>s==="live"?`<span class="badge b-live"><i></i>Live · ongoing</span>`:`<span class="badge b-soon">Loading… coming soon</span>`;
-
-$("#pmenu").innerHTML=Object.entries(P).map(([k,p])=>`<a href="#${k}"><span>${p.name}</span>${p.status==="live"?'<span class="px" style="color:var(--limeText)">Live</span>':'<span class="px muted">Soon</span>'}</a>`).join("");
-$("#qlist").innerHTML=Object.entries(P).map(([k,p])=>`<a class="quest cut" href="#${k}">${badge(p.status)}<h3>${p.name}</h3><p>${p.short}</p><div class="go"><span>${p.age}</span><span>Enter →</span></div></a>`).join("");
-
-const icon=t=>{const m={skill:["0010100","0111110","1101011","1111111","0111110","0010100","0001000"],link:["1100011","1100011","0011100","0011100","0011100","1100011","1100011"],star:["0001000","0011100","1111111","0111110","0011100","0110110","1100011"]}[t];return `<svg viewBox="0 0 7 7" shape-rendering="crispEdges" aria-hidden="true">${m.map((r,y)=>[...r].map((c,x)=>c==="1"?`<rect x="${x}" y="${y}" width="1" height="1" fill="${(x+y)%3?"#124BD8":"#00DDEB"}"/>`:"").join("")).join("")}<rect x="3" y="3" width="1" height="1" fill="#A5F500"/></svg>`};
+const EDITIONS=[
+{k:"1.0",yr:2023,theme:"Dreams",nums:[["60+","participants"],["10","teams"],["9","games"],["10","regional mentors"]],text:"The first Game Jam Albania was about proving something simple: Albania has people who want to make games. For many, it was their first game, their first team, or the first time meeting others who wanted to make games.",win:"1st place: Dreamwalker",link:"https://itch.io/jam/game-jam-tirana/entries"},
+{k:"2.0",yr:2024,theme:"Once Upon a Time",nums:[["100+","participants"],["12","regional mentors"],["Gamescom","trip for the winners"]],text:"Game Jam came back bigger, with school sessions, workshops, mentorship, and a public awards ceremony. The winning team took an Albanian-made game to Gamescom 2024 in Germany.",win:"1st place: In Memory of Guadalupe",link:"https://itch.io/jam/game-jam-tirana-20/entries"},
+{k:"3.0",yr:2025,theme:"Only one rule",nums:[["150+","participants"],["29","teams"],["27","games submitted"],["15","volunteers"]],text:"Bigger, more international, more ambitious. Teams from Albania, Kosovo, and North Macedonia, 12 mentors, and a jury from four countries. Returning jammers came back with stronger teams and newcomers built their first games.",win:"Winners: ApeMafia, Kuzat, Made in Korça",link:"https://itch.io/jam/game-jam-3-0/entries"},
+{k:"4.0",yr:2027,theme:"Secret",lock:1,nums:[["29 Jan","–1 Feb 2027"],["?","theme revealed at the opening"]],text:"The next level. Registration details are coming soon.",win:"Your team, maybe?"}];
+const GAMES=[
+["Dreamwalker","1.0 · Dreams","1st place 1.0. Lemmings meets Monument Valley: give sleepwalkers traits and guide them safely to bed.","https://prisma-games-llc.itch.io/dreamwalker",1],
+["Rebirth","1.0 · Dreams","A first-person game about grief, made in Unity, that ends with a choice only you can make.","https://aleks-p.itch.io/rebirth",1],
+["In Memory of Guadalupe","2.0 · Once Upon a Time","1st place 2.0. Gather flowers, candles, and keepsakes in your grandma’s home to build an altar on the Day of the Dead.","https://itch.io/jam/game-jam-tirana-20/entries",2],
+["The Tales Experiment","2.0 · Once Upon a Time","Reverse time to solve puzzles in an eerie lab of broken fairy tales. Made in Unreal Engine 5.","https://itch.io/jam/game-jam-tirana-20/entries",2],
+["Quest for the Golden Jam","2.0 · Once Upon a Time","A Time Templar jumps between 1924, 2024, and 3024 to find the elusive Golden Jam.","https://itch.io/jam/game-jam-tirana-20/entries",2],
+["Na ishte një shumëzim","2.0 · Once Upon a Time","A multiplication sign escapes Tirana’s park at dusk. A pun on “herë”, which means both “time” and “times”.","https://teamcloud.itch.io/cloudshumezimi",2],
+["The Three Brother Pigs","2.0 · Once Upon a Time","You’re the wolf. Dodge rocks and fire while you take down the houses, in 3D with a BeepBox soundtrack.","https://nova0a.itch.io/the-three-little-pigs",2],
+["Curse of the Lost Loves","2.0 · Once Upon a Time","A pixelated ogre cracks door passcodes across a cursed kingdom to find his love.","https://eziodafirenze.itch.io/curse-of-the-lost-loves",2],
+["All 27 games from 3.0","3.0 · Only one rule","Browse every game made at Game Jam Albania 3.0, including the winners ApeMafia, Kuzat, and Made in Korça.","https://itch.io/jam/game-jam-3-0/entries",3]];
+const QUOTES=[
+["Soni Seli · winner 2.0","Hearing our game announced as the winner was surreal, and the opportunity to go to Gamescom 2024 was a dream come true."],
+["Kristina Culaj · jammer 1.0 + 2.0","It’s a place where I’ve learned, met incredible people, created alongside passionate minds, and had a lot of fun in the process… I make sure to plan my calendar so I never miss the next one."],
+["Justi Hysi · volunteer 2.0","3 unforgettable days (and sleepless nights) full of joy, games, dancing and deep conversations until the early mornings."]];
+const MOMENTS=[["gj3-winners-ceremony","Game Jam 3.0 awards","October 2025"],["team-selfie-gamescom","Gamescom","With the Game Jam 2.0 winners, 2024"],["group-photo-banner","Game Divas","Women in games, Tirana 2025"],["kate-edwards-gamechangers","GameChangers with Kate Edwards","2024"],["meetup-poster-8-aug","Carnival of Souls meetup","Coolab, August 2024"]];
+const JOURNEY=[
+[2023,["AGC starts as a grassroots initiative","Game Jam Albania 1.0, theme “Dreams”: 60+ creatives, 9 games"],["gj2-registration-poster","Game Jam Tirana posters","Where it started"]],
+[2024,["Game Jam 2.0 (April), theme “Once Upon a Time”","Playing Narratives meetup (June) and Carnival of Souls gaming meetup (August) at Coolab","Gamescom in Germany with the 2.0 winners (August)","GameChangers with Kate Edwards, with the U.S. Embassy Tirana (September)"],["talk-embassy-audience","GameChangers with Kate Edwards","Tirana, 2024"]],
+[2025,["Game Divas: empowering women in the gaming industry (June)","Game Jam 3.0 (October): 150+ jammers, 27 games, part of EU Code Week"],["gj3-organizers-red-shirts","The Game Jam 3.0 crew","October 2025"]],
+[2026,["Community that Matters by One with ONE and Coolab: Community Spotlight Podcast, AGC Talks","GameON: From Players to Creators opens registration (December)"],["coolab-workshop-group","Community night at Coolab","2025"]]];
 const AREAS=[["skill","Build skills and knowledge","We create opportunities for people to learn game design, development, and how the games industry works."],["link","Connect creators and studios","We connect Albanian indie developers and studios with one another and with regional and international networks, opening paths to collaboration and global markets."],["star","Raise awareness and support","We help institutions understand the potential of games, the people building them in Albania, and how they can contribute to the industry’s development."]];
-$("#areas").innerHTML=AREAS.map(a=>`<div class="area">${icon(a[0])}<div><h3>${a[1]}</h3><p>${a[2]}</p></div></div>`).join("");
-$("#areas2").innerHTML=AREAS.map(a=>`<div class="quest cut" style="cursor:default">${icon(a[0]).replace("<svg",'<svg width="56" height="56"')}<h3>${a[1]}</h3><p>${a[2]}</p></div>`).join("");
+const CREDITS=[["Game Jam 2025 squad","Arlind Haxhijaj · Lorena Gjana · Esmerina Hidri · Besmir Kthupi"],["Mentors, Game Jam 3.0","Kastriot Parduzi · Berat Hasani · Fatjon Gjata · Vangjus Premti · Ronaldo Cala · Renato Toni · Nertil Zhuri · Ivana Jovičić · Besmir Kthupi · Agnesa Belegu · Ivan Brankovic"],["Jury, Game Jam 3.0","Milica Todorovic (Serbia) · Arianna Lona (Italy) · Genc Buxhelli (Canada) · Carolina Queiroz (Brazil)"],["Volunteers","15 volunteers in 2025, the first to arrive and the last to leave"],["Partners and friends","Coolab · ONE · U.S. Embassy Tirana · American Corners Tirana, Vlora, Kukës · C4Communities · Junior Achievement of Albania · EU Code Week · EU4Innovation · Agency for the Creative Industries · Outerlynx · Tika Studio · LeFuture · Geekroom · Serbian Games Association · Macedonian Games Industry Association"],["And you","Every jammer, speaker, player, and curious first-timer"]];
 
-function renderProgram(k){const p=P[k];
-$("#prog").innerHTML=`<section class="phero band"><div class="wrap"><div class="crumb"><a href="#home">Home</a> / Programs / ${p.name}</div>${badge(p.status)}<h1 style="margin-top:16px">${p.hero}</h1><p class="lead">${p.sub}</p><div class="ctas"><a class="btn pri" href="#${p.cta[3]==="join"?"home":p.cta[3]}" ${p.cta[3]==="join"?'data-go="join"':""}>${p.cta[2]}</a></div></div></section><div class="qilim" aria-hidden="true"></div>
-<section class="band"><div class="wrap pgrid"><div>
-<section><h2>About the program</h2><p>${p.about}</p></section>
-<section><h2>Who it’s for</h2><div class="age">${p.age}</div><p>${p.who}</p></section>
-<section><h2>The program in action</h2><p>${p.action}</p>${p.steps?`<div class="route">${p.steps.map(s=>`<div class="stop">${s}</div>`).join("")}</div>`:""}${p.acts?`<div class="acts">${p.acts.map(a=>`<div class="act ${a[2]?"done":""}"><span class="px" style="color:${a[2]?"var(--ink2)":"var(--limeText)"}">${a[2]?"✓ Done":a[0]}</span><span>${a[1]}</span></div>`).join("")}</div>`:""}</section>
-</div><aside class="side cut" style="clip-path:none"><h3>${p.name}</h3><dl><dt>Status</dt><dd>${p.status==="live"?"Ongoing":"Coming soon"}</dd><dt>Ages</dt><dd>${p.age}</dd><dt>Next</dt><dd>${p.nextShort}</dd><dt>Where</dt><dd>${p.where}</dd></dl><a class="btn pri" style="width:100%;justify-content:center" href="#${p.cta[3]==="join"?"home":p.cta[3]}" ${p.cta[3]==="join"?'data-go="join"':""}>${p.cta[2]}</a></aside></div></section>
-<section class="band alt"><div class="wrap"><div class="sec-head"><h2>Highlights</h2>${p.hlLabel?`<span class="px muted">${p.hlLabel}</span>`:""}</div>${p.hl?`<div class="score">${p.hl.map(h=>`<div class="sc cut"><b data-n="${h[0]}" data-s="${h[1]}">${h[0]}${h[1]}</b><span>${h[2]}</span></div>`).join("")}</div>`:`<p class="big-q">${p.hlText}</p>`}</div></section>
-<section class="band"><div class="wrap two"><div><h2>What’s next</h2><p>${p.next}</p><div class="tl" style="margin-top:20px">${p.dates.map(d=>`<div><b>${d[0]}</b><span class="muted">${d[1]}</span></div>`).join("")}</div>${p.contact?`<p class="note">${p.contact}</p>`:""}</div><div><h2>Partners and support</h2><p>${p.partners}</p>${p.legal?`<p class="note">${p.legal}</p>`:""}</div></div></section>
-<section class="band ctaband"><div class="wrap"><div><h2>${p.cta[0]}</h2><p>${p.cta[1]}</p></div><a class="btn pri" href="#${p.cta[3]==="join"?"home":p.cta[3]}" ${p.cta[3]==="join"?'data-go="join"':""}>${p.cta[2]}</a></div></section>`;
-$$("#prog .qilim").forEach(q=>q.style.backgroundImage=qurl);countUp();}
+/* sprites */
+const S={
+pad:["....nnnnnnnn....","..nnbbbbbbbbnn..",".nbbbbbbbbbbbbn.","nbbwbbbbbbbblbbn","nbwwwbbbbbbcblbn","nbbwbbbbbbbblbbn","nbbbbbnnnnbbbbbn","nbbbbn....nbbbbn",".nbbn......nbbn.","..nn........nn.."],
+arrow:["...nn...","..nlln..",".nlllln.","nllllllN".replace("N","n"),"nnnllnnn","..nlln..","..nlln..","..nnnn.."],
+person:[".nnn.",".kkk.",".kkk.","XXXXX","XXXXX","XXXXX",".n.n.",".n.n."],
+trophy:[".yyyyyyy.","yyyyyyyyy","y.yyyyy.y","y.yyyyy.y",".yyyyyyy.","..yyyyy..","...yyy...","...yyy...",".ooooooo."],
+lock:["..ggggg..",".g.....g.",".g.....g.","ddddddddd","ddddddddd","dddd.dddd","dddd.dddd","ddddddddd"],
+skill:["0010100","0111110","1101011","1111111","0111110","0010100","0001000"],
+link:["1100011","1100011","0011100","0011100","0011100","1100011","1100011"],
+star:["0001000","0011100","1111111","0111110","0011100","0110110","1100011"]};
+const icon7=t=>`<svg viewBox="0 0 7 7" shape-rendering="crispEdges" aria-hidden="true">${S[t].map((r,y)=>[...r].map((c,x)=>c==="1"?`<rect x="${x}" y="${y}" width="1" height="1" fill="${(x+y)%3?"#124BD8":"#00DDEB"}"/>`:"").join("")).join("")}<rect x="3" y="3" width="1" height="1" fill="#A5F500"/></svg>`;
+const person=(c)=>S.person.map(r=>r.replace(/X/g,c));
+function boxArt(k){
+ let bg,body;
+ if(k==="jam"){bg="#124BD8";body=`${[...Array(8)].map((_,i)=>`<rect x="0" y="${i*8}" width="128" height="1" fill="#2a63ee"/>`).join("")}${spr(S.pad,32,22,4)}<text x="64" y="20" text-anchor="middle" font-family="Unbounded,sans-serif" font-weight="800" font-size="15" fill="#A5F500">48H</text>`}
+ else if(k==="on"){bg="#A5F500";body=`${spr(S.arrow,52,2,3)}${spr(S.pad,32,30,4)}`}
+ else{bg="#00DDEB";body=`<rect x="20" y="58" width="88" height="6" fill="#111A3A"/>${spr(person("b"),22,22,4)}${spr(person("p"),54,18,4)}${spr(person("o"),86,22,4)}${spr(S.pad.slice(0,6).map(r=>r),46,52,1.5)}`}
+ return `<svg viewBox="0 0 128 72" shape-rendering="crispEdges" aria-hidden="true"><rect width="128" height="72" fill="${bg}"/>${body}</svg>`;
+}
+const badge=s=>s==="live"?`<span class="badge b-live"><i></i>Live · ongoing</span>`:`<span class="badge b-soon">Loading… coming soon</span>`;
+const cartHTML=(k,p,tag="a")=>`<${tag} class="cart" ${tag==="a"?`href="#${k}"`:""} aria-label="${esc(p.name)}"><div class="sticker">${badge(p.status)}</div><div class="cart-body"><div class="px" style="color:#9aa6d8;font-size:11px">AGC · ${k==="game-jam"?"GJA-04":k==="gameon"?"GON-01":"CTM-01"}</div><div class="cart-label">${boxArt(p.art)}<h3>${esc(p.name)}</h3><p>${esc(p.short)}</p></div><div class="cart-foot"><span>${esc(p.specs[0][1])} · ${esc(p.specs[1][1])}</span><span>${tag==="a"?"Insert →":""}</span></div></div><div class="ridges"></div></${tag}>`;
+const ph=(f,t,s,ar="4/3")=>`<figure class="ph"><div class="in" tabindex="0" style="aspect-ratio:${ar}"><img src="assets/photos/${f}.jpg" alt="${esc(t)}, ${esc(s)}" loading="lazy" decoding="async" data-dither></div><figcaption><b>${esc(t)}</b> · ${esc(s)}</figcaption></figure>`;
 
-const views=$$("[data-view]");
-function route(){const h=location.hash.slice(1)||"home";let v=h;if(P[h]){v="program";renderProgram(h)}else if(!["home","about","apply-gameon"].includes(h))v="home";
-views.forEach(m=>m.classList.toggle("on",m.dataset.view===v));
-if(pending){const id=pending;pending=null;requestAnimationFrame(()=>document.getElementById(id)?.scrollIntoView({behavior:reduce?"auto":"smooth"}))}else window.scrollTo(0,0);
-closeNav();xp();}
-let pending=null;
+$("#pmenu").innerHTML=Object.entries(P).map(([k,p])=>`<a href="#${k}"><span>${esc(p.name)}</span>${p.status==="live"?'<span class="px" style="color:var(--limeT)">Live</span>':'<span class="px muted">Soon</span>'}</a>`).join("");
+$("#carts").innerHTML=Object.entries(P).map(([k,p])=>cartHTML(k,p)).join("");
+$("#moments").innerHTML=MOMENTS.map((m,i)=>ph(m[0],m[1],m[2],i===0?"16/9":i===1?"3/4":"4/3")).join("");
+$("#areas").innerHTML=AREAS.map(a=>`<div class="area">${icon7(a[0])}<h3>${a[1]}</h3><p>${a[2]}</p></div>`).join("");
+$("#journey").innerHTML=JOURNEY.map(j=>`<div class="jrow"><div class="yr">${j[0]}</div><ul>${j[1].map(x=>`<li>${esc(x)}</li>`).join("")}</ul>${ph(j[2][0],j[2][1],j[2][2])}</div>`).join("");
+const credHTML=CREDITS.map(c=>`<h4>${esc(c[0])}</h4><p>${esc(c[1])}</p>`).join("");
+$("#roll").innerHTML=credHTML+(reduce?"":`<div aria-hidden="true">${credHTML}</div>`);
+
+const trophy=(locked)=>`<svg viewBox="0 0 9 9" shape-rendering="crispEdges" aria-hidden="true">${locked?spr(S.lock,0,0,1):spr(S.trophy,0,0,1)}</svg>`;
+function renderProgram(k){const p=P[k];const go=p.cta[3]==="join"?`href="#home" data-go="join"`:`href="#${p.cta[3]}"`;
+let extra="";
+if(p.extra==="jam"){
+extra=`<section class="band"><div class="wrap"><div class="sec-head"><div><div class="eyebrow">Level select</div><h2>Every edition so far</h2></div></div>
+<div class="levels" role="group" aria-label="Editions">${EDITIONS.map((e,i)=>`<button class="lvl${e.lock?" lock":""}" data-lvl="${i}" aria-pressed="${i===2}"><span class="px">Game Jam ${e.k}</span><b>${e.yr}</b><span>Theme: ${e.lock?"secret":esc(e.theme)}</span></button>`).join("")}</div>
+<div class="lvl-panel" id="lvlp"></div></div></section>
+<section class="band alt"><div class="wrap"><div class="sec-head"><div><div class="eyebrow">Game shelf</div><h2>Made in 48 hours</h2></div><div class="shelf-nav"><button class="ic" id="shl" aria-label="Previous games">←</button><button class="ic" id="shr" aria-label="Next games">→</button></div></div>
+<div class="shelf" id="shelf" tabindex="0" aria-label="Games made at Game Jam Albania">${GAMES.map(g=>`<article class="game"><div class="spine e${g[4]}"><span class="px">GJ ${esc(g[1].split(" · ")[0])}</span><span>${esc(g[1].split(" · ")[1])}</span></div><div class="b"><h3>${esc(g[0])}</h3><p>${esc(g[2])}</p><a href="${g[3]}" target="_blank" rel="noopener">Play on itch.io ↗</a></div></article>`).join("")}</div></div></section>
+<section class="band"><div class="wrap"><div class="eyebrow">Player voices</div><h2>What jammers say</h2><div class="quotes">${QUOTES.map(q=>`<div class="dbox"><span class="who">${esc(q[0])}</span><p>${esc(q[1])}</p><span class="more" aria-hidden="true">▼</span></div>`).join("")}</div></div></section>`;}
+$("#prog").innerHTML=`<section class="band blue"><div class="wrap pback">
+<div>${cartHTML(k,p,"div")}</div>
+<div><div class="crumb"><a href="#home">Home</a> / Programs / ${esc(p.name)}</div>${badge(p.status)}<h1 data-decode style="margin-top:16px">${esc(p.hero)}</h1><p class="lead">${esc(p.sub)}</p><div class="ctas"><a class="btn pri" ${go} data-snd>${esc(p.cta[2])}</a></div></div>
+</div></section><div class="qilim move" aria-hidden="true"></div>
+<section class="band"><div class="wrap">
+<div class="specs" aria-label="At a glance">${p.specs.map(s=>`<div><span>${esc(s[0])}</span><b>${esc(s[1])}</b></div>`).join("")}</div>
+<div class="two" style="margin-top:48px"><div><h2>About the program</h2><p>${esc(p.about)}</p></div><div><h2>Who it’s for</h2><p>${esc(p.who)}</p></div></div>
+<div style="margin-top:40px"><h2>How to play</h2><p>${esc(p.action)}</p>${p.steps?`<div class="route">${p.steps.map(s=>`<div class="stop">${esc(s)}</div>`).join("")}</div>`:""}</div>
+</div></section>
+<section class="band alt"><div class="wrap"><div class="sec-head"><div><div class="eyebrow">Achievements</div><h2>Highlights</h2></div>${p.achNote?`<p class="muted">${esc(p.achNote)}</p>`:""}</div>
+<div class="achs">${p.achs.map(a=>`<div class="ach${a[2]?" locked":""}">${trophy(a[2])}<div><b>${esc(a[0])}</b><span>${esc(a[1])}</span></div></div>`).join("")}</div></div></section>
+${p.photos?`<section class="band"><div class="wrap"><div class="sec-head"><div><div class="eyebrow">Screenshots</div><h2>${esc(p.photoNote||"From the program")}</h2></div><p class="muted">Hover or tap a photo to see it in full colour.</p></div><div class="gallery">${p.photos.map(x=>ph(x[0],x[1],x[2])).join("")}</div></div></section>`:""}
+${extra}
+<section class="band ${p.extra?"alt":""}"><div class="wrap two"><div><h2>Next level</h2><p>${esc(p.next)}</p><div class="tl" style="margin-top:20px">${p.dates.map(d=>`<div><b>${esc(d[0])}</b><span class="muted">${esc(d[1])}</span></div>`).join("")}</div>${p.contact?`<p class="note">${esc(p.contact)}</p>`:""}</div><div><h2>Partners and support</h2><p>${esc(p.partners)}</p>${p.legal?`<p class="note">${esc(p.legal)}</p>`:""}</div></div></section>
+<section class="band ctaband"><div class="wrap"><div><h2>${esc(p.cta[0])}</h2><p>${esc(p.cta[1])}</p></div><a class="btn pri" ${go} data-snd>${esc(p.cta[2])}</a></div></section>`;
+paintQ();
+if(p.extra==="jam"){const show=i=>{const e=EDITIONS[i];$$("[data-lvl]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lvl==i));$("#lvlp").innerHTML=`<div><span class="px" style="color:var(--cyanT)">Game Jam ${e.k} · ${e.yr}</span><h3 style="font-size:24px;margin-top:8px">Theme: ${e.lock?"secret until the opening":esc(e.theme)}</h3><p>${esc(e.text)}</p>${e.link?`<a href="${e.link}" target="_blank" rel="noopener">See all ${e.k} games on itch.io ↗</a>`:""}</div><div><div class="nums">${e.nums.map(n=>`<div><b>${esc(n[0])}</b><span>${esc(n[1])}</span></div>`).join("")}</div><span class="badge ${e.lock?"b-soon":"b-live"}">${esc(e.win)}</span></div>`;beep(520+i*90,.06)};
+$$("[data-lvl]").forEach(b=>b.addEventListener("click",()=>show(+b.dataset.lvl)));show(2);
+const sh=$("#shelf");$("#shl").onclick=()=>sh.scrollBy({left:-290,behavior:reduce?"auto":"smooth"});$("#shr").onclick=()=>sh.scrollBy({left:290,behavior:reduce?"auto":"smooth"});
+sh.addEventListener("keydown",e=>{if(e.key==="ArrowRight")sh.scrollBy({left:290});if(e.key==="ArrowLeft")sh.scrollBy({left:-290})});}
+}
+
+/* dithered photos */
+const DP=[[17,26,58],[18,75,216],[0,221,235],[238,242,255]];
+const BAY=[[0,8,2,10],[12,4,14,6],[3,11,1,9],[15,7,13,5]];
+function dither(img){if(img.dataset.done)return;const box=img.parentElement;const ar=box.clientWidth/box.clientHeight||4/3;const w=Math.max(56,Math.min(150,Math.round(box.clientWidth/5))),h=Math.max(8,Math.round(w/ar));
+try{const c=document.createElement("canvas");c.width=w;c.height=h;const g=c.getContext("2d");const iw=img.naturalWidth,ih=img.naturalHeight;let sw=iw,sh=iw/ar;if(sh>ih){sh=ih;sw=ih*ar}g.drawImage(img,(iw-sw)/2,(ih-sh)/2,sw,sh,0,0,w,h);
+const d=g.getImageData(0,0,w,h),a=d.data;for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=(y*w+x)*4;let L=(a[i]*.3+a[i+1]*.59+a[i+2]*.11)/255;L=Math.min(1,Math.max(0,L*1.1-.03+(BAY[y%4][x%4]/16-.5)*.28));const q=DP[Math.min(3,Math.floor(L*4))];a[i]=q[0];a[i+1]=q[1];a[i+2]=q[2]}
+g.putImageData(d,0,0);box.appendChild(c);img.dataset.done=1}catch(e){}}
+function initPhotos(scope=document){scope.querySelectorAll("img[data-dither]").forEach(img=>{if(img.complete&&img.naturalWidth)dither(img);else img.addEventListener("load",()=>dither(img),{once:true})});
+scope.querySelectorAll(".ph .in").forEach(b=>{if(b.dataset.t)return;b.dataset.t=1;b.addEventListener("click",()=>b.parentElement.classList.toggle("open"))})}
+
+/* headline decode */
+const GL="▓▒░█<>/\\#*+=AGC01";
+function decode(scope){if(reduce)return;scope.querySelectorAll("[data-decode]").forEach(el=>{const t=el.dataset.txt||(el.dataset.txt=el.textContent);el.setAttribute("aria-label",t);let f=0;const n=18;const tick=()=>{f++;el.textContent=[...t].map((ch,i)=>ch===" "||i<(f/n)*t.length?ch:GL[(Math.random()*GL.length)|0]).join("");if(f<n)setTimeout(tick,32);else el.textContent=t};tick()})}
+
+/* pixel dissolve */
+const fx=$("#fx"),fg=fx.getContext("2d");
+function dissolve(mid){if(reduce){mid();return}const cols=18,rows=Math.max(8,Math.round(cols*innerHeight/innerWidth));fx.width=cols;fx.height=rows;const cells=[...Array(cols*rows).keys()].sort(()=>Math.random()-.5);let i=0,phase=0;const per=Math.ceil(cells.length/7);const col=isDark()?"#124BD8":"#111A3A";
+const step=()=>{for(let n=0;n<per&&i<cells.length;n++,i++){const c=cells[i],x=c%cols,y=(c/cols)|0;if(phase===0){fg.fillStyle=(x+y)%5?col:"#A5F500";fg.fillRect(x,y,1,1)}else fg.clearRect(x,y,1,1)}
+if(i>=cells.length){if(phase===0){phase=1;i=0;mid();cells.sort(()=>Math.random()-.5)}else{fg.clearRect(0,0,cols,rows);return}}requestAnimationFrame(step)};step()}
+
+/* router */
+const views=$$("[data-view]");let pending=null,first=true,cur="";
+function show(){const h=location.hash.slice(1)||"home";let v=h;if(P[h]){v="program";renderProgram(h)}else if(!["home","about","apply-gameon"].includes(h))v="home";cur=v;
+views.forEach(m=>m.classList.toggle("on",m.dataset.view===v));const m=$(`[data-view="${v}"]`);initPhotos(m);decode(m);
+if(pending){const id=pending;pending=null;requestAnimationFrame(()=>document.getElementById(id)?.scrollIntoView({behavior:"auto"}))}else window.scrollTo(0,0);
+closeNav();xp();scene.active(v==="home")}
+function route(){if(first){first=false;show();return}dissolve(show)}
 document.addEventListener("click",e=>{const a=e.target.closest("[data-go]");if(!a)return;e.preventDefault();const id=a.dataset.go;
-if((location.hash.slice(1)||"home")==="home"){document.getElementById(id)?.scrollIntoView({behavior:reduce?"auto":"smooth"});closeNav()}else{pending=id;location.hash="home"}});
-$$("[data-top]").forEach(a=>a.addEventListener("click",e=>{if((location.hash.slice(1)||"home")==="home"){e.preventDefault();window.scrollTo({top:0,behavior:reduce?"auto":"smooth"})}}));
+if((location.hash.slice(1)||"home")==="home"&&cur==="home"){document.getElementById(id)?.scrollIntoView({behavior:reduce?"auto":"smooth"});closeNav()}else{pending=id;if(location.hash==="#home")dissolve(show);else location.hash="home"}});
+$$("[data-top]").forEach(a=>a.addEventListener("click",e=>{if(cur==="home"){e.preventDefault();window.scrollTo({top:0,behavior:reduce?"auto":"smooth"})}}));
 addEventListener("hashchange",route);
 
 const dd=$("#dd"),ddb=$("#ddb");
@@ -439,75 +665,127 @@ bur.addEventListener("click",()=>{const o=nav.classList.toggle("open");bur.setAt
 function closeNav(){nav.classList.remove("open");bur.setAttribute("aria-expanded","false");bur.textContent="☰";dd.classList.remove("open")}
 $$(".menu a").forEach(a=>a.addEventListener("click",closeNav));
 
-const root=document.documentElement,th=$("#theme");
-const isDark=()=>root.dataset.theme?root.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;
-const setIcon=()=>th.innerHTML=isDark()?`<svg width="20" height="20" viewBox="0 0 7 7" shape-rendering="crispEdges"><path fill="currentColor" d="M3 0h1v1H3zM3 6h1v1H3zM0 3h1v1H0zM6 3h1v1H6zM2 2h3v3H2z"/></svg>`:`<svg width="20" height="20" viewBox="0 0 7 7" shape-rendering="crispEdges"><path fill="currentColor" d="M2 0h3v1H2zM1 1h2v1H1zM0 2h2v3H0zM1 5h2v1H1zM2 6h4v-1H2zM5 4h2v1H5z"/></svg>`;
-try{const s=localStorage.getItem("agc-theme");if(s)root.dataset.theme=s}catch(e){}
-setIcon();
-th.addEventListener("click",()=>{root.dataset.theme=isDark()?"light":"dark";try{localStorage.setItem("agc-theme",root.dataset.theme)}catch(e){}setIcon()});
-
-let tTimer;
-function toast(t,m){$("#tt").textContent=t;$("#tm").textContent=m;const el=$("#toast");el.classList.add("show");clearTimeout(tTimer);tTimer=setTimeout(()=>el.classList.remove("show"),3600)}
+/* toast */
+let tT;function toast(t,m){$("#tt").textContent=t;$("#tm").textContent=m;const el=$("#toast");el.classList.add("show");clearTimeout(tT);tT=setTimeout(()=>el.classList.remove("show"),3800)}
 $("#sq").addEventListener("click",()=>toast("Shqip","The Albanian version goes live once the team has reviewed the text."));
 $$("[data-link]").forEach(b=>b.addEventListener("click",()=>{const u=LINKS[b.dataset.link];if(u)window.open(u,"_blank");else toast("Link missing","Add the "+b.textContent+" link before launch.")}));
-$("#discord").addEventListener("click",()=>{const d=$("#discord");d.classList.remove("go");void d.offsetWidth;d.classList.add("go");pixelRain(30);
-setTimeout(()=>{if(LINKS.discord)window.open(LINKS.discord,"_blank");else toast("Joining server","Here it would open the AGC Discord. Add the invite link before launch.")},reduce?0:900)});
+$("#discord").addEventListener("click",()=>{const d=$("#discord");d.classList.remove("go");void d.offsetWidth;d.classList.add("go");rain(30);tune([392,523,659,784]);setTimeout(()=>{if(LINKS.discord)window.open(LINKS.discord,"_blank");else toast("Joining server","This would open the AGC Discord. Add the invite link before launch.")},reduce?0:900)});
 
+/* ===== Tirana scene ===== */
+const scene=(()=>{const cv=$("#city"),ctx=cv.getContext("2d");const H=120;let W=400,stat=null,wins=[],blds=[],stars=[],clouds=[],hover=-1,on=true,vis=true,t=0,last=0;
+const shade=(h,k)=>{const n=parseInt(h.slice(1),16);const r=Math.round((n>>16)*k),g=Math.round((n>>8&255)*k),b=Math.round((n&255)*k);return`rgb(${r},${g},${b})`};
+function build(){const cw=cv.parentElement.clientWidth||800;const s=cw<640?2.5:cw<1100?3.2:3.6;W=Math.max(150,Math.round(cw/s));cv.width=W;cv.height=H;cv.parentElement.style.aspectRatio=`${W}/84`;
+let seed=11;const R=()=>(seed=seed*16807%2147483647)/2147483647;const dark=isDark();const o=document.createElement("canvas");o.width=W;o.height=H;const g=o.getContext("2d");const P1=(x,y,c)=>{g.fillStyle=c;g.fillRect(x,y,1,1)};const RR=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h)};
+const sky=dark?["#060B22","#0C1640","#15215A","#22307A"]:["#4F9BFF","#79B6FF","#A6D0FF","#D3E8FF"];const skyH=100;const B=[[0,2],[3,1]];
+for(let y=0;y<skyH;y++){const f=y/skyH*(sky.length-1),b=Math.floor(f),fr=f-b;for(let x=0;x<W;x++){P1(x,y,sky[fr>(B[y%2][x%2]+.5)/4?Math.min(b+1,sky.length-1):b])}}
+stars=[];if(dark){for(let i=0;i<W/5;i++){const x=(R()*W)|0,y=(R()*38)|0;stars.push([x,y+36]);P1(x,y,"#8C9BD8")}}
+const sx=Math.round(W*.86);if(dark){for(let dy=-7;dy<=7;dy++)for(let dx=-7;dx<=7;dx++)if(dx*dx+dy*dy<=49&&!((dx-3)**2+(dy+2)**2<=36))P1(sx+dx,46+dy,"#EEF2FF")}else{for(let dy=-8;dy<=8;dy++)for(let dx=-8;dx<=8;dx++)if(dx*dx+dy*dy<=64)P1(sx+dx,48+dy,dx*dx+dy*dy>49?"#FFE58A":"#FFD447")}
+const hgt=x=>30*Math.exp(-(((x-W*.28)/(W*.17))**2))+21*Math.exp(-(((x-W*.62)/(W*.2))**2))+9*Math.exp(-(((x-W*.96)/(W*.1))**2))+4;
+for(let x=0;x<W;x++){const top=Math.round(86-hgt(x));RR(x,top,1,100-top,dark?"#1C2A68":"#7896DB");P1(x,top,dark?"#34479E":"#A8C0F2")}
+const pk=Math.round(W*.28);RR(pk,Math.round(86-hgt(pk))-5,1,5,dark?"#5c6bb0":"#5A6FB8");
+const pc=Math.round(W*.52),hw=W<220?22:30,ct=Math.round(W*.3),bx=Math.round(W*.8);const FC=["#124BD8","#00DDEB","#A5F500","#FF8A3D","#FF6FA5","#FFD447","#F4F1E8","#7A5CFF"];
+blds=[];wins=[];let x=0;while(x<W){const w=8+((R()*13)|0),h=16+((R()*28)|0);if(x+w>pc-hw-2&&x<pc+hw+2){x=pc+hw+2;continue}const c1=FC[(R()*FC.length)|0];let c2=FC[(R()*FC.length)|0];if(c2===c1)c2="#F4F1E8";const k=dark?.5:1;const top=100-h,pat=(R()*5)|0;
+for(let yy=top;yy<100;yy++)for(let xx=x;xx<x+w;xx++){let c=c1;const lx=xx-x,ly=yy-top;if(pat===1&&lx%4<2)c=c2;else if(pat===2&&ly%6<3)c=c2;else if(pat===3&&((lx>>1)+(ly>>1))%2)c=c2;else if(pat===4&&(lx+ly)%5<2)c=c2;P1(xx,yy,shade(c,k))}
+RR(x,top,w,1,shade("#111A3A",dark?.8:.6));const bi=blds.length;blds.push([x,x+w,top]);
+for(let wy=top+3;wy<97;wy+=5)for(let wx=x+2;wx<x+w-2;wx+=4){const lit=dark&&R()<.45;wins.push({x:wx,y:wy,lit,b:bi});RR(wx,wy,2,2,dark?(lit?"#FFE37A":"#0B1230"):"#26336E")}
+x+=w+((R()*2)|0)}
+for(let y=66;y<100;y++){const tt=(y-66)/34,half=Math.round(6+(hw-6)*tt);for(let xx=pc-half;xx<=pc+half;xx++){let c=xx>pc?(dark?"#4B547C":"#C3CAD8"):(dark?"#5A648E":"#DDE2EB");if((y-66)%5===4)c=dark?"#3E466A":"#AEB6C8";if(Math.abs(xx-pc)<=1)c=dark?"#7880A6":"#F4F1E8";P1(xx,y,c)}}
+for(let i=0;i<10;i++){const y=69+i*3,half=6+(hw-6)*((y-66)/34);const xx=Math.round(pc+(R()*2-1)*(half-3));if(Math.abs(xx-pc)>2)RR(xx,y,3,3,FC[i%5])}
+RR(ct-3,56,6,44,dark?"#6B5A44":"#C9A574");RR(ct-3,64,6,1,dark?"#4A3E2F":"#A8865A");RR(ct-2,50,4,6,dark?"#6B5A44":"#C9A574");[[0,45,1],[-1,46,2],[-1,47,3],[-2,48,4],[-2,49,4]].forEach(([dx,y,w])=>RR(ct+dx,y,w,1,dark?"#5A3A28":"#8C5A3C"));RR(ct-2,58,4,4,"#F4F1E8");P1(ct,59,"#111A3A");P1(ct,60,"#111A3A");P1(ct+1,60,"#111A3A");for(let y=68;y<96;y+=7)RR(ct-1,y,2,3,dark?"#FFE37A":"#26336E");
+for(let dy=0;dy<=7;dy++){const half=Math.round(Math.sqrt(49-dy*dy));RR(bx-half,100-dy,half*2+1,1,dark?"#4A5175":"#9AA0B2")}RR(bx-3,96,7,1,"#2A2F44");[[-4,98,"#A5F500"],[2,95,"#FF6FA5"],[5,98,"#00DDEB"],[-1,94,"#FFD447"]].forEach(([dx,y,c])=>P1(bx+dx,y,c));
+[W*.08,W*.42,W*.66,W*.93].forEach(tx=>{tx=Math.round(tx);if(Math.abs(tx-bx)<10||Math.abs(tx-pc)<hw)return;RR(tx,93,1,7,dark?"#3A2A20":"#6B4A32");for(let dy=-3;dy<=3;dy++)for(let dx=-3;dx<=3;dx++)if(dx*dx+dy*dy<=10)P1(tx+dx,90+dy,dark?"#1F5A3A":(dx+dy<0?"#56C26F":"#3FAE5A"))});
+RR(0,100,W,4,dark?"#3A4478":"#CDD3E1");for(let xx=0;xx<W;xx+=6)P1(xx,101,dark?"#2E3766":"#B9C0D2");RR(0,104,W,1,dark?"#2A3260":"#9AA3BC");RR(0,105,W,15,dark?"#1B2040":"#3B4058");for(let xx=0;xx<W;xx+=12)RR(xx,112,6,1,dark?"#8A93B8":"#F4F1E8");
+stat=o;clouds=[[W*.1,44,16],[W*.45,54,22],[W*.72,41,12]];}
+const WALK=[["..nn.",".nkk.",".kkk.","..k..",".ccc.","cccck","kccc.",".ccc.",".n.n.",".n.n.","n...n"],["..nn.",".nkk.",".kkk.","..k..",".ccc.",".cccc",".ccck",".ccc.","..n..",".nn..","..n.."]];
+const sprC=(m,x0,y0)=>m.forEach((r,y)=>[...r].forEach((ch,x)=>{if(ch!=="."){ctx.fillStyle=PAL[ch];ctx.fillRect(x0+x,y0+y,1,1)}}));
+function frame(){if(!stat)return;ctx.drawImage(stat,0,0);const dark=isDark();
+if(!dark)clouds.forEach(c=>{c[0]+=.12;if(c[0]>W+20)c[0]=-30;const x=Math.round(c[0]),y=c[1],w=c[2];ctx.fillStyle="#FFFFFF";ctx.fillRect(x,y,w,3);ctx.fillRect(x+3,y-2,w-8,2);ctx.fillRect(x+6,y-4,w-14,2);ctx.fillStyle="#E1EEFF";ctx.fillRect(x+1,y+3,w-2,1)});
+else{for(let i=0;i<4;i++){const s=stars[(t*7+i*13)%Math.max(1,stars.length)];if(s){ctx.fillStyle="#FFFFFF";ctx.fillRect(s[0],s[1],1,1)}}if(t%9===0&&wins.length){const w=wins[(Math.random()*wins.length)|0];w.lit=!w.lit}wins.forEach(w=>{ctx.fillStyle=w.lit?"#FFE37A":"#0B1230";ctx.fillRect(w.x,w.y,2,2)})}
+if(hover>=0)wins.forEach(w=>{if(w.b===hover){ctx.fillStyle="#A5F500";ctx.fillRect(w.x,w.y,2,2)}});
+const cx=W-((t*1.1)%(W+40))+10;ctx.fillStyle="#124BD8";ctx.fillRect(cx,107,15,4);ctx.fillStyle="#00DDEB";ctx.fillRect(cx+3,104,8,3);ctx.fillStyle="#111A3A";ctx.fillRect(cx+2,111,3,2);ctx.fillRect(cx+10,111,3,2);ctx.fillStyle=dark?"#FFE37A":"#F4F1E8";ctx.fillRect(cx-1,108,1,1);if(dark){ctx.fillStyle="rgba(255,227,122,.35)";ctx.fillRect(cx-7,108,6,2)}
+const wx=Math.round((t*.55)%(W+16))-8;sprC(WALK[(t>>2)%2],wx,90);ctx.fillStyle="#111A3A";ctx.fillRect(wx+5,96,3,2);ctx.fillStyle="#A5F500";ctx.fillRect(wx+5,96,3,1);t++}
+function loop(ts){if(on&&vis){if(ts-last>80){last=ts;frame()}}requestAnimationFrame(loop)}
+cv.addEventListener("pointermove",e=>{const r=cv.getBoundingClientRect();const x=(e.clientX-r.left)/r.width*W,y=(e.clientY-r.top)/r.height*H;hover=blds.findIndex(b=>x>=b[0]&&x<b[1]&&y>=b[2]&&y<100);if(reduce)frame()});
+cv.addEventListener("pointerleave",()=>{hover=-1;if(reduce)frame()});
+cv.addEventListener("click",()=>{if(hover>=0)beep(700+hover*20,.05)});
+new IntersectionObserver(es=>vis=es[0].isIntersecting).observe(cv);
+let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>{build();frame()},150)});
+build();frame();if(!reduce)requestAnimationFrame(loop);
+return{active:v=>on=v,rebuild:()=>{build();frame()}}})();
+
+/* ===== community qilim ===== */
+const CLS=[["Maker","#124BD8","make games"],["Artist","#FF6FA5","art, sound, writing"],["Mentor","#A5F500","share skills"],["Volunteer","#FF8A3D","help at events"],["Partner","#00DDEB","support AGC"]];
+const NAMES=["Arta","Besa","Dritan","Erion","Fjolla","Genti","Ilir","Jonida","Klea","Luan","Mira","Noel","Oriana","Rei","Sara","Taulant","Uendi","Xhesi","Ylli","Zana","Albi","Bora","Ermal","Kejsi","Leart","Megi","Sidrit","Endri","Aurora","Kristi","Blerta","Andi","Elsa","Flori","Gerta","Hana","Ledio","Nora","Paola","Redon"];
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const Q=(()=>{const cv=$("#qcv"),g=cv.getContext("2d"),C=56,Rn=21,cs=10;cv.width=C*cs;cv.height=Rn*cs;let seed=5;const R=()=>(seed=seed*16807%2147483647)/2147483647;
+const inM=(x,y)=>{if(y===0||y===Rn-1)return true;if(y===2||y===Rn-3)return x%4===((y===2)?0:2);const tx=x%14,dx=Math.abs(tx-7),dy=Math.abs(y-10),d=dx+dy;if(d===0||d===2||d===3||d===5||d===8)return d<=8;if(tx===0&&dy<=1)return true;if(dx===dy&&d===6)return true;return false};
+const motif=[];for(let y=0;y<Rn;y++)for(let x=0;x<C;x++)if(inM(x,y))motif.push(y*C+x);
+const dist=i=>{const x=i%C,y=(i/C)|0,tx=x%14;return Math.abs(tx-7)+Math.abs(y-10)};const order=motif.map(i=>[i,dist(i)+R()*4.5]).sort((a,b)=>a[1]-b[1]).map(a=>a[0]);const cells={};const N0=Math.round(motif.length*.42);
+for(let i=0;i<N0;i++){const r=R();const ci=r<.42?0:r<.66?1:r<.78?2:r<.94?3:4;const yr=2023+((R()*4)|0);cells[order[i]]={n:NAMES[(R()*NAMES.length)|0],c:ci,d:`${MON[(R()*12)|0]} ${yr>2026?2026:yr}`,s:1}}
+let mine=[];try{mine=JSON.parse(localStorage.getItem("agc-qilim")||"[]")}catch(e){}mine.forEach(m=>{if(m.i!=null)cells[m.i]=m});
+let filter=-1,hot=-1,pulse=-1,pt=0;
+function draw(){const dark=isDark();g.fillStyle=dark?"#18235a":"#ffffff";g.fillRect(0,0,cv.width,cv.height);
+motif.forEach(i=>{const x=i%C,y=(i/C)|0,c=cells[i];if(c){g.globalAlpha=filter<0||filter===c.c?1:.18;g.fillStyle=CLS[c.c][1];g.fillRect(x*cs+1,y*cs+1,cs-2,cs-2);g.globalAlpha=1}else{g.strokeStyle=dark?"#33448a":"#cfd7f0";g.lineWidth=1;g.strokeRect(x*cs+1.5,y*cs+1.5,cs-3,cs-3)}});
+if(hot>=0){const x=hot%C,y=(hot/C)|0;g.strokeStyle=dark?"#ffffff":"#111A3A";g.lineWidth=2;g.strokeRect(x*cs,y*cs,cs,cs)}
+if(pulse>=0&&pt>0){const x=pulse%C,y=(pulse/C)|0;g.strokeStyle=pt%2?"#A5F500":"#111A3A";g.lineWidth=3;g.strokeRect(x*cs-3,y*cs-3,cs+6,cs+6)}
+const n=Object.keys(cells).length;$("#qn").textContent=n;$("#qleft").textContent=motif.length-n}
+const tip=$("#tip"),wrap=$("#qwrap");
+function at(e){const r=cv.getBoundingClientRect();const x=((e.clientX-r.left)/r.width*C)|0,y=((e.clientY-r.top)/r.height*Rn)|0;return x>=0&&y>=0&&x<C&&y<Rn?y*C+x:-1}
+function showTip(i,e){const c=cells[i];if(!c){tip.classList.remove("on");return}const wr=wrap.getBoundingClientRect();tip.innerHTML=`<b>${esc(c.n||"A member")}</b> · ${CLS[c.c][0]}<br>joined ${esc(c.d)}${c.s?" · sample":""}`;tip.style.left=Math.min(wr.width-80,Math.max(80,e.clientX-wr.left))+"px";tip.style.top=(e.clientY-wr.top)+"px";tip.classList.add("on")}
+cv.addEventListener("pointermove",e=>{const i=at(e);hot=cells[i]?i:-1;draw();showTip(i,e)});
+cv.addEventListener("pointerleave",()=>{hot=-1;draw();tip.classList.remove("on")});
+cv.addEventListener("click",e=>{const i=at(e);if(cells[i]){showTip(i,e);beep(600+cells[i].c*80,.05)}});
+$("#legend").innerHTML=CLS.map((c,i)=>`<button data-f="${i}" aria-pressed="false"><i style="background:${c[1]}"></i>${c[0]}</button>`).join("");
+$$("#legend button").forEach(b=>b.addEventListener("click",()=>{const f=+b.dataset.f;filter=filter===f?-1:f;$$("#legend button").forEach(x=>x.setAttribute("aria-pressed",+x.dataset.f===filter));draw()}));
+function add(name,ci){const i=order.find(k=>!cells[k]);if(i==null)return -1;const d=new Date();cells[i]={i,n:name,c:ci,d:`${MON[d.getMonth()]} ${d.getFullYear()}`};try{const m=JSON.parse(localStorage.getItem("agc-qilim")||"[]");m.push(cells[i]);localStorage.setItem("agc-qilim",JSON.stringify(m))}catch(e){}draw();return i}
+function flash(i){pulse=i;pt=reduce?1:14;const s=()=>{draw();if(--pt>0)setTimeout(s,180);else{pulse=-1;draw()}};s()}
+draw();return{draw,add,flash}})();
+
+/* xp */
 const track=$("#track");track.innerHTML="<b></b>".repeat(24);const segs=[...track.children];
-const LV=[["top","Lvl 1 · Start"],["coming","Lvl 2 · Coming up"],["about-short","Lvl 3 · About"],["quests","Lvl 4 · Quests"],["join","Lvl 5 · Join"]];
-function xp(){const max=document.documentElement.scrollHeight-innerHeight;const r=max>0?scrollY/max:1;const n=Math.round(r*segs.length);segs.forEach((s,i)=>s.classList.toggle("f",i<n));
-const v=location.hash.slice(1)||"home";let label;
-if(v==="home"){label=LV[0][1];for(const[id,l]of LV){const el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<innerHeight*.5)label=l}if(r>.98)label="Max level · Join"}
-else label="Lvl "+Math.max(1,Math.ceil(r*5))+" · "+(P[v]?P[v].name.split(":")[0]:v==="about"?"About":"Apply");
-$("#lv").textContent=label}
-addEventListener("scroll",xp,{passive:true});addEventListener("resize",xp);
+const LV=[["top","Lvl 1 · Start"],["coming","Lvl 2 · Coming up"],["qilim-sec","Lvl 3 · The qilim"],["quests","Lvl 4 · Programs"],["about-short","Lvl 5 · About"],["join","Lvl 6 · Join"]];
+function xp(){const max=document.documentElement.scrollHeight-innerHeight;const r=max>0?scrollY/max:1;const n=Math.round(r*segs.length);segs.forEach((s,i)=>s.classList.toggle("f",i<n));let label;
+if(cur==="home"){label=LV[0][1];for(const[id,l]of LV){const el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<innerHeight*.5)label=l}if(r>.985)label="Max level"}
+else{const h=location.hash.slice(1);label="Lvl "+Math.max(1,Math.ceil(r*5))+" · "+(P[h]?P[h].name.split(":")[0]:cur==="about"?"About":"Apply")}$("#lv").textContent=label}
+addEventListener("scroll",xp,{passive:true});
 
-const emb=$("#emb");let cells=[];
-{let h="";const c=11;for(let y=0;y<23;y++)for(let x=0;x<23;x++){const dx=Math.abs(x-c),dy=Math.abs(y-c),d=dx+dy;let k="";
-if(d===0)k="k3";else if(d===2||d===3)k="k1";else if(d===5)k=dx===dy?"k3":"k2";else if(d===7||d===8)k="k1";else if(d===10)k="k2";else if(d===11&&(x+y)%2===0)k="k4";
-if(!k&&(dx===0||dy===0)&&d>=4&&d<=9&&d%3===0)k="k3";
-if(!k&&dx===dy&&(d===12||d===14)&&d<=14)k="k2";
-if(k)h+=`<rect class="${k}" x="${x+.06}" y="${y+.06}" width=".88" height=".88" style="animation-delay:${(d*45)}ms" data-x="${x}" data-y="${y}"/>`}
-emb.innerHTML=h;cells=[...emb.querySelectorAll("rect")]}
-if(!reduce)emb.addEventListener("pointermove",e=>{const b=emb.getBoundingClientRect();const gx=(e.clientX-b.left)/b.width*23,gy=(e.clientY-b.top)/b.height*23;
-cells.forEach(r=>{const dx=+r.dataset.x+.5-gx,dy=+r.dataset.y+.5-gy;if(dx*dx+dy*dy<4&&!r.classList.contains("hot")){r.classList.add("hot");setTimeout(()=>r.classList.remove("hot"),500)}})});
+/* theme */
+const th=$("#theme");
+const setIcon=()=>th.innerHTML=isDark()?`<svg width="20" height="20" viewBox="0 0 7 7" shape-rendering="crispEdges"><path fill="currentColor" d="M3 0h1v1H3zM3 6h1v1H3zM0 3h1v1H0zM6 3h1v1H6zM2 2h3v3H2z"/></svg>`:`<svg width="20" height="20" viewBox="0 0 7 7" shape-rendering="crispEdges"><path fill="currentColor" d="M2 0h3v1H2zM1 1h2v1H1zM0 2h2v3H0zM1 5h2v1H1zM2 6h4v-1H2zM5 4h2v1H5z"/></svg>`;
+try{const s=localStorage.getItem("agc-theme");if(s)root.dataset.theme=s}catch(e){}
+setIcon();scene.rebuild();Q.draw();
+th.addEventListener("click",()=>{root.dataset.theme=isDark()?"light":"dark";try{localStorage.setItem("agc-theme",root.dataset.theme)}catch(e){}setIcon();scene.rebuild();Q.draw();beep(isDark()?330:880,.08)});
 
-function tick(){$$("[data-cd]").forEach(el=>{const t=new Date(el.dataset.cd)-Date.now();
-if(t<=0){el.innerHTML=`<span class="badge b-live"><i></i>${el.dataset.done}</span>`;return}
-const d=Math.floor(t/864e5),h=Math.floor(t/36e5)%24,m=Math.floor(t/6e4)%60,s=Math.floor(t/1e3)%60;
-el.innerHTML=[[d,"days"],[h,"hrs"],[m,"min"],[s,"sec"]].map(([v,l])=>`<div><b>${String(v).padStart(2,"0")}</b><span>${l}</span></div>`).join("")})}
+/* countdown */
+function tick(){$$("[data-cd]").forEach(el=>{const tl=new Date(el.dataset.cd)-Date.now();if(tl<=0){el.innerHTML=`<span class="badge b-live"><i></i>${el.dataset.done}</span>`;return}const d=Math.floor(tl/864e5),h=Math.floor(tl/36e5)%24,m=Math.floor(tl/6e4)%60,s=Math.floor(tl/1e3)%60;el.innerHTML=[[d,"days"],[h,"hrs"],[m,"min"],[s,"sec"]].map(([v,l])=>`<div><b>${String(v).padStart(2,"0")}</b><span>${l}</span></div>`).join("")})}
 tick();setInterval(tick,1000);
 
-function countUp(){if(reduce||!("IntersectionObserver" in window))return;const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;io.unobserve(en.target);const el=en.target,n=+el.dataset.n,s=el.dataset.s,t0=performance.now();
-const step=t=>{const k=Math.min(1,(t-t0)/1100);el.textContent=Math.round(n*(1-(1-k)**3))+s;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}),{threshold:.5});
-$$("[data-n]").forEach(el=>io.observe(el))}
-
-function chips(box,opts){box.innerHTML=opts.map(o=>`<button type="button" class="chip" aria-pressed="false">${o}</button>`).join("");
-box.addEventListener("click",e=>{const c=e.target.closest(".chip");if(!c)return;c.setAttribute("aria-pressed",c.getAttribute("aria-pressed")==="true"?"false":"true");const er=document.getElementById(box.id+"-e");if(er)er.textContent=""})}
-const picked=box=>[...box.querySelectorAll('[aria-pressed="true"]')].map(c=>c.textContent);
-chips($("#jc"),["Make games","Share my skills","Volunteer","Mentor","Partner with AGC"]);
-chips($("#at"),["Unity development","Art and digital content","Games as a business","Pitching"]);
+/* forms */
+function chips(box,opts){box.innerHTML=opts.map((o,i)=>`<button type="button" class="chip" data-i="${i}" aria-pressed="false">${o[1]?`<i style="background:${o[1]}"></i>`:""}${o[0]}</button>`).join("");
+box.addEventListener("click",e=>{const c=e.target.closest(".chip");if(!c)return;c.setAttribute("aria-pressed",c.getAttribute("aria-pressed")==="true"?"false":"true");beep(740,.04);const er=document.getElementById(box.id+"-e");if(er)er.textContent=""})}
+const picked=box=>[...box.querySelectorAll('[aria-pressed="true"]')];
+chips($("#jc"),CLS.map(c=>[`${c[0]}: ${c[2]}`,c[1]]));
+chips($("#at"),[["Unity development"],["Art and digital content"],["Games as a business"],["Pitching"]]);
 const emailOk=v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
-function check(rules){let ok=true,first=null;rules.forEach(([id,bad,msg])=>{const e=document.getElementById(id+"-e");if(bad){e.textContent=msg;ok=false;first=first||id}else e.textContent=""});if(first)document.getElementById(first)?.focus();return ok}
+function check(rules){let ok=true,f=null;rules.forEach(([id,bad,msg])=>{const e=document.getElementById(id+"-e");if(bad){e.textContent=msg;ok=false;f=f||id}else e.textContent=""});if(f)document.getElementById(f)?.focus();return ok}
 $$("input,select,textarea").forEach(i=>i.addEventListener("input",()=>{const e=document.getElementById(i.id+"-e");if(e)e.textContent=""}));
-
-$("#jf").addEventListener("submit",e=>{e.preventDefault();const n=$("#jn").value.trim(),m=$("#je").value.trim();
-if(!check([["jn",!n,"Enter your name"],["je",!emailOk(m),"Enter a valid email"],["jc",!picked($("#jc")).length,"Pick at least one class"]]))return;
-$("#joinbox").innerHTML=`<div class="won form" style="border:2px solid var(--ink);background:var(--card)"><div class="px">Achievement unlocked</div><h3 style="font-size:26px;margin:12px 0">Welcome to AGC, ${n.replace(/[&<>"']/g,"")}.</h3><p class="muted" style="margin:0 auto 18px">Class: ${picked($("#jc")).join(", ")}. We’ll be in touch at your email.</p><button class="btn sec" id="again">Send another</button></div>`;
-toast("Achievement unlocked","Joined the Albanian Gaming Community. +50 XP");pixelRain(40);
-$("#again").addEventListener("click",()=>location.reload())});
-
+$("#jf").addEventListener("submit",e=>{e.preventDefault();const n=$("#jn").value.trim(),m=$("#je").value.trim(),pk=picked($("#jc"));
+if(!check([["jn",!n,"Enter your name"],["je",!emailOk(m),"Enter a valid email"],["jc",!pk.length,"Pick at least one class"]]))return;
+const ci=+pk[0].dataset.i;const first=n.split(/\s+/)[0];const idx=Q.add($("#jshow").checked?first:"",ci);
+$("#joinbox").innerHTML=`<div class="won"><div class="px">Achievement unlocked</div><h3 style="font-size:26px;margin:12px 0">Welcome to AGC, ${esc(first)}.</h3><p class="muted" style="margin:0 auto 18px">Your ${CLS[ci][0].toLowerCase()} pixel is now woven into the community qilim.</p><button class="btn pri" id="seepx">See your pixel</button></div>`;
+toast("Achievement unlocked","Joined the Albanian Gaming Community. +50 XP");rain(40);tune([523,659,784,1047]);
+$("#seepx").addEventListener("click",()=>{$("#qilim-sec").scrollIntoView({behavior:reduce?"auto":"smooth"});setTimeout(()=>Q.flash(idx),reduce?0:600)})});
 $("#af").addEventListener("submit",e=>{e.preventDefault();const a=+$("#aa").value;
 if(!check([["an",!$("#an").value.trim(),"Enter your full name"],["ae",!emailOk($("#ae").value.trim()),"Enter a valid email"],["aa",!(a>=15&&a<=30),"GameON is for ages 15–30"],["ac",!$("#ac").value,"Choose your city"],["as",!$("#as").value,"Choose one option"],["at",!picked($("#at")).length,"Pick at least one"],["aw",$("#aw").value.trim().length<20,"Write at least a sentence (20 characters)"],["ak",!$("#ak").checked,"Tick the box to continue"]]))return;
-$("#applybox").innerHTML=`<div class="won" style="border:2px solid var(--ink);background:var(--card);padding:32px 20px"><div class="px">Level 1 complete</div><h3 style="font-size:26px;margin:12px 0">Application received</h3><p class="muted" style="margin:0 auto 18px">Next quest: a Discovery Day in ${$("#ac").value==="Other"?"Tirana, Vlora, or Kukës":$("#ac").value}. In the real site, a confirmation email would arrive now.</p><a class="btn sec" href="#gameon">Back to GameON</a></div>`;
-toast("Quest accepted","Your GameON application is in. +100 XP");pixelRain(40);window.scrollTo({top:0,behavior:reduce?"auto":"smooth"})});
+$("#applybox").innerHTML=`<div class="won"><div class="px">Level 1 complete</div><h3 style="font-size:26px;margin:12px 0">Application received</h3><p class="muted" style="margin:0 auto 18px">Next quest: a Discovery Day in ${$("#ac").value==="Other"?"Tirana, Vlora, or Kukës":esc($("#ac").value)}. In the real site, a confirmation email would arrive now.</p><a class="btn sec" href="#gameon">Back to GameON</a></div>`;
+toast("Quest accepted","Your GameON application is in. +100 XP");rain(40);tune([523,659,784,1047]);window.scrollTo({top:0,behavior:reduce?"auto":"smooth"})});
 
-function pixelRain(n){if(reduce)return;const r=document.createElement("div");r.className="rain";const cs=["#124BD8","#00DDEB","#A5F500"];
-for(let i=0;i<n;i++){const p=document.createElement("i");p.style.left=Math.random()*100+"vw";p.style.background=cs[i%3];p.style.animationDuration=(1.2+Math.random()*1.4)+"s";p.style.animationDelay=Math.random()*.5+"s";r.appendChild(p)}
-document.body.appendChild(r);setTimeout(()=>r.remove(),3400)}
-
+/* pixel rain + konami */
+function rain(n){if(reduce)return;const r=document.createElement("div");r.style.cssText="position:fixed;inset:0;pointer-events:none;z-index:85;overflow:hidden";const cs=["#124BD8","#00DDEB","#A5F500","#FF6FA5","#FF8A3D"];
+for(let i=0;i<n;i++){const p=document.createElement("i");p.style.cssText=`position:absolute;top:-20px;left:${Math.random()*100}vw;width:12px;height:12px;background:${cs[i%5]};transition:transform ${1.4+Math.random()*1.4}s linear ${Math.random()*.4}s`;r.appendChild(p)}
+document.body.appendChild(r);requestAnimationFrame(()=>requestAnimationFrame(()=>r.querySelectorAll("i").forEach(p=>p.style.transform=`translateY(${innerHeight+40}px) rotate(90deg)`)));setTimeout(()=>r.remove(),3400)}
 const K=["ArrowUp","ArrowUp","ArrowDown","ArrowDown","ArrowLeft","ArrowRight","ArrowLeft","ArrowRight","b","a"];let ki=0;
-addEventListener("keydown",e=>{ki=(e.key===K[ki]||e.key.toLowerCase()===K[ki])?ki+1:(e.key===K[0]?1:0);if(ki===K.length){ki=0;pixelRain(120);toast("Cheat code accepted","You found the secret. +1000 XP")}});
+addEventListener("keydown",e=>{const k=e.key.length===1?e.key.toLowerCase():e.key;ki=k===K[ki]?ki+1:(k===K[0]?1:0);if(ki===K.length){ki=0;rain(120);tune([659,784,988,1319]);toast("Cheat code accepted","You found the secret. +1000 XP")}});
 
 route();
 }

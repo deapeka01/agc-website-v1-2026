@@ -1,1 +1,34 @@
-# agc-website-v1-2026
+# AGC website
+
+Website for the Albanian Gaming Community (AGC).
+
+## Status
+
+MVP prototype for team review. It is a single static page (`index.html`) with no build step and no backend yet. Open it in a browser or serve the folder with any static host.
+
+## What's in the prototype
+
+- Homepage: hero, Coming Up (with countdowns), short About, program cards, Get Involved form, footer
+- About page
+- Program pages from one shared template: Game Jam Albania, GameON: From Players to Creators, Community that Matters by One
+- GameON application form (demo, saves nothing)
+- Light and dark mode, pixel qilim pattern, XP scroll bar, animated Discord button, Konami code easter egg
+
+Pages are switched with the URL hash: `#home`, `#about`, `#game-jam`, `#gameon`, `#community`, `#apply-gameon`.
+
+## Brand
+
+| Role | Color |
+| --- | --- |
+| Cobalt (brand) | `#124BD8` |
+| Cyan (motion, links on dark) | `#00DDEB` |
+| Lime (power-up, main buttons) | `#A5F500` |
+| Navy (text, dark base) | `#111A3A` |
+
+Fonts: Unbounded (headings), Space Grotesk (text), Silkscreen (small pixel badges).
+
+## To do before launch
+
+- Add real links for Discord, Instagram, LinkedIn, and AGC email (`LINKS` at the top of the script)
+- Albanian version, switched on after the team reviews the text
+- Backend for the Get Involved form and program applications (planned in Lovable with a database)

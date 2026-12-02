@@ -89,32 +89,33 @@ header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 9
 .qilim.move{animation:weave 8s linear infinite}
 @keyframes weave{to{background-position:48px 0}}
 
-.hero-top{padding:clamp(36px,5vw,72px) max(5vw,16px) clamp(22px,3vw,40px)}
-.hero-top .wrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:clamp(20px,4vw,64px);align-items:end}
+.hero{position:relative;overflow:hidden;background:light-dark(#CFE6FF,#070C26)}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;display:block}
+.hero-in{position:relative;padding:clamp(40px,6vw,92px) max(5vw,16px) 260px;pointer-events:none}
+.hero-in a,.hero-in button{pointer-events:auto}
+.hero h1{max-width:15ch;color:light-dark(#111A3A,#F4F6FF)}
+.hero .lead{max-width:52ch;color:light-dark(#24315f,#C9D3F5)}
+.hero .eyebrow{color:light-dark(#0b5f68,#00DDEB)}
+.hero .btn.sec{background:light-dark(rgba(255,255,255,.55),rgba(7,12,38,.45))}
 .eyebrow{color:var(--cyanT);font:14px Silkscreen,monospace;margin-bottom:14px}
 .ctas{display:flex;gap:14px;flex-wrap:wrap;margin-top:24px}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;border:2px solid var(--ink);background:var(--ink)}
-.stats div{background:var(--bg);padding:14px 10px}
-.stats b{display:block;font:800 clamp(20px,1.9vw,30px)/1 Unbounded;color:var(--link);white-space:nowrap;letter-spacing:-.03em}
-.stats span{font-size:13.5px;color:var(--ink2)}
-.scene{position:relative;overflow:hidden;line-height:0}
-.scene canvas{position:absolute;left:0;bottom:0;width:100%;height:auto;image-rendering:pixelated;display:block;cursor:crosshair}
-.scene .cap{position:absolute;right:max(5vw,16px);bottom:34px;line-height:1.3;background:var(--navy);color:#eef2ff;padding:6px 10px;font-size:12.5px;max-width:260px}
-
-.tickets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:26px}
-.ticket{display:grid;grid-template-columns:minmax(0,1fr) 128px;filter:drop-shadow(6px 6px 0 var(--cobalt))}
-.t-main,.t-stub{background:var(--card);border:2px solid var(--ink);padding:24px}
+.band.tight{padding-block:clamp(36px,5vw,64px)}
+.tickets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:22px}
+.ticket{display:grid;grid-template-columns:minmax(0,1fr) 100px;filter:drop-shadow(6px 6px 0 var(--cobalt))}
+.t-main,.t-stub{background:var(--card);border:2px solid var(--ink);padding:18px 20px}
+.t-main .muted{font-size:15px;margin-bottom:8px}
+.t-main .btn{min-height:40px;padding:7px 16px;font-size:15px}
 .t-main{border-right:0;-webkit-mask:radial-gradient(circle at 100% 0,transparent 12px,#000 13px) top/100% 51% no-repeat,radial-gradient(circle at 100% 100%,transparent 12px,#000 13px) bottom/100% 51% no-repeat;mask:radial-gradient(circle at 100% 0,transparent 12px,#000 13px) top/100% 51% no-repeat,radial-gradient(circle at 100% 100%,transparent 12px,#000 13px) bottom/100% 51% no-repeat}
 .t-stub{border-left:2px dashed var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:4px;background:var(--cobalt);color:#fff;-webkit-mask:radial-gradient(circle at 0 0,transparent 12px,#000 13px) top/100% 51% no-repeat,radial-gradient(circle at 0 100%,transparent 12px,#000 13px) bottom/100% 51% no-repeat;mask:radial-gradient(circle at 0 0,transparent 12px,#000 13px) top/100% 51% no-repeat,radial-gradient(circle at 0 100%,transparent 12px,#000 13px) bottom/100% 51% no-repeat}
 .t-stub.lime{background:var(--lime);color:var(--navy)}
-.t-stub b{font:800 46px/1 Unbounded}
-.t-stub .px{font-size:13px}
-.ticket h3{font-size:22px;margin:12px 0 8px}
-.meta{color:var(--ink2);font-size:15px;margin-bottom:12px}
-.cd{display:flex;gap:6px;margin:4px 0 18px;flex-wrap:wrap}
-.cd div{background:var(--bg2);border:1px solid var(--line);padding:5px 9px;text-align:center;min-width:56px}
-.cd b{display:block;font:700 19px/1.1 Unbounded;font-variant-numeric:tabular-nums}
-.cd span{font-size:12px;color:var(--ink2)}
+.t-stub b{font:800 34px/1 Unbounded}
+.t-stub .px{font-size:12px}
+.ticket h3{font-size:19px;margin:10px 0 6px}
+.meta{color:var(--ink2);font-size:14px;margin-bottom:8px}
+.cd{display:flex;gap:5px;margin:2px 0 14px;flex-wrap:wrap}
+.cd div{background:var(--bg2);border:1px solid var(--line);padding:3px 7px;text-align:center;min-width:44px}
+.cd b{display:block;font:700 15px/1.15 Unbounded;font-variant-numeric:tabular-nums}
+.cd span{font-size:11px;color:var(--ink2)}
 
 .loom{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:clamp(24px,4vw,56px);align-items:center}
 .qwrap{position:relative;border:2px solid var(--ink);background:var(--card);padding:12px;box-shadow:8px 8px 0 var(--cobalt)}
@@ -151,8 +152,8 @@ header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 9
 .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
 .ph .in{position:relative;overflow:hidden;background:var(--navy);aspect-ratio:4/3}
 .ph img{width:100%;height:100%;object-fit:cover}
-.ph canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;transition:opacity .45s steps(5)}
-.ph:hover canvas,.ph:focus-within canvas,.ph.open canvas{opacity:0}
+.ph canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;transition:opacity .2s}
+.ph canvas.gone{opacity:0}
 .ph figcaption{font-size:13.5px;color:var(--ink2);padding-top:7px;line-height:1.35}
 .ph figcaption b{color:var(--ink);font-weight:500}
 .ph .in:focus-visible{outline:3px solid var(--cyan)}
@@ -267,16 +268,16 @@ footer a,footer button.lk{color:#eef2ff;font:500 16px "Space Grotesk";background
 .nav{position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;background:var(--bg);border-bottom:2px solid var(--ink);padding:8px max(5vw,16px) 16px;display:none}
 .nav.open{display:flex}.burger{display:grid}.menu{position:static;box-shadow:none;border-width:1.5px;margin:4px 0 8px}
 .logo span{display:none}.tools{margin-left:auto}
-.hero-top .wrap,.loom,.about-short,.join,.two,.pback,.fgrid,.lvl-panel{grid-template-columns:minmax(0,1fr)}
+.loom,.about-short,.join,.two,.pback,.fgrid,.lvl-panel{grid-template-columns:minmax(0,1fr)}
 .specs{grid-template-columns:repeat(2,minmax(0,1fr))}.specs div{border-bottom:2px solid var(--ink)}.specs div:nth-child(2n){border-right:0}
 .levels{grid-template-columns:repeat(2,minmax(0,1fr))}
 .jrow{grid-template-columns:minmax(0,1fr)}
 .pback .cart{max-width:280px}}
 @media(max-width:600px){
-.ticket{grid-template-columns:minmax(0,1fr) 92px}.t-stub b{font-size:32px}.t-main{padding:18px}
+.ticket{grid-template-columns:minmax(0,1fr) 78px}.t-stub b{font-size:26px}.t-main{padding:16px}
 .xp .lv{min-width:0;font-size:11px}.lang{display:none}
 .moments{grid-template-columns:repeat(2,minmax(0,1fr))}.moments .ph:nth-child(n){grid-column:span 1}.moments .ph:nth-child(1){grid-column:span 2}
-.scene .cap{display:none}.stats div{padding:10px 8px}}
+}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.credits{overflow:auto;-webkit-mask:none;mask:none}}
 </style>
 </head>
@@ -305,23 +306,16 @@ footer a,footer button.lk{color:#eef2ff;font:500 16px "Space Grotesk";background
 </header>
 
 <main data-view="home">
-<section class="hero-top" id="top"><div class="wrap">
-<div>
+<section class="hero" id="top"><canvas id="city" width="400" height="200" role="img" aria-label="Pixel-art Tirana street with the Pyramid, the clock tower, colourful painted buildings and Mount Dajti behind. A person walks by with a laptop."></canvas>
+<div class="hero-in" id="heroin"><div class="wrap">
 <div class="eyebrow">Albanian Gaming Community</div>
 <h1 data-decode>Building Albania’s gaming community, together.</h1>
 <p class="lead">We bring players, developers, artists, and aspiring creators together to learn, make games, and grow the local games scene.</p>
 <div class="ctas"><a class="btn pri" href="#home" data-go="quests" data-snd>Explore programs</a><a class="btn sec" href="#home" data-go="join">Get involved</a></div>
-</div>
-<div class="stats" aria-label="AGC in numbers">
-<div><b>250+</b><span>Game Jam participants</span></div>
-<div><b>3</b><span>Game Jam editions</span></div>
-<div><b>~40%</b><span>women in 2025</span></div>
-</div>
-</div></section>
-<div class="scene" id="scene"><canvas id="city" width="400" height="120" role="img" aria-label="Pixel-art Tirana street with the Pyramid, the clock tower, colourful painted buildings and Mount Dajti behind. A person walks by with a laptop."></canvas><div class="cap">Tirana, rendered in pixels. Hover a building to light it up.</div></div>
+</div></div></section>
 <div class="qilim move" aria-hidden="true"></div>
 
-<section class="band alt" id="coming"><div class="wrap">
+<section class="band alt tight" id="coming"><div class="wrap">
 <div class="sec-head"><h2>Coming up</h2><span class="badge b-live"><i></i>Next level loading</span></div>
 <div class="tickets">
 <article class="ticket"><div class="t-main">
@@ -402,7 +396,7 @@ footer a,footer button.lk{color:#eef2ff;font:500 16px "Space Grotesk";background
 <div><h2>Our mission</h2><p class="big-q">AGC helps people turn their passion for games into the skills, connections, and opportunities to build games and pursue a career in the industry.</p></div>
 </div></section>
 <section class="band alt"><div class="wrap"><h2>We work across three areas</h2><div class="areas" id="areas"></div></div></section>
-<section class="band"><div class="wrap"><div class="sec-head"><h2>Our journey so far</h2><p class="muted">Hover a photo to see it in full colour.</p></div><div class="journey" id="journey"></div></div></section>
+<section class="band"><div class="wrap"><div class="sec-head"><h2>Our journey so far</h2></div><div class="journey" id="journey"></div></div></section>
 <section class="band alt"><div class="wrap two">
 <div><h2>A community built by the community</h2><p>AGC is open to anyone who loves games and wants to learn more, get involved, or help create opportunities for others. People can take part in events, volunteer, mentor, or contribute in their own way.</p></div>
 <div><p class="big-q">The community is not just who we serve. It’s what we build together.</p></div>
@@ -583,7 +577,7 @@ function boxArt(k){
 }
 const badge=s=>s==="live"?`<span class="badge b-live"><i></i>Live · ongoing</span>`:`<span class="badge b-soon">Loading… coming soon</span>`;
 const cartHTML=(k,p,tag="a")=>`<${tag} class="cart" ${tag==="a"?`href="#${k}"`:""} aria-label="${esc(p.name)}"><div class="sticker">${badge(p.status)}</div><div class="cart-body"><div class="px" style="color:#9aa6d8;font-size:11px">AGC · ${k==="game-jam"?"GJA-04":k==="gameon"?"GON-01":"CTM-01"}</div><div class="cart-label">${boxArt(p.art)}<h3>${esc(p.name)}</h3><p>${esc(p.short)}</p></div><div class="cart-foot"><span>${esc(p.specs[0][1])} · ${esc(p.specs[1][1])}</span><span>${tag==="a"?"Insert →":""}</span></div></div><div class="ridges"></div></${tag}>`;
-const ph=(f,t,s,ar="4/3")=>`<figure class="ph"><div class="in" tabindex="0" style="aspect-ratio:${ar}"><img src="assets/photos/${f}.jpg" alt="${esc(t)}, ${esc(s)}" loading="lazy" decoding="async" data-dither></div><figcaption><b>${esc(t)}</b> · ${esc(s)}</figcaption></figure>`;
+const ph=(f,t,s,ar="4/3")=>`<figure class="ph"><div class="in" style="aspect-ratio:${ar}"><img src="assets/photos/${f}.jpg" alt="${esc(t)}, ${esc(s)}" decoding="async" data-dither></div><figcaption><b>${esc(t)}</b> · ${esc(s)}</figcaption></figure>`;
 
 $("#pmenu").innerHTML=Object.entries(P).map(([k,p])=>`<a href="#${k}"><span>${esc(p.name)}</span>${p.status==="live"?'<span class="px" style="color:var(--limeT)">Live</span>':'<span class="px muted">Soon</span>'}</a>`).join("");
 $("#carts").innerHTML=Object.entries(P).map(([k,p])=>cartHTML(k,p)).join("");
@@ -614,7 +608,7 @@ $("#prog").innerHTML=`<section class="band blue"><div class="wrap pback">
 </div></section>
 <section class="band alt"><div class="wrap"><div class="sec-head"><div><div class="eyebrow">Achievements</div><h2>Highlights</h2></div>${p.achNote?`<p class="muted">${esc(p.achNote)}</p>`:""}</div>
 <div class="achs">${p.achs.map(a=>`<div class="ach${a[2]?" locked":""}">${trophy(a[2])}<div><b>${esc(a[0])}</b><span>${esc(a[1])}</span></div></div>`).join("")}</div></div></section>
-${p.photos?`<section class="band"><div class="wrap"><div class="sec-head"><div><div class="eyebrow">Screenshots</div><h2>${esc(p.photoNote||"From the program")}</h2></div><p class="muted">Hover or tap a photo to see it in full colour.</p></div><div class="gallery">${p.photos.map(x=>ph(x[0],x[1],x[2])).join("")}</div></div></section>`:""}
+${p.photos?`<section class="band"><div class="wrap"><div class="sec-head"><div><div class="eyebrow">Screenshots</div><h2>${esc(p.photoNote||"From the program")}</h2></div></div><div class="gallery">${p.photos.map(x=>ph(x[0],x[1],x[2])).join("")}</div></div></section>`:""}
 ${extra}
 <section class="band ${p.extra?"alt":""}"><div class="wrap two"><div><h2>Next level</h2><p>${esc(p.next)}</p><div class="tl" style="margin-top:20px">${p.dates.map(d=>`<div><b>${esc(d[0])}</b><span class="muted">${esc(d[1])}</span></div>`).join("")}</div>${p.contact?`<p class="note">${esc(p.contact)}</p>`:""}</div><div><h2>Partners and support</h2><p>${esc(p.partners)}</p>${p.legal?`<p class="note">${esc(p.legal)}</p>`:""}</div></div></section>
 <section class="band ctaband"><div class="wrap"><div><h2>${esc(p.cta[0])}</h2><p>${esc(p.cta[1])}</p></div><a class="btn pri" ${go} data-snd>${esc(p.cta[2])}</a></div></section>`;
@@ -626,14 +620,12 @@ sh.addEventListener("keydown",e=>{if(e.key==="ArrowRight")sh.scrollBy({left:290}
 }
 
 /* dithered photos */
-const DP=[[17,26,58],[18,75,216],[0,221,235],[238,242,255]];
-const BAY=[[0,8,2,10],[12,4,14,6],[3,11,1,9],[15,7,13,5]];
-function dither(img){if(img.dataset.done)return;const box=img.parentElement;const ar=box.clientWidth/box.clientHeight||4/3;const w=Math.max(56,Math.min(150,Math.round(box.clientWidth/5))),h=Math.max(8,Math.round(w/ar));
-try{const c=document.createElement("canvas");c.width=w;c.height=h;const g=c.getContext("2d");const iw=img.naturalWidth,ih=img.naturalHeight;let sw=iw,sh=iw/ar;if(sh>ih){sh=ih;sw=ih*ar}g.drawImage(img,(iw-sw)/2,(ih-sh)/2,sw,sh,0,0,w,h);
-const d=g.getImageData(0,0,w,h),a=d.data;for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=(y*w+x)*4;let L=(a[i]*.3+a[i+1]*.59+a[i+2]*.11)/255;L=Math.min(1,Math.max(0,L*1.1-.03+(BAY[y%4][x%4]/16-.5)*.28));const q=DP[Math.min(3,Math.floor(L*4))];a[i]=q[0];a[i+1]=q[1];a[i+2]=q[2]}
-g.putImageData(d,0,0);box.appendChild(c);img.dataset.done=1}catch(e){}}
-function initPhotos(scope=document){scope.querySelectorAll("img[data-dither]").forEach(img=>{if(img.complete&&img.naturalWidth)dither(img);else img.addEventListener("load",()=>dither(img),{once:true})});
-scope.querySelectorAll(".ph .in").forEach(b=>{if(b.dataset.t)return;b.dataset.t=1;b.addEventListener("click",()=>b.parentElement.classList.toggle("open"))})}
+/* photos resolve from pixels when they scroll into view */
+const STEPS=[6,10,18,32,60];
+function frameAt(img,c,w){const box=img.parentElement;const ar=box.clientWidth/box.clientHeight||4/3;const h=Math.max(4,Math.round(w/ar));c.width=w;c.height=h;const g=c.getContext("2d");const iw=img.naturalWidth,ih=img.naturalHeight;let sw=iw,sh=iw/ar;if(sh>ih){sh=ih;sw=ih*ar}g.drawImage(img,(iw-sw)/2,(ih-sh)/2,sw,sh,0,0,w,h)}
+const pio=("IntersectionObserver" in window)?new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;pio.unobserve(en.target);const img=en.target,c=img.nextElementSibling;if(!c||c.tagName!=="CANVAS")return;let k=1;const step=()=>{if(k<STEPS.length){frameAt(img,c,STEPS[k++]);setTimeout(step,95)}else{c.classList.add("gone");setTimeout(()=>c.remove(),260)}};setTimeout(step,120)}),{threshold:.35}):null;
+function prep(img){if(img.dataset.done||reduce||!pio)return;img.dataset.done=1;try{const c=document.createElement("canvas");c.setAttribute("aria-hidden","true");frameAt(img,c,STEPS[0]);img.after(c);pio.observe(img)}catch(e){}}
+function initPhotos(scope=document){scope.querySelectorAll("img[data-dither]").forEach(img=>{if(img.complete&&img.naturalWidth)prep(img);else img.addEventListener("load",()=>prep(img),{once:true})})}
 
 /* headline decode */
 const GL="▓▒░█<>/\\#*+=AGC01";
@@ -672,15 +664,15 @@ $$("[data-link]").forEach(b=>b.addEventListener("click",()=>{const u=LINKS[b.dat
 $("#discord").addEventListener("click",()=>{const d=$("#discord");d.classList.remove("go");void d.offsetWidth;d.classList.add("go");rain(30);tune([392,523,659,784]);setTimeout(()=>{if(LINKS.discord)window.open(LINKS.discord,"_blank");else toast("Joining server","This would open the AGC Discord. Add the invite link before launch.")},reduce?0:900)});
 
 /* ===== Tirana scene ===== */
-const scene=(()=>{const cv=$("#city"),ctx=cv.getContext("2d");const H=120;let W=400,stat=null,wins=[],blds=[],stars=[],clouds=[],hover=-1,on=true,vis=true,t=0,last=0;
+const scene=(()=>{const cv=$("#city"),ctx=cv.getContext("2d");let H=120,D=0,rt;let W=400,stat=null,wins=[],blds=[],stars=[],clouds=[],hover=-1,on=true,vis=true,t=0,last=0;
 const shade=(h,k)=>{const n=parseInt(h.slice(1),16);const r=Math.round((n>>16)*k),g=Math.round((n>>8&255)*k),b=Math.round((n&255)*k);return`rgb(${r},${g},${b})`};
-function build(){const cw=cv.parentElement.clientWidth||800;const s=cw<640?2.5:cw<1100?3.2:3.6;W=Math.max(150,Math.round(cw/s));cv.width=W;cv.height=H;cv.parentElement.style.aspectRatio=`${W}/84`;
+function build(){const hero=cv.parentElement;const cw=hero.clientWidth||800;const s=cw<640?2.5:cw<1100?3.2:3.6;$("#heroin").style.paddingBottom=Math.round(92*s)+"px";const ch=hero.clientHeight||600;W=Math.max(150,Math.round(cw/s));H=Math.max(120,Math.round(ch/s));D=H-120;cv.width=W;cv.height=H;
 let seed=11;const R=()=>(seed=seed*16807%2147483647)/2147483647;const dark=isDark();const o=document.createElement("canvas");o.width=W;o.height=H;const g=o.getContext("2d");const P1=(x,y,c)=>{g.fillStyle=c;g.fillRect(x,y,1,1)};const RR=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h)};
-const sky=dark?["#060B22","#0C1640","#15215A","#22307A"]:["#4F9BFF","#79B6FF","#A6D0FF","#D3E8FF"];const skyH=100;const B=[[0,2],[3,1]];
+const sky=dark?["#070C26","#0B1436","#121D4C","#1C2A68"]:["#CFE6FF","#BBDCFF","#A3CEFF","#8CC2FF"];const skyH=100+D;const B=[[0,2],[3,1]];
 for(let y=0;y<skyH;y++){const f=y/skyH*(sky.length-1),b=Math.floor(f),fr=f-b;for(let x=0;x<W;x++){P1(x,y,sky[fr>(B[y%2][x%2]+.5)/4?Math.min(b+1,sky.length-1):b])}}
-stars=[];if(dark){for(let i=0;i<W/5;i++){const x=(R()*W)|0,y=(R()*38)|0;stars.push([x,y+36]);P1(x,y,"#8C9BD8")}}
-const sx=Math.round(W*.86);if(dark){for(let dy=-7;dy<=7;dy++)for(let dx=-7;dx<=7;dx++)if(dx*dx+dy*dy<=49&&!((dx-3)**2+(dy+2)**2<=36))P1(sx+dx,46+dy,"#EEF2FF")}else{for(let dy=-8;dy<=8;dy++)for(let dx=-8;dx<=8;dx++)if(dx*dx+dy*dy<=64)P1(sx+dx,48+dy,dx*dx+dy*dy>49?"#FFE58A":"#FFD447")}
-const hgt=x=>30*Math.exp(-(((x-W*.28)/(W*.17))**2))+21*Math.exp(-(((x-W*.62)/(W*.2))**2))+9*Math.exp(-(((x-W*.96)/(W*.1))**2))+4;
+stars=[];if(dark){for(let i=0;i<W*H/700;i++){const x=(R()*W)|0,y=(R()*(H*.62))|0;stars.push([x,y]);P1(x,y,"#6C7BC0")}}
+const sx=Math.round(W*.86),SY=W<220?11:Math.max(16,Math.round(H*.22));if(dark){for(let dy=-7;dy<=7;dy++)for(let dx=-7;dx<=7;dx++)if(dx*dx+dy*dy<=49&&!((dx-3)**2+(dy+2)**2<=36))P1(sx+dx,SY+dy,"#EEF2FF")}else{for(let dy=-8;dy<=8;dy++)for(let dx=-8;dx<=8;dx++)if(dx*dx+dy*dy<=64)P1(sx+dx,SY+dy,dx*dx+dy*dy>49?"#FFE58A":"#FFD447")}
+g.translate(0,D);const hgt=x=>30*Math.exp(-(((x-W*.28)/(W*.17))**2))+21*Math.exp(-(((x-W*.62)/(W*.2))**2))+9*Math.exp(-(((x-W*.96)/(W*.1))**2))+4;
 for(let x=0;x<W;x++){const top=Math.round(86-hgt(x));RR(x,top,1,100-top,dark?"#1C2A68":"#7896DB");P1(x,top,dark?"#34479E":"#A8C0F2")}
 const pk=Math.round(W*.28);RR(pk,Math.round(86-hgt(pk))-5,1,5,dark?"#5c6bb0":"#5A6FB8");
 const pc=Math.round(W*.52),hw=W<220?22:30,ct=Math.round(W*.3),bx=Math.round(W*.8);const FC=["#124BD8","#00DDEB","#A5F500","#FF8A3D","#FF6FA5","#FFD447","#F4F1E8","#7A5CFF"];
@@ -695,21 +687,23 @@ RR(ct-3,56,6,44,dark?"#6B5A44":"#C9A574");RR(ct-3,64,6,1,dark?"#4A3E2F":"#A8865A
 for(let dy=0;dy<=7;dy++){const half=Math.round(Math.sqrt(49-dy*dy));RR(bx-half,100-dy,half*2+1,1,dark?"#4A5175":"#9AA0B2")}RR(bx-3,96,7,1,"#2A2F44");[[-4,98,"#A5F500"],[2,95,"#FF6FA5"],[5,98,"#00DDEB"],[-1,94,"#FFD447"]].forEach(([dx,y,c])=>P1(bx+dx,y,c));
 [W*.08,W*.42,W*.66,W*.93].forEach(tx=>{tx=Math.round(tx);if(Math.abs(tx-bx)<10||Math.abs(tx-pc)<hw)return;RR(tx,93,1,7,dark?"#3A2A20":"#6B4A32");for(let dy=-3;dy<=3;dy++)for(let dx=-3;dx<=3;dx++)if(dx*dx+dy*dy<=10)P1(tx+dx,90+dy,dark?"#1F5A3A":(dx+dy<0?"#56C26F":"#3FAE5A"))});
 RR(0,100,W,4,dark?"#3A4478":"#CDD3E1");for(let xx=0;xx<W;xx+=6)P1(xx,101,dark?"#2E3766":"#B9C0D2");RR(0,104,W,1,dark?"#2A3260":"#9AA3BC");RR(0,105,W,15,dark?"#1B2040":"#3B4058");for(let xx=0;xx<W;xx+=12)RR(xx,112,6,1,dark?"#8A93B8":"#F4F1E8");
-stat=o;clouds=[[W*.1,44,16],[W*.45,54,22],[W*.72,41,12]];}
+stat=o;clouds=W<220?[[W*.55,7,12]]:[[W*.12,H*.1,16],[W*.52,H*.18,22],[W*.74,H*.36,12]];}
 const WALK=[["..nn.",".nkk.",".kkk.","..k..",".ccc.","cccck","kccc.",".ccc.",".n.n.",".n.n.","n...n"],["..nn.",".nkk.",".kkk.","..k..",".ccc.",".cccc",".ccck",".ccc.","..n..",".nn..","..n.."]];
 const sprC=(m,x0,y0)=>m.forEach((r,y)=>[...r].forEach((ch,x)=>{if(ch!=="."){ctx.fillStyle=PAL[ch];ctx.fillRect(x0+x,y0+y,1,1)}}));
 function frame(){if(!stat)return;ctx.drawImage(stat,0,0);const dark=isDark();
-if(!dark)clouds.forEach(c=>{c[0]+=.12;if(c[0]>W+20)c[0]=-30;const x=Math.round(c[0]),y=c[1],w=c[2];ctx.fillStyle="#FFFFFF";ctx.fillRect(x,y,w,3);ctx.fillRect(x+3,y-2,w-8,2);ctx.fillRect(x+6,y-4,w-14,2);ctx.fillStyle="#E1EEFF";ctx.fillRect(x+1,y+3,w-2,1)});
-else{for(let i=0;i<4;i++){const s=stars[(t*7+i*13)%Math.max(1,stars.length)];if(s){ctx.fillStyle="#FFFFFF";ctx.fillRect(s[0],s[1],1,1)}}if(t%9===0&&wins.length){const w=wins[(Math.random()*wins.length)|0];w.lit=!w.lit}wins.forEach(w=>{ctx.fillStyle=w.lit?"#FFE37A":"#0B1230";ctx.fillRect(w.x,w.y,2,2)})}
+if(!dark)clouds.forEach(c=>{c[0]+=.12;if(c[0]>W+20)c[0]=-30;const x=Math.round(c[0]),y=Math.round(c[1]),w=c[2];ctx.fillStyle="#F2F8FF";ctx.fillRect(x,y,w,3);ctx.fillRect(x+3,y-2,w-8,2);ctx.fillRect(x+6,y-4,w-14,2);ctx.fillStyle="#E1EEFF";ctx.fillRect(x+1,y+3,w-2,1)});
+else{for(let i=0;i<6;i++){const s=stars[(t*7+i*13)%Math.max(1,stars.length)];if(s){ctx.fillStyle="#FFFFFF";ctx.fillRect(s[0],s[1],1,1)}}}
+ctx.save();ctx.translate(0,D);if(dark){if(t%9===0&&wins.length){const w=wins[(Math.random()*wins.length)|0];w.lit=!w.lit}wins.forEach(w=>{ctx.fillStyle=w.lit?"#FFE37A":"#0B1230";ctx.fillRect(w.x,w.y,2,2)})}
 if(hover>=0)wins.forEach(w=>{if(w.b===hover){ctx.fillStyle="#A5F500";ctx.fillRect(w.x,w.y,2,2)}});
 const cx=W-((t*1.1)%(W+40))+10;ctx.fillStyle="#124BD8";ctx.fillRect(cx,107,15,4);ctx.fillStyle="#00DDEB";ctx.fillRect(cx+3,104,8,3);ctx.fillStyle="#111A3A";ctx.fillRect(cx+2,111,3,2);ctx.fillRect(cx+10,111,3,2);ctx.fillStyle=dark?"#FFE37A":"#F4F1E8";ctx.fillRect(cx-1,108,1,1);if(dark){ctx.fillStyle="rgba(255,227,122,.35)";ctx.fillRect(cx-7,108,6,2)}
-const wx=Math.round((t*.55)%(W+16))-8;sprC(WALK[(t>>2)%2],wx,90);ctx.fillStyle="#111A3A";ctx.fillRect(wx+5,96,3,2);ctx.fillStyle="#A5F500";ctx.fillRect(wx+5,96,3,1);t++}
+const wx=Math.round((t*.55)%(W+16))-8;sprC(WALK[(t>>2)%2],wx,90);ctx.fillStyle="#111A3A";ctx.fillRect(wx+5,96,3,2);ctx.fillStyle="#A5F500";ctx.fillRect(wx+5,96,3,1);ctx.restore();t++}
 function loop(ts){if(on&&vis){if(ts-last>80){last=ts;frame()}}requestAnimationFrame(loop)}
-cv.addEventListener("pointermove",e=>{const r=cv.getBoundingClientRect();const x=(e.clientX-r.left)/r.width*W,y=(e.clientY-r.top)/r.height*H;hover=blds.findIndex(b=>x>=b[0]&&x<b[1]&&y>=b[2]&&y<100);if(reduce)frame()});
+cv.addEventListener("pointermove",e=>{const r=cv.getBoundingClientRect();const x=(e.clientX-r.left)/r.width*W,y=(e.clientY-r.top)/r.height*H-D;hover=blds.findIndex(b=>x>=b[0]&&x<b[1]&&y>=b[2]&&y<100);if(reduce)frame()});
 cv.addEventListener("pointerleave",()=>{hover=-1;if(reduce)frame()});
 cv.addEventListener("click",()=>{if(hover>=0)beep(700+hover*20,.05)});
 new IntersectionObserver(es=>vis=es[0].isIntersecting).observe(cv);
-let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>{build();frame()},150)});
+let lastSz="";new ResizeObserver(()=>{const h=cv.parentElement;const k=h.clientWidth+"x"+h.clientHeight;if(k!==lastSz){lastSz=k;clearTimeout(rt);rt=setTimeout(()=>{build();frame()},60)}}).observe(cv.parentElement);
+addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>{build();frame()},150)});
 build();frame();if(!reduce)requestAnimationFrame(loop);
 return{active:v=>on=v,rebuild:()=>{build();frame()}}})();
 

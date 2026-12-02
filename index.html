@@ -628,8 +628,9 @@ function prep(img){if(img.dataset.done||reduce||!pio)return;img.dataset.done=1;t
 function initPhotos(scope=document){scope.querySelectorAll("img[data-dither]").forEach(img=>{if(img.complete&&img.naturalWidth)prep(img);else img.addEventListener("load",()=>prep(img),{once:true})})}
 
 /* headline decode */
-const GL="▓▒░█<>/\\#*+=AGC01";
-function decode(scope){if(reduce)return;scope.querySelectorAll("[data-decode]").forEach(el=>{const t=el.dataset.txt||(el.dataset.txt=el.textContent);el.setAttribute("aria-label",t);let f=0;const n=18;const tick=()=>{f++;el.textContent=[...t].map((ch,i)=>ch===" "||i<(f/n)*t.length?ch:GL[(Math.random()*GL.length)|0]).join("");if(f<n)setTimeout(tick,32);else el.textContent=t};tick()})}
+const GL="ABCDEFGHKLMNOPRSTUVZ";
+function decode(scope){if(reduce)return;scope.querySelectorAll("[data-decode]").forEach(el=>{const t=el.dataset.txt||(el.dataset.txt=el.textContent);el.setAttribute("aria-label",t);const t0=performance.now(),dur=700;
+const tick=()=>{const p=(performance.now()-t0)/dur;if(p>=1){el.textContent=t;return}const n=Math.floor(p*t.length);el.textContent=[...t].map((ch,i)=>i<n||!/[A-Za-zëç]/.test(ch)?ch:(Math.random()<.5?ch:GL[(Math.random()*GL.length)|0].toLowerCase())).join("");setTimeout(tick,45)};tick()})}
 
 /* pixel dissolve */
 const fx=$("#fx"),fg=fx.getContext("2d");

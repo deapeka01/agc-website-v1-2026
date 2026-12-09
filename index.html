@@ -497,7 +497,7 @@ footer a,footer button.lk{color:#eef2ff;font:500 16px "Space Grotesk",sans-serif
 
 <script>
 {
-const LINKS={discord:"",instagram:"",linkedin:"",email:""};
+const LINKS={discord:"",instagram:"",linkedin:"",email:"mailto:hello@agc.al"};
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const root=document.documentElement;
@@ -678,7 +678,7 @@ $$(".menu a").forEach(a=>a.addEventListener("click",closeNav));
 /* toast */
 let tT;function toast(t,m){$("#tt").textContent=t;$("#tm").textContent=m;const el=$("#toast");el.classList.add("show");clearTimeout(tT);tT=setTimeout(()=>el.classList.remove("show"),3800)}
 $("#sq").addEventListener("click",()=>toast("Shqip","The Albanian version goes live once the team has reviewed the text."));
-$$("[data-link]").forEach(b=>b.addEventListener("click",()=>{const u=LINKS[b.dataset.link];if(u)window.open(u,"_blank");else toast("Link missing","Add the "+b.getAttribute("aria-label")+" link before launch.")}));
+$$("[data-link]").forEach(b=>b.addEventListener("click",()=>{const u=LINKS[b.dataset.link];if(u){if(u.startsWith("mailto:"))location.href=u;else window.open(u,"_blank")}else toast("Link missing","Add the "+b.getAttribute("aria-label")+" link before launch.")}));
 $("#discord").addEventListener("click",()=>{const d=$("#discord");d.classList.remove("go");void d.offsetWidth;d.classList.add("go");rain(30);tune([392,523,659,784]);setTimeout(()=>{if(LINKS.discord)window.open(LINKS.discord,"_blank");else toast("Joining server","This would open the AGC Discord. Add the invite link before launch.")},reduce?0:900)});
 
 /* ===== Tirana scene ===== */

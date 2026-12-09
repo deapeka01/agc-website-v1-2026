@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Albanian Gaming Community</title>
+<meta name="description" content="AGC brings players, developers, artists, and aspiring creators together to learn, make games, and grow Albania’s games scene. GameON, community events, and Game Jam Albania.">
+<meta property="og:title" content="Albanian Gaming Community">
+<meta property="og:description" content="Building Albania’s gaming community, together. Learn, meet, and make games with AGC in Tirana.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/photos/gj3-winners-ceremony.jpg">
+<meta name="theme-color" content="#124BD8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Crect width='8' height='8' fill='%23124BD8'/%3E%3Cpath fill='%23fff' d='M1 6h1V3h1V2h2v1h1v3h1V2H6V1H2v1H1z'/%3E%3Crect x='5' y='5' width='2' height='1' fill='%23A5F500'/%3E%3C/svg%3E">
+<script>window.AGC_API="";</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Space+Grotesk:wght@400;500;700&family=Silkscreen&display=swap" rel="stylesheet">
@@ -77,6 +85,7 @@ header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 9
 .ic{width:44px;height:44px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;display:grid;place-items:center}
 .ic:hover{border-color:var(--ink)}
 .ic[aria-pressed=true]{background:var(--lime);color:var(--navy);border-color:var(--navy)}
+.lang[hidden]{display:none}
 .lang{display:flex;border:1.5px solid var(--line);height:44px}
 .lang button{border:0;background:transparent;color:var(--ink2);font:500 13px "Space Grotesk",sans-serif;padding:0 10px;cursor:pointer}
 .lang button.on{background:var(--ink);color:var(--bg)}
@@ -318,7 +327,7 @@ footer a,footer button.lk{color:#eef2ff;font:500 16px "Space Grotesk",sans-serif
 <a href="#home" data-go="join">Get involved</a>
 </nav>
 <div class="tools">
-<div class="lang" role="group" aria-label="Language"><button class="on" aria-pressed="true">EN</button><button id="sq" aria-pressed="false">SQ</button></div>
+<div class="lang" role="group" aria-label="Language" hidden><button class="on" aria-pressed="true">EN</button><button id="sq" aria-pressed="false">SQ</button></div>
 <button class="ic" id="snd" aria-label="Game sounds" aria-pressed="false" title="Game sounds"></button>
 <button class="ic" id="theme" aria-label="Switch light or dark mode" title="Light or dark"></button>
 <button class="ic burger" id="burger" aria-label="Open menu" aria-expanded="false">☰</button>
@@ -363,10 +372,10 @@ footer a,footer button.lk{color:#eef2ff;font:500 16px "Space Grotesk",sans-serif
 <div>
 <div class="eyebrow">The community qilim</div>
 <h2>Every pixel is a person.</h2>
-<p class="lead">Each time someone joins AGC, applies to a program, mentors, or volunteers, one pixel is woven into this qilim, in the colour of their class. Hover to see who’s in it.</p>
+<p class="lead">It starts with the 310 people who made games at Game Jam Albania 1.0, 2.0, and 3.0. Every time someone new joins AGC, one more pixel is woven in, in the colour of their class.</p>
 <div class="qcount"><div><b id="qn">0</b><span>pixels woven</span></div><div><b id="qleft">0</b><span>to finish this qilim</span></div></div>
 <div class="legend" id="legend" aria-label="Filter by class"></div>
-<p class="note" style="margin-top:14px">Demo with sample pixels. On the live site, pixels come from real sign-ups, and names only show for people who agree.</p>
+<p class="note" style="margin-top:14px">Purple pixels are past jammers; no names are shown. Hover any pixel to see which edition or class it belongs to.</p>
 </div>
 <div class="qwrap" id="qwrap"><canvas id="qcv" width="560" height="210" role="img" aria-label="A pixel qilim pattern partly filled with coloured pixels, one per community member"></canvas><div class="tip" id="tip"></div></div>
 </div></section>
@@ -392,7 +401,6 @@ footer a,footer button.lk{color:#eef2ff;font:500 16px "Space Grotesk",sans-serif
 <h2>There’s a place for you in the game community.</h2>
 <p class="lead">Want to make games, share your skills, volunteer, mentor, or partner with AGC? Tell us how you’d like to get involved.</p>
 <p class="lead" style="color:var(--ink)">Pick your class, and your pixel joins the qilim.</p>
-<p class="note">Prototype: nothing is saved to a server yet. Your pixel stays in this browser only.</p>
 </div>
 <div id="joinbox">
 <form id="jf" novalidate>
@@ -402,7 +410,9 @@ footer a,footer button.lk{color:#eef2ff;font:500 16px "Space Grotesk",sans-serif
 <div><label id="jc-l">I’m interested in…</label><div class="chips" id="jc" role="group" aria-labelledby="jc-l"></div><div class="err" id="jc-e"></div></div>
 <div><label for="jm">Message</label><textarea id="jm" placeholder="I’m a 3D artist and would love to help at the next jam."></textarea></div>
 <label class="check"><input type="checkbox" id="jshow" checked> Show my first name on my pixel</label>
-<div><button class="btn pri" type="submit">Send my interest</button></div>
+<label class="check"><input type="checkbox" id="jk"> I agree that AGC can store my details to contact me about getting involved.</label><div class="err" id="jk-e"></div>
+<input type="text" id="jhp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+<div><button class="btn pri" type="submit">Send my interest</button><div class="err" id="jf-e" role="alert"></div></div>
 </form></div>
 </div></section>
 </main>
@@ -441,7 +451,7 @@ footer a,footer button.lk{color:#eef2ff;font:500 16px "Space Grotesk",sans-serif
 </div></section>
 <section class="band"><div class="wrap two">
 <div>
-<div class="banner"><span class="badge b-soon">Preview</span><span>Applications open 14 December 2026. This is how the form will look.</span></div>
+<div class="banner"><span class="badge b-soon">Early bird</span><span>Applications officially open 14 December 2026. You can send yours now and we’ll review it once applications open.</span></div>
 <h2 style="font-size:24px">Quest log</h2>
 <div class="tl" style="margin-top:18px">
 <div><b>Apply</b><span class="muted">Fill in the form. You get a confirmation email.</span></div>
@@ -464,8 +474,8 @@ footer a,footer button.lk{color:#eef2ff;font:500 16px "Space Grotesk",sans-serif
 <div><label id="at-l">Which part do you want to try?</label><div class="chips" id="at" role="group" aria-labelledby="at-l"></div><div class="err" id="at-e"></div></div>
 <div><label for="aw">Why do you want to join?</label><textarea id="aw" placeholder="I play a lot of strategy games and want to learn how to build one."></textarea><div class="err" id="aw-e"></div></div>
 <label class="check"><input type="checkbox" id="ak"> I agree that AGC can store my details to process my application.</label><div class="err" id="ak-e"></div>
-<div><button class="btn pri" type="submit">Submit application</button></div>
-<p class="note">Prototype: nothing is saved yet. In the real site this creates an application in the database and sends a confirmation email.</p>
+<input type="text" id="ahp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+<div><button class="btn pri" type="submit">Submit application</button><div class="err" id="af-e" role="alert"></div></div>
 </form></div>
 </div></section>
 </main>
@@ -480,7 +490,7 @@ footer a,footer button.lk{color:#eef2ff;font:500 16px "Space Grotesk",sans-serif
 </div>
 <div class="fq"><h3>Player voices · Game Jam Albania</h3><div class="dbox" id="fqbox" role="button" tabindex="0" aria-label="Next quote"><span class="who" id="fqwho"></span><p id="fqtext" aria-live="polite"></p><span class="more" aria-hidden="true">▼</span></div><div class="dots" id="fqdots"></div></div>
 </div></div>
-<div class="legal">© 2026 Albanian Gaming Community · Prototype for team review · Photos from AGC and Coolab events</div>
+<div class="legal">© 2026 Albanian Gaming Community · Tirana, Albania</div>
 </footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"><span class="px" id="tt">Achievement</span><span id="tm"></span></div>
@@ -717,31 +727,34 @@ return{active:v=>on=v,rebuild:()=>{build();frame()}}})();
 
 /* ===== community qilim ===== */
 const CLS=[["Gamer","#FFD447","I just love playing"],["Maker","#124BD8","make games"],["Artist","#FF6FA5","art, sound, writing"],["Mentor","#A5F500","share skills"],["Volunteer","#FF8A3D","help at events"],["Partner","#00DDEB","support AGC"]];
-const NAMES=["Arta","Besa","Dritan","Erion","Fjolla","Genti","Ilir","Jonida","Klea","Luan","Mira","Noel","Oriana","Rei","Sara","Taulant","Uendi","Xhesi","Ylli","Zana","Albi","Bora","Ermal","Kejsi","Leart","Megi","Sidrit","Endri","Aurora","Kristi","Blerta","Andi","Elsa","Flori","Gerta","Hana","Ledio","Nora","Paola","Redon"];
+const LEG=[...CLS,["Game Jam alumni","#7A5CFF","past jammers"]];const ALUM=6;
 const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 const Q=(()=>{const cv=$("#qcv"),g=cv.getContext("2d"),C=56,Rn=21,cs=10;cv.width=C*cs;cv.height=Rn*cs;let seed=5;const R=()=>(seed=seed*16807%2147483647)/2147483647;
 const inM=(x,y)=>{if(y===0||y===Rn-1)return true;if(y===2||y===Rn-3)return x%4===((y===2)?0:2);const tx=x%14,dx=Math.abs(tx-7),dy=Math.abs(y-10),d=dx+dy;if(d===0||d===2||d===3||d===5||d===8)return d<=8;if(tx===0&&dy<=1)return true;if(dx===dy&&d===6)return true;return false};
 const motif=[];for(let y=0;y<Rn;y++)for(let x=0;x<C;x++)if(inM(x,y))motif.push(y*C+x);
-const dist=i=>{const x=i%C,y=(i/C)|0,tx=x%14;return Math.abs(tx-7)+Math.abs(y-10)};const order=motif.map(i=>[i,dist(i)+R()*4.5]).sort((a,b)=>a[1]-b[1]).map(a=>a[0]);const cells={};const N0=Math.round(motif.length*.42);
-for(let i=0;i<N0;i++){const r=R();const ci=r<.26?0:r<.55?1:r<.72?2:r<.8?3:r<.94?4:5;const yr=2023+((R()*4)|0);cells[order[i]]={n:NAMES[(R()*NAMES.length)|0],c:ci,d:`${MON[(R()*12)|0]} ${yr>2026?2026:yr}`,s:1}}
+const dist=i=>{const x=i%C,y=(i/C)|0,tx=x%14;return Math.abs(tx-7)+Math.abs(y-10)};const order=motif.map(i=>[i,dist(i)+R()*4.5]).sort((a,b)=>a[1]-b[1]).map(a=>a[0]);const cells={};const EDS=[["1.0",2023,60],["2.0",2024,100],["3.0",2025,150]];const pool=[];EDS.forEach(e=>{for(let k=0;k<e[2];k++)pool.push(e)});
+for(let k=pool.length-1;k>0;k--){const j=Math.floor(R()*(k+1));[pool[k],pool[j]]=[pool[j],pool[k]]}
+pool.forEach((e,k)=>{if(order[k]!=null)cells[order[k]]={c:ALUM,ed:e[0],d:String(e[1])}});
+let fromApi=0;
 let mine=[];try{mine=JSON.parse(localStorage.getItem("agc-qilim")||"[]")}catch(e){}mine.forEach(m=>{if(m.i!=null)cells[m.i]=m});
 let filter=-1,hot=-1,pulse=-1,pt=0;
 function draw(){const dark=isDark();g.fillStyle=dark?"#18235a":"#ffffff";g.fillRect(0,0,cv.width,cv.height);
-motif.forEach(i=>{const x=i%C,y=(i/C)|0,c=cells[i];if(c){g.globalAlpha=filter<0||filter===c.c?1:.18;g.fillStyle=CLS[c.c][1];g.fillRect(x*cs+1,y*cs+1,cs-2,cs-2);g.globalAlpha=1}else{g.strokeStyle=dark?"#33448a":"#cfd7f0";g.lineWidth=1;g.strokeRect(x*cs+1.5,y*cs+1.5,cs-3,cs-3)}});
+motif.forEach(i=>{const x=i%C,y=(i/C)|0,c=cells[i];if(c){g.globalAlpha=filter<0||filter===c.c?1:.18;g.fillStyle=LEG[c.c][1];g.fillRect(x*cs+1,y*cs+1,cs-2,cs-2);g.globalAlpha=1}else{g.strokeStyle=dark?"#33448a":"#cfd7f0";g.lineWidth=1;g.strokeRect(x*cs+1.5,y*cs+1.5,cs-3,cs-3)}});
 if(hot>=0){const x=hot%C,y=(hot/C)|0;g.strokeStyle=dark?"#ffffff":"#111A3A";g.lineWidth=2;g.strokeRect(x*cs,y*cs,cs,cs)}
 if(pulse>=0&&pt>0){const x=pulse%C,y=(pulse/C)|0;g.strokeStyle=pt%2?"#A5F500":"#111A3A";g.lineWidth=3;g.strokeRect(x*cs-3,y*cs-3,cs+6,cs+6)}
 const n=Object.keys(cells).length;$("#qn").textContent=n;$("#qleft").textContent=motif.length-n}
 const tip=$("#tip"),wrap=$("#qwrap");
 function at(e){const r=cv.getBoundingClientRect();const x=((e.clientX-r.left)/r.width*C)|0,y=((e.clientY-r.top)/r.height*Rn)|0;return x>=0&&y>=0&&x<C&&y<Rn?y*C+x:-1}
-function showTip(i,e){const c=cells[i];if(!c){tip.classList.remove("on");return}const wr=wrap.getBoundingClientRect();tip.innerHTML=`<b>${esc(c.n||"A member")}</b> · ${CLS[c.c][0]}<br>joined ${esc(c.d)}${c.s?" · sample":""}`;tip.style.left=Math.min(wr.width-80,Math.max(80,e.clientX-wr.left))+"px";tip.style.top=(e.clientY-wr.top)+"px";tip.classList.add("on")}
+function showTip(i,e){const c=cells[i];if(!c){tip.classList.remove("on");return}const wr=wrap.getBoundingClientRect();tip.innerHTML=c.c===ALUM?`<b>Game Jam ${esc(c.ed)} jammer</b><br>${esc(c.d)}`:`<b>${esc(c.n||"A new member")}</b> · ${LEG[c.c][0]}<br>joined ${esc(c.d)}`;tip.style.left=Math.min(wr.width-80,Math.max(80,e.clientX-wr.left))+"px";tip.style.top=(e.clientY-wr.top)+"px";tip.classList.add("on")}
 cv.addEventListener("pointermove",e=>{const i=at(e);hot=cells[i]?i:-1;draw();showTip(i,e)});
 cv.addEventListener("pointerleave",()=>{hot=-1;draw();tip.classList.remove("on")});
-cv.addEventListener("click",e=>{const i=at(e);if(cells[i]){showTip(i,e);beep(600+cells[i].c*80,.05)}});
-$("#legend").innerHTML=CLS.map((c,i)=>`<button data-f="${i}" aria-pressed="false"><i style="background:${c[1]}"></i>${c[0]}</button>`).join("");
+cv.addEventListener("click",e=>{const i=at(e);if(cells[i]){showTip(i,e);beep(600+cells[i].c*60,.05)}});
+$("#legend").innerHTML=LEG.map((c,i)=>`<button data-f="${i}" aria-pressed="false"><i style="background:${c[1]}"></i>${c[0]}</button>`).join("");
 $$("#legend button").forEach(b=>b.addEventListener("click",()=>{const f=+b.dataset.f;filter=filter===f?-1:f;$$("#legend button").forEach(x=>x.setAttribute("aria-pressed",+x.dataset.f===filter));draw()}));
 function add(name,ci){const i=order.find(k=>!cells[k]);if(i==null)return -1;const d=new Date();cells[i]={i,n:name,c:ci,d:`${MON[d.getMonth()]} ${d.getFullYear()}`};try{const m=JSON.parse(localStorage.getItem("agc-qilim")||"[]");m.push(cells[i]);localStorage.setItem("agc-qilim",JSON.stringify(m))}catch(e){}draw();return i}
 function flash(i){pulse=i;pt=reduce?1:14;const s=()=>{draw();if(--pt>0)setTimeout(s,180);else{pulse=-1;draw()}};s()}
-draw();return{draw,add,flash}})();
+function stats(st){if(!st||!st.by_interest)return;let added=0;LEG.forEach((l,ci)=>{if(ci===ALUM)return;let n=+st.by_interest[l[0]]||0;while(n-->0){const i=order.find(k=>!cells[k]);if(i==null)return;cells[i]={i,n:"",c:ci,d:"since launch"};added++}});fromApi=added;draw()}
+draw();return{draw,add,flash,stats}})();
 
 /* about carousel */
 const SLIDES=[["gj3-winners-ceremony","Game Jam 3.0 awards, October 2025"],["group-photo-banner","Game Divas, Tirana 2025"],["team-selfie-gamescom","Gamescom 2024"],["kate-edwards-gamechangers","GameChangers with Kate Edwards, 2024"],["gj3-organizers-red-shirts","The Game Jam 3.0 crew"],["coolab-workshop-group","Community night at Coolab"]];
@@ -781,15 +794,23 @@ chips($("#at"),[["Unity development"],["Art and digital content"],["Games as a b
 const emailOk=v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
 function check(rules){let ok=true,f=null;rules.forEach(([id,bad,msg])=>{const e=document.getElementById(id+"-e");if(bad){e.textContent=msg;ok=false;f=f||id}else e.textContent=""});if(f)document.getElementById(f)?.focus();return ok}
 $$("input,select,textarea").forEach(i=>i.addEventListener("input",()=>{const e=document.getElementById(i.id+"-e");if(e)e.textContent=""}));
-$("#jf").addEventListener("submit",e=>{e.preventDefault();const n=$("#jn").value.trim(),m=$("#je").value.trim(),pk=picked($("#jc"));
-if(!check([["jn",!n,"Enter your name"],["je",!emailOk(m),"Enter a valid email"],["jc",!pk.length,"Pick at least one class"]]))return;
-const ci=+pk[0].dataset.i;const first=n.split(/\s+/)[0];const idx=Q.add($("#jshow").checked?first:"",ci);
-$("#joinbox").innerHTML=`<div class="won"><div class="px">Achievement unlocked</div><h3 style="font-size:26px;margin:12px 0">Welcome to AGC, ${esc(first)}.</h3><p class="muted" style="margin:0 auto 18px">Your ${CLS[ci][0].toLowerCase()} pixel is now woven into the community qilim.</p><button class="btn pri" id="seepx">See your pixel</button></div>`;
+async function send(payload,btn){const API=window.AGC_API||"";if(!API)throw{msg:"Registrations aren’t connected yet. Please try again soon."};
+const old=btn.textContent;btn.disabled=true;btn.textContent="Sending…";
+try{const r=await fetch(API+"/submit-registration",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});let d={};try{d=await r.json()}catch(e){}
+if(r.status===409)throw{msg:d.error||d.message||"You’re already registered with this email."};if(!r.ok)throw{msg:d.error||d.message||"Something went wrong. Please try again."};return d}
+catch(e){if(e&&e.msg)throw e;throw{msg:"Couldn’t reach the server. Check your connection and try again."}}finally{btn.disabled=false;btn.textContent=old}}
+$("#jf").addEventListener("submit",async e=>{e.preventDefault();const n=$("#jn").value.trim(),m=$("#je").value.trim(),pk=picked($("#jc"));
+if(!check([["jn",!n,"Enter your name"],["je",!emailOk(m),"Enter a valid email"],["jc",!pk.length,"Pick at least one class"],["jk",!$("#jk").checked,"Tick the box to continue"]]))return;
+const ci=+pk[0].dataset.i;const first=n.split(/\s+/)[0];
+try{await send({form:"get-involved",program:"general",full_name:n,email:m,discord:$("#jd").value.trim()||undefined,interests:pk.map(b=>CLS[+b.dataset.i][0]),message:$("#jm").value.trim()||undefined,consent:true,show_name:$("#jshow").checked,website:$("#jhp").value},e.submitter||$("#jf button[type=submit]"))}catch(err){$("#jf-e").textContent=err.msg;return}
+const idx=Q.add($("#jshow").checked?first:"",ci);
+$("#joinbox").innerHTML=`<div class="won"><div class="px">Achievement unlocked</div><h3 style="font-size:26px;margin:12px 0">Welcome to AGC, ${esc(first)}.</h3><p class="muted" style="margin:0 auto 18px">We got your details and will be in touch at ${esc(m)}. Your ${CLS[ci][0].toLowerCase()} pixel is now woven into the community qilim.</p><button class="btn pri" id="seepx">See your pixel</button></div>`;
 toast("Achievement unlocked","Joined the Albanian Gaming Community. +50 XP");rain(40);tune([523,659,784,1047]);
 $("#seepx").addEventListener("click",()=>{$("#qilim-sec").scrollIntoView({behavior:reduce?"auto":"smooth"});setTimeout(()=>Q.flash(idx),reduce?0:600)})});
-$("#af").addEventListener("submit",e=>{e.preventDefault();const a=+$("#aa").value;
+$("#af").addEventListener("submit",async e=>{e.preventDefault();const a=+$("#aa").value;
 if(!check([["an",!$("#an").value.trim(),"Enter your full name"],["ae",!emailOk($("#ae").value.trim()),"Enter a valid email"],["aa",!(a>=15&&a<=30),"GameON is for ages 15–30"],["ac",!$("#ac").value,"Choose your city"],["as",!$("#as").value,"Choose one option"],["at",!picked($("#at")).length,"Pick at least one"],["aw",$("#aw").value.trim().length<20,"Write at least a sentence (20 characters)"],["ak",!$("#ak").checked,"Tick the box to continue"]]))return;
-$("#applybox").innerHTML=`<div class="won"><div class="px">Level 1 complete</div><h3 style="font-size:26px;margin:12px 0">Application received</h3><p class="muted" style="margin:0 auto 18px">Next quest: a Discovery Day in ${$("#ac").value==="Other"?"Tirana, Vlora, or Kukës":esc($("#ac").value)}. In the real site, a confirmation email would arrive now.</p><a class="btn sec" href="#gameon">Back to GameON</a></div>`;
+try{await send({form:"gameon-application",program:"gameon",full_name:$("#an").value.trim(),email:$("#ae").value.trim(),discord:$("#ad").value.trim()||undefined,age:a,city:$("#ac").value,occupation:$("#as").value,interests:picked($("#at")).map(b=>b.textContent.trim()),message:$("#aw").value.trim(),consent:true,show_name:false,website:$("#ahp").value},e.submitter||$("#af button[type=submit]"))}catch(err){$("#af-e").textContent=err.msg;return}
+$("#applybox").innerHTML=`<div class="won"><div class="px">Level 1 complete</div><h3 style="font-size:26px;margin:12px 0">Application received</h3><p class="muted" style="margin:0 auto 18px">Next quest: a Discovery Day in ${$("#ac").value==="Other"?"Tirana, Vlora, or Kukës":esc($("#ac").value)}. We’ll email you with the next steps.</p><a class="btn sec" href="#gameon">Back to GameON</a></div>`;
 toast("Quest accepted","Your GameON application is in. +100 XP");rain(40);tune([523,659,784,1047]);window.scrollTo({top:0,behavior:reduce?"auto":"smooth"})});
 
 /* pixel rain + konami */
@@ -799,6 +820,7 @@ document.body.appendChild(r);requestAnimationFrame(()=>requestAnimationFrame(()=
 const K=["ArrowUp","ArrowUp","ArrowDown","ArrowDown","ArrowLeft","ArrowRight","ArrowLeft","ArrowRight","b","a"];let ki=0;
 addEventListener("keydown",e=>{const k=e.key.length===1?e.key.toLowerCase():e.key;ki=k===K[ki]?ki+1:(k===K[0]?1:0);if(ki===K.length){ki=0;rain(120);tune([659,784,988,1319]);toast("Cheat code accepted","You found the secret. +1000 XP")}});
 
+if(window.AGC_API)fetch(window.AGC_API+"/public-stats").then(r=>r.json()).then(d=>Q.stats(d)).catch(()=>{});
 route();
 }
 </script>

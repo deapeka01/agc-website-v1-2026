@@ -19,7 +19,9 @@
 --ink:light-dark(#111A3A,#eef2ff);--ink2:light-dark(#4a5580,#aab6e4);--line:light-dark(#d7def5,#2a3878);
 --cobalt:#124BD8;--cyan:#00DDEB;--lime:#A5F500;--navy:#111A3A;--orange:#FF8A3D;--pink:#FF6FA5;
 --link:light-dark(#124BD8,#7fa2ff);--cyanT:light-dark(#007f89,#00DDEB);--limeT:light-dark(#3f6a00,#A5F500)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{--logoF:none}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark;--logoF:brightness(0) invert(1)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--logoF:brightness(0) invert(1)}}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:90px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Space Grotesk",system-ui,sans-serif;overflow-x:clip}
@@ -61,7 +63,7 @@ img{max-width:100%;display:block}
 header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .bar{display:flex;align-items:center;gap:14px;padding:10px max(5vw,16px);max-width:1340px;margin:0 auto}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);flex:none}
-.logo svg{height:32px;width:auto}
+.logo svg{height:32px;width:auto;filter:var(--logoF)}
 .logo span{font-weight:500;font-size:13.5px;line-height:1.15;max-width:110px}
 .nav{display:flex;align-items:center;gap:2px;margin-left:auto}
 .nav>a,.dd>button{font:500 15px "Space Grotesk",sans-serif;color:var(--ink);text-decoration:none;background:none;border:0;padding:10px 12px;cursor:pointer;min-height:44px}
@@ -76,7 +78,7 @@ header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 9
 .ic:hover{border-color:var(--ink)}
 .ic[aria-pressed=true]{background:var(--lime);color:var(--navy);border-color:var(--navy)}
 .lang{display:flex;border:1.5px solid var(--line);height:44px}
-.lang button{border:0;background:transparent;color:var(--ink2);font:500 13px "Space Grotesk";padding:0 10px;cursor:pointer}
+.lang button{border:0;background:transparent;color:var(--ink2);font:500 13px "Space Grotesk",sans-serif;padding:0 10px;cursor:pointer}
 .lang button.on{background:var(--ink);color:var(--bg)}
 .burger{display:none}
 .xp{display:flex;align-items:center;gap:10px;padding:0 max(5vw,16px) 7px;max-width:1340px;margin:0 auto}
@@ -127,7 +129,7 @@ header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 9
 .qcount b{display:block;font:800 34px/1 Unbounded;color:var(--link);font-variant-numeric:tabular-nums}
 .qcount span{font-size:14px;color:var(--ink2)}
 .legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
-.legend button{display:inline-flex;align-items:center;gap:8px;font:500 14px "Space Grotesk";padding:7px 11px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;min-height:40px}
+.legend button{display:inline-flex;align-items:center;gap:8px;font:500 14px "Space Grotesk",sans-serif;padding:7px 11px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;min-height:40px}
 .legend button i{width:12px;height:12px;display:inline-block}
 .legend button[aria-pressed=true]{border-color:var(--ink);background:var(--bg2)}
 
@@ -154,6 +156,24 @@ header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 9
 .ph img{width:100%;height:100%;object-fit:cover}
 .ph canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;transition:opacity .2s}
 .ph canvas.gone{opacity:0}
+.ph.dt .in{cursor:pointer}
+.ph.dt canvas{transition:opacity .14s}
+.ph.dt:hover canvas,.ph.dt:focus-within canvas,.ph.dt.open canvas{opacity:0}
+.ahero{position:relative;overflow:hidden;background:#111A3A;color:#fff;min-height:min(74svh,620px);display:flex;align-items:flex-end}
+.ahero .slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.1s ease}
+.ahero .slides img.on{opacity:1}
+.ahero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(17,26,58,.62) 0%,rgba(17,26,58,.82) 55%,rgba(17,26,58,.94) 100%)}
+.ahero-in{position:relative;width:100%;padding:clamp(48px,7vw,96px) max(5vw,16px) clamp(28px,4vw,44px)}
+.ahero h1{color:#fff;max-width:20ch}
+.ahero .lead{color:#d6e2ff;max-width:60ch}
+.ahero .crumb a{color:#fff}
+.cbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:28px;padding-top:18px;border-top:1px solid rgba(255,255,255,.22)}
+.cbar .ic{border-color:rgba(255,255,255,.4);color:#fff}
+.cbar .ic:hover{border-color:#fff}
+.cdots{display:flex;gap:8px}
+.cdots button{width:12px;height:12px;border:2px solid #fff;background:transparent;padding:0;cursor:pointer}
+.cdots button[aria-current=true]{background:var(--lime);border-color:var(--lime)}
+.ccap{font-size:14px;color:#c9d3f5;margin-left:auto}
 .ph figcaption{font-size:13.5px;color:var(--ink2);padding-top:7px;line-height:1.35}
 .ph figcaption b{color:var(--ink);font-weight:500}
 .ph .in:focus-visible{outline:3px solid var(--cyan)}
@@ -169,7 +189,7 @@ input,select,textarea{width:100%;font:16px "Space Grotesk",sans-serif;padding:12
 textarea{min-height:110px;resize:vertical}
 .err{color:#e0412f;font-size:14px;margin-top:6px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{display:inline-flex;align-items:center;gap:8px;font:500 15px "Space Grotesk";min-height:44px;padding:8px 14px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
+.chip{display:inline-flex;align-items:center;gap:8px;font:500 15px "Space Grotesk",sans-serif;min-height:44px;padding:8px 14px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
 .chip i{width:12px;height:12px;display:inline-block}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .check{display:flex;gap:10px;align-items:flex-start;font-weight:400}
@@ -244,20 +264,22 @@ textarea{min-height:110px;resize:vertical}
 
 footer{background:var(--navy);color:#eef2ff}
 .fgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:48px;align-items:start}
-.flogo{width:min(100%,340px);color:#eef2ff}
-footer a,footer button.lk{color:#eef2ff;font:500 16px "Space Grotesk";background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+.flogo{width:min(100%,320px);color:#eef2ff;filter:brightness(0) invert(1)}
+footer a,footer button.lk{color:#eef2ff;font:500 16px "Space Grotesk",sans-serif;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
 .flinks{display:flex;gap:20px;flex-wrap:wrap;align-items:center;margin-top:22px}
-.discord{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:10px 18px;background:#124BD8;color:#fff;border:2px solid #fff;font:500 16px "Space Grotesk";cursor:pointer;box-shadow:5px 5px 0 var(--cyan);transition:transform .14s,box-shadow .14s}
-.discord:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--lime)}
-.discord svg{width:26px;height:26px}
-.discord.go{animation:disco .9s steps(1)}
 @keyframes disco{0%{background:#00DDEB;color:#111A3A}20%{background:#A5F500;color:#111A3A}40%{background:#124BD8;color:#fff}60%{background:#00DDEB;color:#111A3A}80%{background:#A5F500;color:#111A3A}}
-.credits{border:2px solid #2a3878;padding:0 20px;height:300px;overflow:hidden;position:relative;-webkit-mask:linear-gradient(transparent,#000 14%,#000 86%,transparent);mask:linear-gradient(transparent,#000 14%,#000 86%,transparent)}
-.credits .roll{animation:roll 60s linear infinite;padding-top:20px}
-.credits:hover .roll{animation-play-state:paused}
-@keyframes roll{to{transform:translateY(-50%)}}
-.credits h4{font:13px Silkscreen,monospace;color:var(--lime);margin:22px 0 6px;font-weight:400}
-.credits p{margin:0;color:#c9d3f5;font-size:15px;line-height:1.7}
+.socials{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.soc{width:50px;height:50px;display:grid;place-items:center;background:transparent;color:#eef2ff;border:2px solid #3a4a8c;cursor:pointer;transition:transform .14s,box-shadow .14s,border-color .14s}
+.soc:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--cyan);border-color:#eef2ff}
+.soc svg{width:24px;height:24px}
+.soc.discord{background:#124BD8;border-color:#eef2ff}
+.soc.discord.go{animation:disco .9s steps(1)}
+.fq h3{font-size:15px;font-family:Silkscreen,monospace;font-weight:400;color:var(--lime);margin:0 0 4px}
+.fq .dbox{cursor:pointer;min-height:150px}
+.fq .dbox p{font-size:16px}
+.fq .dots{display:flex;gap:8px;margin-top:16px}
+.fq .dots button{width:14px;height:14px;border:2px solid #eef2ff;background:transparent;cursor:pointer;padding:0}
+.fq .dots button[aria-pressed=true]{background:var(--lime);border-color:var(--lime)}
 .legal{border-top:1px solid #26336e;padding:16px max(5vw,16px);font-size:13px;color:#aab6e4;max-width:1340px;margin:0 auto}
 .toast{visibility:hidden;position:fixed;left:50%;bottom:24px;transform:translate(-50%,160%);background:var(--navy);color:#fff;border:2px solid var(--lime);padding:14px 18px;display:flex;gap:12px;align-items:center;z-index:80;transition:transform .35s cubic-bezier(.3,1.4,.5,1);max-width:calc(100vw - 32px);box-shadow:6px 6px 0 var(--cobalt)}
 .toast.show{transform:translate(-50%,0);visibility:visible}
@@ -278,7 +300,7 @@ footer a,footer button.lk{color:#eef2ff;font:500 16px "Space Grotesk";background
 .xp .lv{min-width:0;font-size:11px}.lang{display:none}
 .moments{grid-template-columns:repeat(2,minmax(0,1fr))}.moments .ph:nth-child(n){grid-column:span 1}.moments .ph:nth-child(1){grid-column:span 2}
 }
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.credits{overflow:auto;-webkit-mask:none;mask:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -292,7 +314,7 @@ footer a,footer button.lk{color:#eef2ff;font:500 16px "Space Grotesk";background
 <a class="logo" href="#home" data-top aria-label="Albanian Gaming Community, home"><svg viewBox="170 185 1470 420" aria-hidden="true"><use href="#mk"/></svg><span>Albanian Gaming Community</span></a>
 <nav class="nav" id="nav" aria-label="Main">
 <div class="dd" id="dd"><button aria-expanded="false" aria-controls="pmenu" id="ddb">Programs ▾</button><div class="menu" id="pmenu"></div></div>
-<a href="#home" data-go="about-short">About AGC</a>
+<a href="#about">About AGC</a>
 <a href="#home" data-go="join">Get involved</a>
 </nav>
 <div class="tools">
@@ -350,7 +372,7 @@ footer a,footer button.lk{color:#eef2ff;font:500 16px "Space Grotesk";background
 </div></section>
 
 <section class="band alt" id="quests"><div class="wrap">
-<div class="sec-head"><div><div class="eyebrow">Programs</div><h2>Pick a cartridge.</h2></div><p class="muted">Three programs, one community. Each one is a different way in.</p></div>
+<div class="sec-head"><div><div class="eyebrow">Where to start</div><h2>Learn. Meet. Make a game.</h2></div><p class="muted">Three ways into Albania’s games scene, in the order they happen: learn to make games with GameON, drop in to community events, then build one at Game Jam Albania.</p></div>
 <div class="carts" id="carts"></div>
 </div></section>
 
@@ -376,6 +398,7 @@ footer a,footer button.lk{color:#eef2ff;font:500 16px "Space Grotesk";background
 <form id="jf" novalidate>
 <div><label for="jn">Name</label><input id="jn" autocomplete="name" placeholder="Arta Hoxha"><div class="err" id="jn-e"></div></div>
 <div><label for="je">Email</label><input id="je" type="email" autocomplete="email" placeholder="arta@example.com"><div class="err" id="je-e"></div></div>
+<div><label for="jd">Discord username <span class="muted" style="font-weight:400">(optional)</span></label><input id="jd" autocomplete="off" placeholder="arta.makes.games"></div>
 <div><label id="jc-l">I’m interested in…</label><div class="chips" id="jc" role="group" aria-labelledby="jc-l"></div><div class="err" id="jc-e"></div></div>
 <div><label for="jm">Message</label><textarea id="jm" placeholder="I’m a 3D artist and would love to help at the next jam."></textarea></div>
 <label class="check"><input type="checkbox" id="jshow" checked> Show my first name on my pixel</label>
@@ -385,11 +408,15 @@ footer a,footer button.lk{color:#eef2ff;font:500 16px "Space Grotesk";background
 </main>
 
 <main data-view="about">
-<section class="band blue"><div class="wrap">
+<section class="ahero" id="ahero" aria-roledescription="carousel" aria-label="Moments from AGC events">
+<div class="slides" id="slides"></div><div class="shade"></div>
+<div class="ahero-in"><div class="wrap">
 <div class="crumb"><a href="#home">Home</a> / About AGC</div>
 <h1 data-decode>A community built by the people who love games</h1>
 <p class="lead">The Albanian Gaming Community (AGC) is a grassroots initiative started in 2023 by people passionate about games and the potential of the industry in Albania.</p>
-</div></section>
+<div class="cbar"><button class="ic" id="cprev" aria-label="Previous photo">←</button><div class="cdots" id="cdots"></div><button class="ic" id="cnext" aria-label="Next photo">→</button><button class="ic" id="cplay" aria-label="Pause slideshow" aria-pressed="false">❚❚</button><span class="ccap" id="ccap" aria-live="polite"></span></div>
+</div></div>
+</section>
 <div class="qilim move" aria-hidden="true"></div>
 <section class="band"><div class="wrap two">
 <div><h2>Why we started</h2><p>At the time, there were few opportunities for people interested in making games to meet, learn, and build together. We believed that Albania had young people with the talent and drive to create games, and that bringing them together could help the industry grow.</p></div>
@@ -401,7 +428,7 @@ footer a,footer button.lk{color:#eef2ff;font:500 16px "Space Grotesk";background
 <div><h2>A community built by the community</h2><p>AGC is open to anyone who loves games and wants to learn more, get involved, or help create opportunities for others. People can take part in events, volunteer, mentor, or contribute in their own way.</p></div>
 <div><p class="big-q">The community is not just who we serve. It’s what we build together.</p></div>
 </div></section>
-<section class="band ctaband"><div class="wrap"><div><h2>Find your way in</h2><p>Whether you’re curious about making games, already working on one, or looking for ways to support the community, there’s a place to start.</p></div><a class="btn pri" href="#home" data-go="quests">Explore our programs</a></div></section>
+<section class="band ctaband"><div class="wrap"><div><h2>Find your way in</h2><p>Whether you’re curious about making games, already working on one, or looking for ways to support the community, there’s a place to start.</p></div><a class="btn pri" href="#home" data-go="quests">See where to start</a></div></section>
 </main>
 
 <main data-view="program" id="prog"></main>
@@ -428,6 +455,7 @@ footer a,footer button.lk{color:#eef2ff;font:500 16px "Space Grotesk";background
 <form id="af" novalidate>
 <div><label for="an">Full name</label><input id="an" autocomplete="name" placeholder="Arta Hoxha"><div class="err" id="an-e"></div></div>
 <div><label for="ae">Email</label><input id="ae" type="email" autocomplete="email" placeholder="arta@example.com"><div class="err" id="ae-e"></div></div>
+<div><label for="ad">Discord username <span class="muted" style="font-weight:400">(optional)</span></label><input id="ad" autocomplete="off" placeholder="arta.makes.games"></div>
 <div class="two" style="gap:16px">
 <div><label for="aa">Age</label><input id="aa" type="number" inputmode="numeric" min="15" max="30" placeholder="19"><div class="err" id="aa-e"></div></div>
 <div><label for="ac">City</label><select id="ac"><option value="">Choose a city</option><option>Tirana</option><option>Vlora</option><option>Kukës</option><option>Other</option></select><div class="err" id="ac-e"></div></div>
@@ -448,15 +476,9 @@ footer a,footer button.lk{color:#eef2ff;font:500 16px "Space Grotesk";background
 <div>
 <svg class="flogo" viewBox="148 171 1508 546" role="img" aria-label="AGC, Albanian Gaming Community"><use href="#mk"/><use href="#wm"/></svg>
 <p style="margin-top:18px;color:#aab6e4">Connecting people who play, make, and support games in Albania.</p>
-<div class="flinks">
-<a href="#home" data-go="quests">Programs</a>
-<button class="lk" data-link="instagram">Instagram</button>
-<button class="lk" data-link="linkedin">LinkedIn</button>
-<button class="lk" data-link="email">Email</button>
+<div class="socials" id="socials"></div>
 </div>
-<div style="margin-top:24px"><button class="discord" id="discord"><svg viewBox="0 0 13 10" aria-hidden="true" shape-rendering="crispEdges"><path fill="currentColor" d="M2 1h3v1h3V1h3v1h1v2h1v4h-1v1h-2V8H3v1H1V8H0V4h1V2h1z"/><path fill="#111A3A" d="M3 4h2v2H3zM8 4h2v2H8z"/></svg>Join our Discord</button></div>
-</div>
-<div><div class="px" style="color:#aab6e4;margin-bottom:10px">Credits · hover to pause</div><div class="credits"><div class="roll" id="roll"></div></div></div>
+<div class="fq"><h3>Player voices · Game Jam Albania</h3><div class="dbox" id="fqbox" role="button" tabindex="0" aria-label="Next quote"><span class="who" id="fqwho"></span><p id="fqtext" aria-live="polite"></p><span class="more" aria-hidden="true">▼</span></div><div class="dots" id="fqdots"></div></div>
 </div></div>
 <div class="legal">© 2026 Albanian Gaming Community · Prototype for team review · Photos from AGC and Coolab events</div>
 </footer>
@@ -501,7 +523,7 @@ photos:[["gj3-edition-backdrop","Game Jam 3.0 backdrop","October 2025, Tirana"],
 next:"Game Jam Albania 4.0 is planned for 29 January–1 February 2027 in Tirana. Follow AGC for registration details and updates.",
 dates:[["29 Jan–1 Feb 2027","Game Jam Albania 4.0, Tirana"],["20 Feb 2027","Game Jam Playtest"]],
 partners:"Game Jam Albania is organized by AGC with support from mentors, partners, and the wider gaming community. Past supporters include EU Code Week, Junior Achievement of Albania, EU4Innovation, the Agency for the Creative Industries, Outerlynx, Tika Studio, LeFuture, Geekroom, and Coolab.",
-cta:["Registration isn’t open yet","Leave your details and we’ll let you know when registration opens.","Get notified","join"],extra:"jam"},
+url:"https://gamejam.al",cta:["Everything about the jam lives on its own site","Past editions, the games, registration, and the Jammer Survival Guide.","Visit gamejam.al ↗","ext"],simple:1},
 "gameon":{name:"GameON: From Players to Creators",short:"Go from playing games to making them, with Unity, mentors, and a national showcase.",status:"soon",hero:"Play games. Learn how to make them.",sub:"GameON helps young people in Albania take their interest in games from playing to creating.",
 art:"on",specs:[["Players","15–30"],["Play time","Dec 2026–Jun 2027"],["Mode","Solo, then teams"],["Where","Tirana, Vlora, Kukës + online"],["Next","Registration 14 Dec"]],
 about:"GameON: From Players to Creators builds practical skills in game development, digital content, and game entrepreneurship. Participants will work with tools such as Unity and learn from examples across the U.S. gaming industry.",
@@ -528,21 +550,6 @@ dates:[["19 Dec 2026","Getting Started with Unity, Coolab"],["29 Jan–1 Feb 202
 partners:"A collaboration between the Albanian Gaming Community, ONE, and Coolab.",
 cta:["Join an upcoming activity","Tell us you’re interested and we’ll send you the details.","Get involved","join"]}
 };
-const EDITIONS=[
-{k:"1.0",yr:2023,theme:"Dreams",nums:[["60+","participants"],["10","teams"],["9","games"],["10","regional mentors"]],text:"The first Game Jam Albania was about proving something simple: Albania has people who want to make games. For many, it was their first game, their first team, or the first time meeting others who wanted to make games.",win:"1st place: Dreamwalker",link:"https://itch.io/jam/game-jam-tirana/entries"},
-{k:"2.0",yr:2024,theme:"Once Upon a Time",nums:[["100+","participants"],["12","regional mentors"],["Gamescom","trip for the winners"]],text:"Game Jam came back bigger, with school sessions, workshops, mentorship, and a public awards ceremony. The winning team took an Albanian-made game to Gamescom 2024 in Germany.",win:"1st place: In Memory of Guadalupe",link:"https://itch.io/jam/game-jam-tirana-20/entries"},
-{k:"3.0",yr:2025,theme:"Only one rule",nums:[["150+","participants"],["29","teams"],["27","games submitted"],["15","volunteers"]],text:"Bigger, more international, more ambitious. Teams from Albania, Kosovo, and North Macedonia, 12 mentors, and a jury from four countries. Returning jammers came back with stronger teams and newcomers built their first games.",win:"Winners: ApeMafia, Kuzat, Made in Korça",link:"https://itch.io/jam/game-jam-3-0/entries"},
-{k:"4.0",yr:2027,theme:"Secret",lock:1,nums:[["29 Jan","–1 Feb 2027"],["?","theme revealed at the opening"]],text:"The next level. Registration details are coming soon.",win:"Your team, maybe?"}];
-const GAMES=[
-["Dreamwalker","1.0 · Dreams","1st place 1.0. Lemmings meets Monument Valley: give sleepwalkers traits and guide them safely to bed.","https://prisma-games-llc.itch.io/dreamwalker",1],
-["Rebirth","1.0 · Dreams","A first-person game about grief, made in Unity, that ends with a choice only you can make.","https://aleks-p.itch.io/rebirth",1],
-["In Memory of Guadalupe","2.0 · Once Upon a Time","1st place 2.0. Gather flowers, candles, and keepsakes in your grandma’s home to build an altar on the Day of the Dead.","https://itch.io/jam/game-jam-tirana-20/entries",2],
-["The Tales Experiment","2.0 · Once Upon a Time","Reverse time to solve puzzles in an eerie lab of broken fairy tales. Made in Unreal Engine 5.","https://itch.io/jam/game-jam-tirana-20/entries",2],
-["Quest for the Golden Jam","2.0 · Once Upon a Time","A Time Templar jumps between 1924, 2024, and 3024 to find the elusive Golden Jam.","https://itch.io/jam/game-jam-tirana-20/entries",2],
-["Na ishte një shumëzim","2.0 · Once Upon a Time","A multiplication sign escapes Tirana’s park at dusk. A pun on “herë”, which means both “time” and “times”.","https://teamcloud.itch.io/cloudshumezimi",2],
-["The Three Brother Pigs","2.0 · Once Upon a Time","You’re the wolf. Dodge rocks and fire while you take down the houses, in 3D with a BeepBox soundtrack.","https://nova0a.itch.io/the-three-little-pigs",2],
-["Curse of the Lost Loves","2.0 · Once Upon a Time","A pixelated ogre cracks door passcodes across a cursed kingdom to find his love.","https://eziodafirenze.itch.io/curse-of-the-lost-loves",2],
-["All 27 games from 3.0","3.0 · Only one rule","Browse every game made at Game Jam Albania 3.0, including the winners ApeMafia, Kuzat, and Made in Korça.","https://itch.io/jam/game-jam-3-0/entries",3]];
 const QUOTES=[
 ["Soni Seli · winner 2.0","Hearing our game announced as the winner was surreal, and the opportunity to go to Gamescom 2024 was a dream come true."],
 ["Kristina Culaj · jammer 1.0 + 2.0","It’s a place where I’ve learned, met incredible people, created alongside passionate minds, and had a lot of fun in the process… I make sure to plan my calendar so I never miss the next one."],
@@ -554,7 +561,6 @@ const JOURNEY=[
 [2025,["Game Divas: empowering women in the gaming industry (June)","Game Jam 3.0 (October): 150+ jammers, 27 games, part of EU Code Week"],["gj3-organizers-red-shirts","The Game Jam 3.0 crew","October 2025"]],
 [2026,["Community that Matters by One with ONE and Coolab: Community Spotlight Podcast, AGC Talks","GameON: From Players to Creators opens registration (December)"],["coolab-workshop-group","Community night at Coolab","2025"]]];
 const AREAS=[["skill","Build skills and knowledge","We create opportunities for people to learn game design, development, and how the games industry works."],["link","Connect creators and studios","We connect Albanian indie developers and studios with one another and with regional and international networks, opening paths to collaboration and global markets."],["star","Raise awareness and support","We help institutions understand the potential of games, the people building them in Albania, and how they can contribute to the industry’s development."]];
-const CREDITS=[["Game Jam 2025 squad","Arlind Haxhijaj · Lorena Gjana · Esmerina Hidri · Besmir Kthupi"],["Mentors, Game Jam 3.0","Kastriot Parduzi · Berat Hasani · Fatjon Gjata · Vangjus Premti · Ronaldo Cala · Renato Toni · Nertil Zhuri · Ivana Jovičić · Besmir Kthupi · Agnesa Belegu · Ivan Brankovic"],["Jury, Game Jam 3.0","Milica Todorovic (Serbia) · Arianna Lona (Italy) · Genc Buxhelli (Canada) · Carolina Queiroz (Brazil)"],["Volunteers","15 volunteers in 2025, the first to arrive and the last to leave"],["Partners and friends","Coolab · ONE · U.S. Embassy Tirana · American Corners Tirana, Vlora, Kukës · C4Communities · Junior Achievement of Albania · EU Code Week · EU4Innovation · Agency for the Creative Industries · Outerlynx · Tika Studio · LeFuture · Geekroom · Serbian Games Association · Macedonian Games Industry Association"],["And you","Every jammer, speaker, player, and curious first-timer"]];
 
 /* sprites */
 const S={
@@ -577,26 +583,28 @@ function boxArt(k){
 }
 const badge=s=>s==="live"?`<span class="badge b-live"><i></i>Live · ongoing</span>`:`<span class="badge b-soon">Loading… coming soon</span>`;
 const cartHTML=(k,p,tag="a")=>`<${tag} class="cart" ${tag==="a"?`href="#${k}"`:""} aria-label="${esc(p.name)}"><div class="sticker">${badge(p.status)}</div><div class="cart-body"><div class="px" style="color:#9aa6d8;font-size:11px">AGC · ${k==="game-jam"?"GJA-04":k==="gameon"?"GON-01":"CTM-01"}</div><div class="cart-label">${boxArt(p.art)}<h3>${esc(p.name)}</h3><p>${esc(p.short)}</p></div><div class="cart-foot"><span>${esc(p.specs[0][1])} · ${esc(p.specs[1][1])}</span><span>${tag==="a"?"Insert →":""}</span></div></div><div class="ridges"></div></${tag}>`;
-const ph=(f,t,s,ar="4/3")=>`<figure class="ph"><div class="in" style="aspect-ratio:${ar}"><img src="assets/photos/${f}.jpg" alt="${esc(t)}, ${esc(s)}" decoding="async" data-dither></div><figcaption><b>${esc(t)}</b> · ${esc(s)}</figcaption></figure>`;
+const ph=(f,t,s,ar="4/3",dt=0)=>`<figure class="ph${dt?" dt":""}"><div class="in" style="aspect-ratio:${ar}"${dt?' tabindex="0"':""}><img src="assets/photos/${f}.jpg" alt="${esc(t)}, ${esc(s)}" decoding="async" data-dither${dt?' data-mode="dt"':""}></div><figcaption><b>${esc(t)}</b> · ${esc(s)}</figcaption></figure>`;
 
-$("#pmenu").innerHTML=Object.entries(P).map(([k,p])=>`<a href="#${k}"><span>${esc(p.name)}</span>${p.status==="live"?'<span class="px" style="color:var(--limeT)">Live</span>':'<span class="px muted">Soon</span>'}</a>`).join("");
-$("#carts").innerHTML=Object.entries(P).map(([k,p])=>cartHTML(k,p)).join("");
-$("#moments").innerHTML=MOMENTS.map((m,i)=>ph(m[0],m[1],m[2],i===0?"16/9":i===1?"3/4":"4/3")).join("");
+const ORDER=["gameon","community","game-jam"];
+$("#pmenu").innerHTML=ORDER.map(k=>[k,P[k]]).map(([k,p])=>`<a href="#${k}"><span>${esc(p.name)}</span>${p.status==="live"?'<span class="px" style="color:var(--limeT)">Live</span>':'<span class="px muted">Soon</span>'}</a>`).join("");
+$("#carts").innerHTML=ORDER.map(k=>cartHTML(k,P[k])).join("");
+$("#moments").innerHTML=MOMENTS.map((m,i)=>ph(m[0],m[1],m[2],i===0?"16/9":i===1?"3/4":"4/3",1)).join("");
 $("#areas").innerHTML=AREAS.map(a=>`<div class="area">${icon7(a[0])}<h3>${a[1]}</h3><p>${a[2]}</p></div>`).join("");
-$("#journey").innerHTML=JOURNEY.map(j=>`<div class="jrow"><div class="yr">${j[0]}</div><ul>${j[1].map(x=>`<li>${esc(x)}</li>`).join("")}</ul>${ph(j[2][0],j[2][1],j[2][2])}</div>`).join("");
-const credHTML=CREDITS.map(c=>`<h4>${esc(c[0])}</h4><p>${esc(c[1])}</p>`).join("");
-$("#roll").innerHTML=credHTML+(reduce?"":`<div aria-hidden="true">${credHTML}</div>`);
+$("#journey").innerHTML=JOURNEY.map(j=>`<div class="jrow"><div class="yr">${j[0]}</div><ul>${j[1].map(x=>`<li>${esc(x)}</li>`).join("")}</ul>${ph(j[2][0],j[2][1],j[2][2],"4/3",1)}</div>`).join("");
+const SOC={instagram:["Instagram",["..111....",".1111111.","11.....11","1..111..1","1.1...1.1","1..111..1","11.....11",".1111111."]],linkedin:["LinkedIn",["...111...","..1...1..","111111111","1.......1","1111.1111","1.......1","1.......1","111111111"]],email:["Email",["111111111","11.....11","1.1...1.1","1..1.1..1","1...1...1","1.......1","111111111"]],discord:["Discord",["..11111..",".1111111.","1.11.1111","111111.11","1111.1111","11.....11"]]};
+const socSvg=m=>`<svg viewBox="0 0 9 ${m.length}" shape-rendering="crispEdges" aria-hidden="true">${m.map((r,y)=>[...r].map((c,x)=>c==="1"?`<rect x="${x}" y="${y}" width="1" height="1" fill="currentColor"/>`:"").join("")).join("")}</svg>`;
+$("#socials").innerHTML=Object.entries(SOC).map(([k,v])=>`<button class="soc${k==="discord"?" discord":""}" ${k==="discord"?'id="discord"':`data-link="${k}"`} aria-label="${v[0]}" title="${v[0]}">${socSvg(v[1])}</button>`).join("");
+{let qi=0,qt;const qs=QUOTES;$("#fqdots").innerHTML=qs.map((q,i)=>`<button aria-label="Quote ${i+1}" aria-pressed="${i===0}"></button>`).join("");
+const setQ=i=>{qi=(i+qs.length)%qs.length;$("#fqwho").textContent=qs[qi][0];$("#fqtext").textContent="“"+qs[qi][1]+"”";$$("#fqdots button").forEach((b,j)=>b.setAttribute("aria-pressed",j===qi))};
+const auto=()=>{clearInterval(qt);if(!reduce)qt=setInterval(()=>setQ(qi+1),8000)};
+$$("#fqdots button").forEach((b,i)=>b.addEventListener("click",()=>{setQ(i);auto()}));
+const nx=()=>{setQ(qi+1);beep(660,.05);auto()};$("#fqbox").addEventListener("click",nx);$("#fqbox").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();nx()}});setQ(0);auto()}
 
 const trophy=(locked)=>`<svg viewBox="0 0 9 9" shape-rendering="crispEdges" aria-hidden="true">${locked?spr(S.lock,0,0,1):spr(S.trophy,0,0,1)}</svg>`;
-function renderProgram(k){const p=P[k];const go=p.cta[3]==="join"?`href="#home" data-go="join"`:`href="#${p.cta[3]}"`;
-let extra="";
-if(p.extra==="jam"){
-extra=`<section class="band"><div class="wrap"><div class="sec-head"><div><div class="eyebrow">Level select</div><h2>Every edition so far</h2></div></div>
-<div class="levels" role="group" aria-label="Editions">${EDITIONS.map((e,i)=>`<button class="lvl${e.lock?" lock":""}" data-lvl="${i}" aria-pressed="${i===2}"><span class="px">Game Jam ${e.k}</span><b>${e.yr}</b><span>Theme: ${e.lock?"secret":esc(e.theme)}</span></button>`).join("")}</div>
-<div class="lvl-panel" id="lvlp"></div></div></section>
-<section class="band alt"><div class="wrap"><div class="sec-head"><div><div class="eyebrow">Game shelf</div><h2>Made in 48 hours</h2></div><div class="shelf-nav"><button class="ic" id="shl" aria-label="Previous games">←</button><button class="ic" id="shr" aria-label="Next games">→</button></div></div>
-<div class="shelf" id="shelf" tabindex="0" aria-label="Games made at Game Jam Albania">${GAMES.map(g=>`<article class="game"><div class="spine e${g[4]}"><span class="px">GJ ${esc(g[1].split(" · ")[0])}</span><span>${esc(g[1].split(" · ")[1])}</span></div><div class="b"><h3>${esc(g[0])}</h3><p>${esc(g[2])}</p><a href="${g[3]}" target="_blank" rel="noopener">Play on itch.io ↗</a></div></article>`).join("")}</div></div></section>
-<section class="band"><div class="wrap"><div class="eyebrow">Player voices</div><h2>What jammers say</h2><div class="quotes">${QUOTES.map(q=>`<div class="dbox"><span class="who">${esc(q[0])}</span><p>${esc(q[1])}</p><span class="more" aria-hidden="true">▼</span></div>`).join("")}</div></div></section>`;}
+function renderProgram(k){const p=P[k];const go=p.cta[3]==="join"?`href="#home" data-go="join"`:p.cta[3]==="ext"?`href="${p.url}" target="_blank" rel="noopener"`:`href="#${p.cta[3]}"`;
+if(p.simple){$("#prog").innerHTML=`<section class="band blue"><div class="wrap pback"><div>${cartHTML(k,p,"div")}</div><div><div class="crumb"><a href="#home">Home</a> / ${esc(p.name)}</div>${badge(p.status)}<h1 data-decode style="margin-top:16px">${esc(p.hero)}</h1><p class="lead">${esc(p.sub)}</p><div class="ctas"><a class="btn pri" ${go} data-snd>${esc(p.cta[2])}</a></div></div></div></section><div class="qilim move" aria-hidden="true"></div>
+<section class="band"><div class="wrap"><div class="specs" aria-label="At a glance">${p.specs.map(s=>`<div><span>${esc(s[0])}</span><b>${esc(s[1])}</b></div>`).join("")}</div><div class="two" style="margin-top:44px"><div><h2>About the jam</h2><p>${esc(p.about)}</p></div><div><h2>Who it’s for</h2><p>${esc(p.who)}</p></div></div></div></section>
+<section class="band ctaband"><div class="wrap"><div><h2>${esc(p.cta[0])}</h2><p>${esc(p.cta[1])}</p></div><a class="btn pri" ${go} data-snd>${esc(p.cta[2])}</a></div></section>`;paintQ();return}
 $("#prog").innerHTML=`<section class="band blue"><div class="wrap pback">
 <div>${cartHTML(k,p,"div")}</div>
 <div><div class="crumb"><a href="#home">Home</a> / Programs / ${esc(p.name)}</div>${badge(p.status)}<h1 data-decode style="margin-top:16px">${esc(p.hero)}</h1><p class="lead">${esc(p.sub)}</p><div class="ctas"><a class="btn pri" ${go} data-snd>${esc(p.cta[2])}</a></div></div>
@@ -609,22 +617,21 @@ $("#prog").innerHTML=`<section class="band blue"><div class="wrap pback">
 <section class="band alt"><div class="wrap"><div class="sec-head"><div><div class="eyebrow">Achievements</div><h2>Highlights</h2></div>${p.achNote?`<p class="muted">${esc(p.achNote)}</p>`:""}</div>
 <div class="achs">${p.achs.map(a=>`<div class="ach${a[2]?" locked":""}">${trophy(a[2])}<div><b>${esc(a[0])}</b><span>${esc(a[1])}</span></div></div>`).join("")}</div></div></section>
 ${p.photos?`<section class="band"><div class="wrap"><div class="sec-head"><div><div class="eyebrow">Screenshots</div><h2>${esc(p.photoNote||"From the program")}</h2></div></div><div class="gallery">${p.photos.map(x=>ph(x[0],x[1],x[2])).join("")}</div></div></section>`:""}
-${extra}
-<section class="band ${p.extra?"alt":""}"><div class="wrap two"><div><h2>Next level</h2><p>${esc(p.next)}</p><div class="tl" style="margin-top:20px">${p.dates.map(d=>`<div><b>${esc(d[0])}</b><span class="muted">${esc(d[1])}</span></div>`).join("")}</div>${p.contact?`<p class="note">${esc(p.contact)}</p>`:""}</div><div><h2>Partners and support</h2><p>${esc(p.partners)}</p>${p.legal?`<p class="note">${esc(p.legal)}</p>`:""}</div></div></section>
+<section class="band"><div class="wrap two"><div><h2>Next level</h2><p>${esc(p.next)}</p><div class="tl" style="margin-top:20px">${p.dates.map(d=>`<div><b>${esc(d[0])}</b><span class="muted">${esc(d[1])}</span></div>`).join("")}</div>${p.contact?`<p class="note">${esc(p.contact)}</p>`:""}</div><div><h2>Partners and support</h2><p>${esc(p.partners)}</p>${p.legal?`<p class="note">${esc(p.legal)}</p>`:""}</div></div></section>
 <section class="band ctaband"><div class="wrap"><div><h2>${esc(p.cta[0])}</h2><p>${esc(p.cta[1])}</p></div><a class="btn pri" ${go} data-snd>${esc(p.cta[2])}</a></div></section>`;
 paintQ();
-if(p.extra==="jam"){const show=i=>{const e=EDITIONS[i];$$("[data-lvl]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lvl==i));$("#lvlp").innerHTML=`<div><span class="px" style="color:var(--cyanT)">Game Jam ${e.k} · ${e.yr}</span><h3 style="font-size:24px;margin-top:8px">Theme: ${e.lock?"secret until the opening":esc(e.theme)}</h3><p>${esc(e.text)}</p>${e.link?`<a href="${e.link}" target="_blank" rel="noopener">See all ${e.k} games on itch.io ↗</a>`:""}</div><div><div class="nums">${e.nums.map(n=>`<div><b>${esc(n[0])}</b><span>${esc(n[1])}</span></div>`).join("")}</div><span class="badge ${e.lock?"b-soon":"b-live"}">${esc(e.win)}</span></div>`;beep(520+i*90,.06)};
-$$("[data-lvl]").forEach(b=>b.addEventListener("click",()=>show(+b.dataset.lvl)));show(2);
-const sh=$("#shelf");$("#shl").onclick=()=>sh.scrollBy({left:-290,behavior:reduce?"auto":"smooth"});$("#shr").onclick=()=>sh.scrollBy({left:290,behavior:reduce?"auto":"smooth"});
-sh.addEventListener("keydown",e=>{if(e.key==="ArrowRight")sh.scrollBy({left:290});if(e.key==="ArrowLeft")sh.scrollBy({left:-290})});}
+
 }
 
-/* dithered photos */
-/* photos resolve from pixels when they scroll into view */
-const STEPS=[6,10,18,32,60];
-function frameAt(img,c,w){const box=img.parentElement;const ar=box.clientWidth/box.clientHeight||4/3;const h=Math.max(4,Math.round(w/ar));c.width=w;c.height=h;const g=c.getContext("2d");const iw=img.naturalWidth,ih=img.naturalHeight;let sw=iw,sh=iw/ar;if(sh>ih){sh=ih;sw=ih*ar}g.drawImage(img,(iw-sw)/2,(ih-sh)/2,sw,sh,0,0,w,h)}
-const pio=("IntersectionObserver" in window)?new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;pio.unobserve(en.target);const img=en.target,c=img.nextElementSibling;if(!c||c.tagName!=="CANVAS")return;let k=1;const step=()=>{if(k<STEPS.length){frameAt(img,c,STEPS[k++]);setTimeout(step,95)}else{c.classList.add("gone");setTimeout(()=>c.remove(),260)}};setTimeout(step,120)}),{threshold:.35}):null;
-function prep(img){if(img.dataset.done||reduce||!pio)return;img.dataset.done=1;try{const c=document.createElement("canvas");c.setAttribute("aria-hidden","true");frameAt(img,c,STEPS[0]);img.after(c);pio.observe(img)}catch(e){}}
+/* photos: resolve from small pixels on scroll; about sections use the cobalt pixel style with hover reveal */
+const STEPS=[22,40,72,130];
+function frameAt(img,c,w){const box=img.parentElement;const ar=box.clientWidth/box.clientHeight||4/3;const h=Math.max(4,Math.round(w/ar));c.width=w;c.height=h;const g=c.getContext("2d");const iw=img.naturalWidth,ih=img.naturalHeight;let sw=iw,sh=iw/ar;if(sh>ih){sh=ih;sw=ih*ar}g.drawImage(img,(iw-sw)/2,(ih-sh)/2,sw,sh,0,0,w,h);return g}
+const pio=("IntersectionObserver" in window)?new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;pio.unobserve(en.target);const img=en.target,c=img.nextElementSibling;if(!c||c.tagName!=="CANVAS")return;let k=1;const step=()=>{if(k<STEPS.length){frameAt(img,c,STEPS[k++]);setTimeout(step,55)}else{c.classList.add("gone");setTimeout(()=>c.remove(),220)}};setTimeout(step,60)}),{threshold:.3}):null;
+const DP=[[17,26,58],[18,75,216],[0,221,235],[238,242,255]],BAY=[[0,8,2,10],[12,4,14,6],[3,11,1,9],[15,7,13,5]];
+function cobalt(img){const box=img.parentElement;const w=Math.max(90,Math.min(340,Math.round(box.clientWidth/2.4)));try{const c=document.createElement("canvas");c.setAttribute("aria-hidden","true");const g=frameAt(img,c,w);const d=g.getImageData(0,0,c.width,c.height),a=d.data;
+for(let y=0;y<c.height;y++)for(let x=0;x<c.width;x++){const i=(y*c.width+x)*4;let L=(a[i]*.3+a[i+1]*.59+a[i+2]*.11)/255;L=Math.min(1,Math.max(0,L*1.12-.04+(BAY[y%4][x%4]/16-.5)*.22));const q=DP[Math.min(3,Math.floor(L*4))];a[i]=q[0];a[i+1]=q[1];a[i+2]=q[2]}
+g.putImageData(d,0,0);img.after(c);box.addEventListener("click",()=>box.parentElement.classList.toggle("open"))}catch(e){}}
+function prep(img){if(img.dataset.done)return;img.dataset.done=1;if(img.dataset.mode==="dt"){cobalt(img);return}if(reduce||!pio)return;try{const c=document.createElement("canvas");c.setAttribute("aria-hidden","true");frameAt(img,c,STEPS[0]);img.after(c);pio.observe(img)}catch(e){}}
 function initPhotos(scope=document){scope.querySelectorAll("img[data-dither]").forEach(img=>{if(img.complete&&img.naturalWidth)prep(img);else img.addEventListener("load",()=>prep(img),{once:true})})}
 
 /* headline decode */
@@ -643,7 +650,7 @@ const views=$$("[data-view]");let pending=null,first=true,cur="";
 function show(){const h=location.hash.slice(1)||"home";let v=h;if(P[h]){v="program";renderProgram(h)}else if(!["home","about","apply-gameon"].includes(h))v="home";cur=v;
 views.forEach(m=>m.classList.toggle("on",m.dataset.view===v));const m=$(`[data-view="${v}"]`);initPhotos(m);decode(m);
 if(pending){const id=pending;pending=null;requestAnimationFrame(()=>document.getElementById(id)?.scrollIntoView({behavior:"auto"}))}else window.scrollTo(0,0);
-closeNav();xp();scene.active(v==="home")}
+closeNav();xp();scene.active(v==="home");if(typeof car!=="undefined")car.run()}
 function route(){if(first){first=false;show();return}dissolve(show)}
 document.addEventListener("click",e=>{const a=e.target.closest("[data-go]");if(!a)return;e.preventDefault();const id=a.dataset.go;
 if((location.hash.slice(1)||"home")==="home"&&cur==="home"){document.getElementById(id)?.scrollIntoView({behavior:reduce?"auto":"smooth"});closeNav()}else{pending=id;if(location.hash==="#home")dissolve(show);else location.hash="home"}});
@@ -661,7 +668,7 @@ $$(".menu a").forEach(a=>a.addEventListener("click",closeNav));
 /* toast */
 let tT;function toast(t,m){$("#tt").textContent=t;$("#tm").textContent=m;const el=$("#toast");el.classList.add("show");clearTimeout(tT);tT=setTimeout(()=>el.classList.remove("show"),3800)}
 $("#sq").addEventListener("click",()=>toast("Shqip","The Albanian version goes live once the team has reviewed the text."));
-$$("[data-link]").forEach(b=>b.addEventListener("click",()=>{const u=LINKS[b.dataset.link];if(u)window.open(u,"_blank");else toast("Link missing","Add the "+b.textContent+" link before launch.")}));
+$$("[data-link]").forEach(b=>b.addEventListener("click",()=>{const u=LINKS[b.dataset.link];if(u)window.open(u,"_blank");else toast("Link missing","Add the "+b.getAttribute("aria-label")+" link before launch.")}));
 $("#discord").addEventListener("click",()=>{const d=$("#discord");d.classList.remove("go");void d.offsetWidth;d.classList.add("go");rain(30);tune([392,523,659,784]);setTimeout(()=>{if(LINKS.discord)window.open(LINKS.discord,"_blank");else toast("Joining server","This would open the AGC Discord. Add the invite link before launch.")},reduce?0:900)});
 
 /* ===== Tirana scene ===== */
@@ -709,14 +716,14 @@ build();frame();if(!reduce)requestAnimationFrame(loop);
 return{active:v=>on=v,rebuild:()=>{build();frame()}}})();
 
 /* ===== community qilim ===== */
-const CLS=[["Maker","#124BD8","make games"],["Artist","#FF6FA5","art, sound, writing"],["Mentor","#A5F500","share skills"],["Volunteer","#FF8A3D","help at events"],["Partner","#00DDEB","support AGC"]];
+const CLS=[["Gamer","#FFD447","I just love playing"],["Maker","#124BD8","make games"],["Artist","#FF6FA5","art, sound, writing"],["Mentor","#A5F500","share skills"],["Volunteer","#FF8A3D","help at events"],["Partner","#00DDEB","support AGC"]];
 const NAMES=["Arta","Besa","Dritan","Erion","Fjolla","Genti","Ilir","Jonida","Klea","Luan","Mira","Noel","Oriana","Rei","Sara","Taulant","Uendi","Xhesi","Ylli","Zana","Albi","Bora","Ermal","Kejsi","Leart","Megi","Sidrit","Endri","Aurora","Kristi","Blerta","Andi","Elsa","Flori","Gerta","Hana","Ledio","Nora","Paola","Redon"];
 const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 const Q=(()=>{const cv=$("#qcv"),g=cv.getContext("2d"),C=56,Rn=21,cs=10;cv.width=C*cs;cv.height=Rn*cs;let seed=5;const R=()=>(seed=seed*16807%2147483647)/2147483647;
 const inM=(x,y)=>{if(y===0||y===Rn-1)return true;if(y===2||y===Rn-3)return x%4===((y===2)?0:2);const tx=x%14,dx=Math.abs(tx-7),dy=Math.abs(y-10),d=dx+dy;if(d===0||d===2||d===3||d===5||d===8)return d<=8;if(tx===0&&dy<=1)return true;if(dx===dy&&d===6)return true;return false};
 const motif=[];for(let y=0;y<Rn;y++)for(let x=0;x<C;x++)if(inM(x,y))motif.push(y*C+x);
 const dist=i=>{const x=i%C,y=(i/C)|0,tx=x%14;return Math.abs(tx-7)+Math.abs(y-10)};const order=motif.map(i=>[i,dist(i)+R()*4.5]).sort((a,b)=>a[1]-b[1]).map(a=>a[0]);const cells={};const N0=Math.round(motif.length*.42);
-for(let i=0;i<N0;i++){const r=R();const ci=r<.42?0:r<.66?1:r<.78?2:r<.94?3:4;const yr=2023+((R()*4)|0);cells[order[i]]={n:NAMES[(R()*NAMES.length)|0],c:ci,d:`${MON[(R()*12)|0]} ${yr>2026?2026:yr}`,s:1}}
+for(let i=0;i<N0;i++){const r=R();const ci=r<.26?0:r<.55?1:r<.72?2:r<.8?3:r<.94?4:5;const yr=2023+((R()*4)|0);cells[order[i]]={n:NAMES[(R()*NAMES.length)|0],c:ci,d:`${MON[(R()*12)|0]} ${yr>2026?2026:yr}`,s:1}}
 let mine=[];try{mine=JSON.parse(localStorage.getItem("agc-qilim")||"[]")}catch(e){}mine.forEach(m=>{if(m.i!=null)cells[m.i]=m});
 let filter=-1,hot=-1,pulse=-1,pt=0;
 function draw(){const dark=isDark();g.fillStyle=dark?"#18235a":"#ffffff";g.fillRect(0,0,cv.width,cv.height);
@@ -735,6 +742,16 @@ $$("#legend button").forEach(b=>b.addEventListener("click",()=>{const f=+b.datas
 function add(name,ci){const i=order.find(k=>!cells[k]);if(i==null)return -1;const d=new Date();cells[i]={i,n:name,c:ci,d:`${MON[d.getMonth()]} ${d.getFullYear()}`};try{const m=JSON.parse(localStorage.getItem("agc-qilim")||"[]");m.push(cells[i]);localStorage.setItem("agc-qilim",JSON.stringify(m))}catch(e){}draw();return i}
 function flash(i){pulse=i;pt=reduce?1:14;const s=()=>{draw();if(--pt>0)setTimeout(s,180);else{pulse=-1;draw()}};s()}
 draw();return{draw,add,flash}})();
+
+/* about carousel */
+const SLIDES=[["gj3-winners-ceremony","Game Jam 3.0 awards, October 2025"],["group-photo-banner","Game Divas, Tirana 2025"],["team-selfie-gamescom","Gamescom 2024"],["kate-edwards-gamechangers","GameChangers with Kate Edwards, 2024"],["gj3-organizers-red-shirts","The Game Jam 3.0 crew"],["coolab-workshop-group","Community night at Coolab"]];
+const car=(()=>{let i=0,tm=null,paused=reduce;$("#slides").innerHTML=SLIDES.map((s,k)=>`<img src="assets/photos/${s[0]}.jpg" alt="" ${k?'loading="lazy"':""} class="${k?"":"on"}">`).join("");$("#cdots").innerHTML=SLIDES.map((s,k)=>`<button aria-label="Photo ${k+1}: ${esc(s[1])}" aria-current="${k===0}"></button>`).join("");
+const imgs=$$("#slides img"),dots=$$("#cdots button");const go=n=>{i=(n+SLIDES.length)%SLIDES.length;imgs.forEach((im,k)=>im.classList.toggle("on",k===i));dots.forEach((d,k)=>d.setAttribute("aria-current",k===i));$("#ccap").textContent=SLIDES[i][1]};
+const run=()=>{clearInterval(tm);if(!paused&&cur==="about")tm=setInterval(()=>go(i+1),5000)};
+$("#cprev").onclick=()=>{go(i-1);run()};$("#cnext").onclick=()=>{go(i+1);run()};dots.forEach((d,k)=>d.onclick=()=>{go(k);run()});
+const pb=$("#cplay");const setP=()=>{pb.setAttribute("aria-pressed",paused);pb.textContent=paused?"▶":"❚❚";pb.setAttribute("aria-label",paused?"Play slideshow":"Pause slideshow")};pb.onclick=()=>{paused=!paused;setP();run()};setP();
+const hero=$("#ahero");hero.addEventListener("mouseenter",()=>clearInterval(tm));hero.addEventListener("mouseleave",run);hero.addEventListener("focusin",()=>clearInterval(tm));
+go(0);return{run}})();
 
 /* xp */
 const track=$("#track");track.innerHTML="<b></b>".repeat(24);const segs=[...track.children];

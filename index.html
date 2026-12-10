@@ -555,6 +555,24 @@ background:var(--gI);color:var(--gN);font:17px/1.6 Archivo,"Space Grotesk",syste
 .glogos{grid-template-columns:1fr 1fr}.gdisc2{grid-column:1/-1;grid-row:2}}
 @media(max-width:620px){.groute{grid-template-columns:1fr}.groute .h:nth-child(even){border-left:0}.groute .h:nth-child(2){border-top:1px solid #dfe4ec}#gon .specs{grid-template-columns:1fr}}
 
+/* GameON cartridge label (used on the homepage shelf and the GameON hero) */
+.cart-gon .cart-label{background:#F3F2F2;border-color:#0A3161}
+.cart-gon .cart-label svg{image-rendering:auto}
+.cart-gon .cart-label h3{font-family:Archivo,sans-serif;font-weight:800;letter-spacing:-.01em;color:#0A3161}
+.cart-gon .cart-label p{font-family:Archivo,sans-serif;color:#33476a}
+.cart-gon .cart-foot span:first-child{font-family:Archivo,sans-serif;font-weight:600}
+
+/* partner band v2: Embassy (white wording) on navy, left; American Spaces (colour) on white, right */
+.glogos{display:grid;grid-template-columns:1fr 1fr;gap:0;border:2px solid var(--gN)}
+.gl{min-height:150px;padding:28px clamp(20px,4vw,48px);display:flex;align-items:center;justify-content:center;background:#fff}
+.gl.dark{background:var(--gN)}
+.gl img{max-width:min(100%,340px);max-height:100px;object-fit:contain;display:block}
+.gl>span{border:2px dashed #b8c3d6;color:#5a6b88;font:600 13px/1.3 Archivo,sans-serif;padding:18px;text-align:center;width:100%;max-width:340px}
+.gl.dark>span{border-color:rgba(243,242,242,.4);color:#c7d3e6}
+#logo-embassy,#logo-spaces{justify-content:center}
+.gdisc2{text-align:center;max-width:820px;margin:26px auto 0!important}
+@media(max-width:620px){.glogos{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
@@ -794,9 +812,8 @@ background:var(--gI);color:var(--gN);font:17px/1.6 Archivo,"Space Grotesk",syste
 </div></section>
 
 <section class="gpart" aria-label="Program partners"><div class="gw">
-<div class="glogos"><div class="gl" id="logo-embassy"><span>U.S. Embassy Tirana logo</span></div>
-<p class="gdisc2">GameON is a collaboration between the U.S. Embassy Tirana, the American Spaces in Albania and the Albanian Gaming Community.<br><small>This program was financially supported by a grant from the United States Department of State. The opinions, findings, and conclusions stated herein are those of the author(s) and do not necessarily reflect those of the United States Department of State.</small></p>
-<div class="gl" id="logo-spaces"><span>American Spaces logo</span></div></div>
+<div class="glogos"><div class="gl dark" id="logo-embassy"><span>U.S. Embassy Tirana logo (white wording)</span></div><div class="gl" id="logo-spaces"><span>American Spaces logo (colour)</span></div></div>
+<p class="gdisc2">GameON is a collaboration between the U.S. Embassy Tirana, American Spaces in Albania and the Albanian Gaming Community.<br><small>This program was financially supported by a grant from the United States Department of State. The opinions, findings, and conclusions stated herein are those of the author(s) and do not necessarily reflect those of the United States Department of State.</small></p>
 </div></section>
 </main>
 
@@ -908,12 +925,12 @@ const person=(c)=>S.person.map(r=>r.replace(/X/g,c));
 function boxArt(k){
  let bg,body;
  if(k==="jam"){bg="#124BD8";body=`${[...Array(8)].map((_,i)=>`<rect x="0" y="${i*8}" width="128" height="1" fill="#2a63ee"/>`).join("")}${spr(S.pad,32,22,4)}<text x="64" y="20" text-anchor="middle" font-family="Unbounded,sans-serif" font-weight="800" font-size="15" fill="#A5F500">48H</text>`}
- else if(k==="on"){bg="#A5F500";body=`${spr(S.arrow,52,2,3)}${spr(S.pad,32,30,4)}`}
+ else if(k==="on"){bg="#0A3161";body=`<rect x="0" y="66" width="128" height="6" fill="#F2B705"/><rect x="104" y="66" width="24" height="6" fill="#D6334F"/><use href="#gon-lockt" x="12" y="14" width="104" height="40.2" style="shape-rendering:geometricPrecision"/>`}
  else{bg="#00DDEB";body=`<rect x="20" y="58" width="88" height="6" fill="#111A3A"/>${spr(person("b"),22,22,4)}${spr(person("p"),54,18,4)}${spr(person("o"),86,22,4)}${spr(S.pad.slice(0,6).map(r=>r),46,52,1.5)}`}
  return `<svg viewBox="0 0 128 72" shape-rendering="crispEdges" aria-hidden="true"><rect width="128" height="72" fill="${bg}"/>${body}</svg>`;
 }
 const badge=s=>s==="live"?`<span class="badge b-live"><i></i>Live · ongoing</span>`:`<span class="badge b-soon">Loading… coming soon</span>`;
-const cartHTML=(k,p,tag="a")=>`<${tag} class="cart" ${tag==="a"?`href="#${k}"`:""} aria-label="${esc(p.name)}"><div class="sticker">${badge(p.status)}</div><div class="cart-body"><div class="px" style="color:#9aa6d8;font-size:11px">AGC · ${k==="game-jam"?"GJA-04":k==="gameon"?"GON-01":"CTM-01"}</div><div class="cart-label">${boxArt(p.art)}<h3>${esc(p.name)}</h3><p>${esc(p.short)}</p></div><div class="cart-foot"><span>${esc(p.specs[0][1])} · ${esc(p.specs[1][1])}</span><span>${tag==="a"?"Insert →":""}</span></div></div><div class="ridges"></div></${tag}>`;
+const cartHTML=(k,p,tag="a")=>`<${tag} class="cart${k==="gameon"?" cart-gon":""}" ${tag==="a"?`href="#${k}"`:""} aria-label="${esc(p.name)}"><div class="sticker">${badge(p.status)}</div><div class="cart-body"><div class="px" style="color:#9aa6d8;font-size:11px">AGC · ${k==="game-jam"?"GJA-04":k==="gameon"?"GON-01":"CTM-01"}</div><div class="cart-label">${boxArt(p.art)}<h3>${esc(p.name)}</h3><p>${esc(p.short)}</p></div><div class="cart-foot"><span>${esc(p.specs[0][1])} · ${esc(p.specs[1][1])}</span><span>${tag==="a"?"Insert →":""}</span></div></div><div class="ridges"></div></${tag}>`;
 const ph=(f,t,s,ar="4/3",dt=0)=>`<figure class="ph${dt?" dt":""}"><div class="in" style="aspect-ratio:${ar}"${dt?' tabindex="0"':""}><img src="assets/photos/${f}.jpg" alt="${esc(t)}, ${esc(s)}" decoding="async" data-dither${dt?' data-mode="dt"':""}></div><figcaption><b>${esc(t)}</b> · ${esc(s)}</figcaption></figure>`;
 
 const ORDER=["gameon","community","game-jam"];
@@ -1148,7 +1165,7 @@ gq("#groute").innerHTML=`<div class="h" aria-hidden="true"></div>`+STG.map(x=>`<
 +cities.map(([c,ac])=>`<div class="city"><b>${c}</b><small>American Corner ${ac}</small></div>`+[GON.days[c]||"Date TBA","Local group","Local teams",`In ${c}`].map((t,i)=>`<div class="cell${i===0?" first":""}"><i></i><span>${t}</span></div>`).join("")).join("");
 window.gonTop=()=>{const el=gq("#gcart");if(el&&!el.innerHTML){el.innerHTML=cartHTML("gameon",P.gameon,"div");gq("#gbadge").innerHTML=badge(P.gameon.status)}};
 /* partner logos: drop the files into assets/partners/ and they appear */
-[["logo-embassy","assets/partners/us-embassy.png","U.S. Embassy Tirana"],["logo-spaces","assets/partners/american-spaces.png","American Spaces Albania"]].forEach(([id,src,alt])=>{const im=new Image();im.onload=()=>{gq("#"+id).innerHTML="";im.alt=alt;gq("#"+id).appendChild(im)};im.src=src});
+[["logo-embassy","assets/partners/us-embassy-tirana","U.S. Embassy Tirana"],["logo-spaces","assets/partners/american-spaces","American Spaces"]].forEach(([id,base,alt])=>{const tryExt=([e,...rest])=>{if(!e)return;const im=new Image();im.onload=()=>{gq("#"+id).innerHTML="";im.alt=alt;gq("#"+id).appendChild(im)};im.onerror=()=>tryExt(rest);im.src=`${base}.${e}`};tryExt(["svg","png"])});
 const dayW=gq('[data-g="day"]');
 function dayOpts(){const cr=val("track")==="creator";const cur=val("day");
 dayW.innerHTML=cities.map(([c])=>`<label class="gopt"><input type="radio" name="day" value="${c}"${cur===c?" checked":""}><span>${c} · ${GON.days[c]||TBA}</span></label>`).join("")+(cr?`<label class="gopt"><input type="radio" name="day" value="none"${cur==="none"?" checked":""}><span>I can’t attend, but I want to apply for the Creator Track</span></label>`:"")}

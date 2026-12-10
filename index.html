@@ -582,6 +582,8 @@ background:var(--gI);color:var(--gN);font:17px/1.6 Archivo,"Space Grotesk",syste
 .gcount span{display:flex;flex-direction:column;align-items:center;min-width:70px;padding:12px 8px;background:var(--gN);color:#c7d3e6;font:600 12px/1 Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase}
 .gcount b{font:800 30px/1 Archivo,sans-serif;color:var(--gG);margin-bottom:6px;letter-spacing:0}
 
+.gl[hidden]{display:none}
+
 </style>
 </head>
 <body>
@@ -1167,7 +1169,7 @@ gq("#groute").innerHTML=`<div class="h" aria-hidden="true"></div>`+STG.map(x=>`<
 +cities.map(([c,ac])=>`<div class="city"><b>${c}</b><small>American Corner ${ac}</small></div>`+[GON.days[c]||"Date TBA","Local group","Local teams",`In ${c}`].map((t,i)=>`<div class="cell${i===0?" first":""}"><i></i><span>${t}</span></div>`).join("")).join("");
 window.gonTop=()=>{const el=gq("#gcart");if(el&&!el.innerHTML){el.innerHTML=cartHTML("gameon",P.gameon,"div");gq("#gbadge").innerHTML=badge(P.gameon.status)}};
 /* partner logos: drop the files into assets/partners/ and they appear */
-[["logo-embassy","assets/partners/us-embassy-tirana","U.S. Embassy Tirana"],["logo-spaces","assets/partners/american-spaces","American Spaces"]].forEach(([id,base,alt])=>{const tryExt=([e,...rest])=>{if(!e)return;const im=new Image();im.onload=()=>{gq("#"+id).innerHTML="";im.alt=alt;gq("#"+id).appendChild(im)};im.onerror=()=>tryExt(rest);im.src=`${base}.${e}`};tryExt(["svg","png"])});
+[["logo-embassy","assets/partners/us-embassy-tirana","U.S. Embassy Tirana"],["logo-spaces","assets/partners/american-spaces","American Spaces"]].forEach(([id,base,alt])=>{const tryExt=([e,...rest])=>{if(!e){gq("#"+id).hidden=true;return}const im=new Image();im.onload=()=>{gq("#"+id).innerHTML="";im.alt=alt;gq("#"+id).appendChild(im)};im.onerror=()=>tryExt(rest);im.src=`${base}.${e}`};tryExt(["svg","png"])});
 const dayW=gq('[data-g="day"]');
 function dayOpts(){const cr=true;const cur=val("day");
 dayW.innerHTML=cities.map(([c])=>`<label class="gopt"><input type="radio" name="day" value="${c}"${cur===c?" checked":""}><span>${c} · ${GON.days[c]||TBA}</span></label>`).join("")+(cr?`<label class="gopt"><input type="radio" name="day" value="none"${cur==="none"?" checked":""}><span>I can’t attend any of these dates</span></label>`:"")}

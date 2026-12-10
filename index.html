@@ -495,9 +495,65 @@ background:var(--gI);color:var(--gN);font:17px/1.6 Archivo,"Space Grotesk",syste
 .gsteps,.gpaths,#gf .g2{grid-template-columns:1fr}
 .gart{display:none}
 .gform{box-shadow:6px 6px 0 var(--gG)}}
+@media(prefers-reduced-motion:reduce){.gart i{transition:none}#gf fieldset.on{animation:none}}
+
 #gon #gf{display:block;background:none;border:0;padding:0;box-shadow:none}
 #gon .gnote{display:block;padding-left:20px;position:relative}#gon .gnote::before{position:absolute;left:0;top:1px}
-@media(prefers-reduced-motion:reduce){.gart i{transition:none}#gf fieldset.on{animation:none}}
+
+/* --- v2: AGC program-page structure with GameON branding --- */
+#gon .gband{background:var(--gN)}
+#gon .gband .crumb{color:#b9c6dc}
+#gon .gh1{margin:14px 0 0}
+#gon .gh1 .glogo{width:min(100%,400px);margin:12px 0 26px}
+#gon .gh1 .gbig{display:block;font:800 clamp(28px,3.4vw,42px)/1.1 Archivo,sans-serif;letter-spacing:-.02em;color:var(--gI);max-width:17ch;margin:0}
+#gon .gh1 .gbig span{color:var(--gG)}
+#gon .gband .lead{color:#d9e1ee;margin-top:16px!important;max-width:56ch}
+#gon .gband .ctas{margin-top:30px}
+#gon .gspecs{background:var(--gI);padding-bottom:0}
+#gon .specs{background:#fff;border-color:var(--gN)}
+#gon .specs div{border-color:var(--gN)}
+#gon .specs span{font:600 12px/1 Archivo,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--gR)}
+#gon .specs b{font:700 17px/1.3 Archivo,sans-serif;color:var(--gN)}
+#gon .groute-sec{padding-top:clamp(56px,7vw,88px)}
+/* route map: stages across, cities as lanes, all lanes merging into the Demo Day */
+.groute{display:grid;grid-template-columns:118px repeat(4,minmax(0,1fr)) minmax(180px,.95fr);border:2px solid var(--gN);background:#fff}
+.groute .h{padding:22px 18px 20px;border-left:1px solid #dfe4ec;display:flex;flex-direction:column;gap:8px}
+.groute .h:first-child{border-left:0}
+.groute .h .lv{display:flex;align-items:flex-end;gap:4px;height:34px}.groute .h .lv i{width:10px;background:var(--gG)}.groute .h .lv i:last-child{background:var(--gN)}
+.groute .h .when{font:600 12px/1 Archivo,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--gR)}
+.groute .h b{font:800 19px/1.15 Archivo,sans-serif}
+.groute .h p{font-size:14.5px;line-height:1.45;color:#33476a}
+.groute .city{padding:14px 18px;border-top:1px solid #dfe4ec;display:flex;flex-direction:column;justify-content:center;background:var(--gI)}
+.groute .city b{font:800 18px/1 Archivo,sans-serif}.groute .city small{font:600 11px/1.3 Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#5a6b88;margin-top:4px}
+.groute .cell{position:relative;border-top:1px solid #dfe4ec;border-left:1px solid #dfe4ec;padding:14px 18px;display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:#33476a;min-height:62px}
+.groute .cell::before{content:"";position:absolute;left:0;right:0;top:50%;height:2px;background:repeating-linear-gradient(90deg,var(--gN) 0 6px,transparent 6px 11px);opacity:.25}
+.groute .cell i{position:relative;width:14px;height:14px;background:var(--gN);flex:none}
+.groute .cell span{position:relative;background:#fff;padding-right:6px}
+.groute .cell.first i{background:var(--gG)}
+.groute .demo{grid-column:6;grid-row:1/span 4;background:var(--gG);color:var(--gN);padding:26px 22px;display:flex;flex-direction:column;gap:10px;justify-content:center;border-left:2px solid var(--gN)}
+.groute .demo .lv{display:flex;align-items:flex-end;gap:4px;height:34px}.groute .demo .lv i{width:10px;background:var(--gN)}.groute .demo .lv i:last-child{background:var(--gR)}
+.groute .demo .when{font:600 12px/1 Archivo,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.groute .demo b{font:800 24px/1.1 Archivo,sans-serif}
+.groute .demo p{font-size:14.5px;line-height:1.45}
+/* partner band: U.S. Embassy left, American Spaces right */
+.gpart{background:#fff;border-top:2px solid var(--gN);padding:40px 0}
+.glogos{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr) minmax(0,260px);gap:clamp(20px,4vw,56px);align-items:center}
+.gl{min-height:96px;display:flex;align-items:center;justify-content:center}
+.gl img{max-width:100%;max-height:96px;object-fit:contain;display:block}
+.gl>span{border:2px dashed #b8c3d6;color:#5a6b88;font:600 13px/1.3 Archivo,sans-serif;padding:18px;text-align:center;width:100%}
+#logo-embassy{justify-content:flex-start}#logo-spaces{justify-content:flex-end}
+.gdisc2{text-align:center;font-weight:600;color:var(--gN);font-size:15px}
+.gdisc2 small{display:block;margin-top:10px;font-weight:400;font-size:13px;line-height:1.5;color:#4a5d7d}
+@media(max-width:980px){
+.groute{grid-template-columns:1fr 1fr}
+.groute .city,.groute .cell{display:none}
+.groute .h{border-left:0;border-top:1px solid #dfe4ec}
+.groute .h:nth-child(-n+2){border-top:0}
+.groute .h:nth-child(even){border-left:1px solid #dfe4ec}
+.groute .demo{grid-column:1/-1;grid-row:auto;border-left:0;border-top:2px solid var(--gN)}
+#gon .specs{grid-template-columns:1fr 1fr}#gon .specs div{border-right:0;border-bottom:2px solid var(--gN)}
+.glogos{grid-template-columns:1fr 1fr}.gdisc2{grid-column:1/-1;grid-row:2}}
+@media(max-width:620px){.groute{grid-template-columns:1fr}.groute .h:nth-child(even){border-left:0}.groute .h:nth-child(2){border-top:1px solid #dfe4ec}#gon .specs{grid-template-columns:1fr}}
 
 </style>
 </head>
@@ -634,48 +690,25 @@ background:var(--gI);color:var(--gN);font:17px/1.6 Archivo,"Space Grotesk",syste
 <main data-view="program" id="prog"></main>
 
 <main data-view="gameon" id="gon">
-<section class="gnavy ghero">
-<div class="gw">
-<div class="gcob" aria-label="Program partners"><svg class="flag" viewBox="0 0 190 100" role="img" aria-label="Flag of the United States"><rect width="190" height="100" fill="#fff"/><rect y="0.00" width="190" height="7.69" fill="#B22234"/><rect y="15.38" width="190" height="7.69" fill="#B22234"/><rect y="30.77" width="190" height="7.69" fill="#B22234"/><rect y="46.15" width="190" height="7.69" fill="#B22234"/><rect y="61.54" width="190" height="7.69" fill="#B22234"/><rect y="76.92" width="190" height="7.69" fill="#B22234"/><rect y="92.31" width="190" height="7.69" fill="#B22234"/><rect width="76" height="53.85" fill="#3C3B6E"/><g fill="#fff"><polygon points="6.33,2.30 7.02,4.43 9.26,4.43 7.45,5.75 8.14,7.88 6.33,6.56 4.52,7.88 5.21,5.75 3.40,4.43 5.64,4.43"/><polygon points="19.00,2.30 19.69,4.43 21.93,4.43 20.12,5.75 20.81,7.88 19.00,6.56 17.19,7.88 17.88,5.75 16.07,4.43 18.31,4.43"/><polygon points="31.67,2.30 32.36,4.43 34.60,4.43 32.79,5.75 33.48,7.88 31.67,6.56 29.86,7.88 30.55,5.75 28.74,4.43 30.98,4.43"/><polygon points="44.33,2.30 45.02,4.43 47.26,4.43 45.45,5.75 46.14,7.88 44.33,6.56 42.52,7.88 43.21,5.75 41.40,4.43 43.64,4.43"/><polygon points="57.00,2.30 57.69,4.43 59.93,4.43 58.12,5.75 58.81,7.88 57.00,6.56 55.19,7.88 55.88,5.75 54.07,4.43 56.31,4.43"/><polygon points="69.67,2.30 70.36,4.43 72.60,4.43 70.79,5.75 71.48,7.88 69.67,6.56 67.86,7.88 68.55,5.75 66.74,4.43 68.98,4.43"/><polygon points="12.67,7.69 13.36,9.82 15.60,9.82 13.79,11.13 14.48,13.26 12.67,11.95 10.86,13.26 11.55,11.13 9.74,9.82 11.98,9.82"/><polygon points="25.33,7.69 26.02,9.82 28.26,9.82 26.45,11.13 27.14,13.26 25.33,11.95 23.52,13.26 24.21,11.13 22.40,9.82 24.64,9.82"/><polygon points="38.00,7.69 38.69,9.82 40.93,9.82 39.12,11.13 39.81,13.26 38.00,11.95 36.19,13.26 36.88,11.13 35.07,9.82 37.31,9.82"/><polygon points="50.67,7.69 51.36,9.82 53.60,9.82 51.79,11.13 52.48,13.26 50.67,11.95 48.86,13.26 49.55,11.13 47.74,9.82 49.98,9.82"/><polygon points="63.33,7.69 64.02,9.82 66.26,9.82 64.45,11.13 65.14,13.26 63.33,11.95 61.52,13.26 62.21,11.13 60.40,9.82 62.64,9.82"/><polygon points="6.33,13.07 7.02,15.20 9.26,15.20 7.45,16.52 8.14,18.65 6.33,17.33 4.52,18.65 5.21,16.52 3.40,15.20 5.64,15.20"/><polygon points="19.00,13.07 19.69,15.20 21.93,15.20 20.12,16.52 20.81,18.65 19.00,17.33 17.19,18.65 17.88,16.52 16.07,15.20 18.31,15.20"/><polygon points="31.67,13.07 32.36,15.20 34.60,15.20 32.79,16.52 33.48,18.65 31.67,17.33 29.86,18.65 30.55,16.52 28.74,15.20 30.98,15.20"/><polygon points="44.33,13.07 45.02,15.20 47.26,15.20 45.45,16.52 46.14,18.65 44.33,17.33 42.52,18.65 43.21,16.52 41.40,15.20 43.64,15.20"/><polygon points="57.00,13.07 57.69,15.20 59.93,15.20 58.12,16.52 58.81,18.65 57.00,17.33 55.19,18.65 55.88,16.52 54.07,15.20 56.31,15.20"/><polygon points="69.67,13.07 70.36,15.20 72.60,15.20 70.79,16.52 71.48,18.65 69.67,17.33 67.86,18.65 68.55,16.52 66.74,15.20 68.98,15.20"/><polygon points="12.67,18.46 13.36,20.59 15.60,20.59 13.79,21.90 14.48,24.03 12.67,22.72 10.86,24.03 11.55,21.90 9.74,20.59 11.98,20.59"/><polygon points="25.33,18.46 26.02,20.59 28.26,20.59 26.45,21.90 27.14,24.03 25.33,22.72 23.52,24.03 24.21,21.90 22.40,20.59 24.64,20.59"/><polygon points="38.00,18.46 38.69,20.59 40.93,20.59 39.12,21.90 39.81,24.03 38.00,22.72 36.19,24.03 36.88,21.90 35.07,20.59 37.31,20.59"/><polygon points="50.67,18.46 51.36,20.59 53.60,20.59 51.79,21.90 52.48,24.03 50.67,22.72 48.86,24.03 49.55,21.90 47.74,20.59 49.98,20.59"/><polygon points="63.33,18.46 64.02,20.59 66.26,20.59 64.45,21.90 65.14,24.03 63.33,22.72 61.52,24.03 62.21,21.90 60.40,20.59 62.64,20.59"/><polygon points="6.33,23.84 7.02,25.97 9.26,25.97 7.45,27.29 8.14,29.41 6.33,28.10 4.52,29.41 5.21,27.29 3.40,25.97 5.64,25.97"/><polygon points="19.00,23.84 19.69,25.97 21.93,25.97 20.12,27.29 20.81,29.41 19.00,28.10 17.19,29.41 17.88,27.29 16.07,25.97 18.31,25.97"/><polygon points="31.67,23.84 32.36,25.97 34.60,25.97 32.79,27.29 33.48,29.41 31.67,28.10 29.86,29.41 30.55,27.29 28.74,25.97 30.98,25.97"/><polygon points="44.33,23.84 45.02,25.97 47.26,25.97 45.45,27.29 46.14,29.41 44.33,28.10 42.52,29.41 43.21,27.29 41.40,25.97 43.64,25.97"/><polygon points="57.00,23.84 57.69,25.97 59.93,25.97 58.12,27.29 58.81,29.41 57.00,28.10 55.19,29.41 55.88,27.29 54.07,25.97 56.31,25.97"/><polygon points="69.67,23.84 70.36,25.97 72.60,25.97 70.79,27.29 71.48,29.41 69.67,28.10 67.86,29.41 68.55,27.29 66.74,25.97 68.98,25.97"/><polygon points="12.67,29.23 13.36,31.36 15.60,31.36 13.79,32.67 14.48,34.80 12.67,33.48 10.86,34.80 11.55,32.67 9.74,31.36 11.98,31.36"/><polygon points="25.33,29.23 26.02,31.36 28.26,31.36 26.45,32.67 27.14,34.80 25.33,33.48 23.52,34.80 24.21,32.67 22.40,31.36 24.64,31.36"/><polygon points="38.00,29.23 38.69,31.36 40.93,31.36 39.12,32.67 39.81,34.80 38.00,33.48 36.19,34.80 36.88,32.67 35.07,31.36 37.31,31.36"/><polygon points="50.67,29.23 51.36,31.36 53.60,31.36 51.79,32.67 52.48,34.80 50.67,33.48 48.86,34.80 49.55,32.67 47.74,31.36 49.98,31.36"/><polygon points="63.33,29.23 64.02,31.36 66.26,31.36 64.45,32.67 65.14,34.80 63.33,33.48 61.52,34.80 62.21,32.67 60.40,31.36 62.64,31.36"/><polygon points="6.33,34.61 7.02,36.74 9.26,36.74 7.45,38.06 8.14,40.18 6.33,38.87 4.52,40.18 5.21,38.06 3.40,36.74 5.64,36.74"/><polygon points="19.00,34.61 19.69,36.74 21.93,36.74 20.12,38.06 20.81,40.18 19.00,38.87 17.19,40.18 17.88,38.06 16.07,36.74 18.31,36.74"/><polygon points="31.67,34.61 32.36,36.74 34.60,36.74 32.79,38.06 33.48,40.18 31.67,38.87 29.86,40.18 30.55,38.06 28.74,36.74 30.98,36.74"/><polygon points="44.33,34.61 45.02,36.74 47.26,36.74 45.45,38.06 46.14,40.18 44.33,38.87 42.52,40.18 43.21,38.06 41.40,36.74 43.64,36.74"/><polygon points="57.00,34.61 57.69,36.74 59.93,36.74 58.12,38.06 58.81,40.18 57.00,38.87 55.19,40.18 55.88,38.06 54.07,36.74 56.31,36.74"/><polygon points="69.67,34.61 70.36,36.74 72.60,36.74 70.79,38.06 71.48,40.18 69.67,38.87 67.86,40.18 68.55,38.06 66.74,36.74 68.98,36.74"/><polygon points="12.67,40.00 13.36,42.13 15.60,42.13 13.79,43.44 14.48,45.57 12.67,44.25 10.86,45.57 11.55,43.44 9.74,42.13 11.98,42.13"/><polygon points="25.33,40.00 26.02,42.13 28.26,42.13 26.45,43.44 27.14,45.57 25.33,44.25 23.52,45.57 24.21,43.44 22.40,42.13 24.64,42.13"/><polygon points="38.00,40.00 38.69,42.13 40.93,42.13 39.12,43.44 39.81,45.57 38.00,44.25 36.19,45.57 36.88,43.44 35.07,42.13 37.31,42.13"/><polygon points="50.67,40.00 51.36,42.13 53.60,42.13 51.79,43.44 52.48,45.57 50.67,44.25 48.86,45.57 49.55,43.44 47.74,42.13 49.98,42.13"/><polygon points="63.33,40.00 64.02,42.13 66.26,42.13 64.45,43.44 65.14,45.57 63.33,44.25 61.52,45.57 62.21,43.44 60.40,42.13 62.64,42.13"/><polygon points="6.33,45.38 7.02,47.51 9.26,47.51 7.45,48.83 8.14,50.95 6.33,49.64 4.52,50.95 5.21,48.83 3.40,47.51 5.64,47.51"/><polygon points="19.00,45.38 19.69,47.51 21.93,47.51 20.12,48.83 20.81,50.95 19.00,49.64 17.19,50.95 17.88,48.83 16.07,47.51 18.31,47.51"/><polygon points="31.67,45.38 32.36,47.51 34.60,47.51 32.79,48.83 33.48,50.95 31.67,49.64 29.86,50.95 30.55,48.83 28.74,47.51 30.98,47.51"/><polygon points="44.33,45.38 45.02,47.51 47.26,47.51 45.45,48.83 46.14,50.95 44.33,49.64 42.52,50.95 43.21,48.83 41.40,47.51 43.64,47.51"/><polygon points="57.00,45.38 57.69,47.51 59.93,47.51 58.12,48.83 58.81,50.95 57.00,49.64 55.19,50.95 55.88,48.83 54.07,47.51 56.31,47.51"/><polygon points="69.67,45.38 70.36,47.51 72.60,47.51 70.79,48.83 71.48,50.95 69.67,49.64 67.86,50.95 68.55,48.83 66.74,47.51 68.98,47.51"/></g></svg><span>U.S. Embassy Tirana</span><i class="sep"></i><span>American Corners · Tirana · Vlora · Kukës</span><i class="sep"></i><svg class="m" viewBox="0 0 120.8 204" aria-hidden="true"><use href="#gon-mark"/></svg><b>GameON</b><span>by the Albanian Gaming Community</span></div>
-<div class="ghgrid">
-<div>
-<div class="gcrumb"><a href="#home">Home</a> / Programs / GameON</div>
-<h1><span class="sr">GameON: From Players to Creators</span><svg class="glogo" viewBox="0 0 528 204.1" aria-hidden="true"><use href="#gon-lockt"/></svg></h1>
-<p class="gbig">You play games. <span>Now learn how to make them.</span></p>
-<p class="glead">A free, nine-month program for young people aged 15–30 in Albania. Learn how games are designed, built, marketed and pitched, using Unity and practices from the U.S. game and technology industry.</p>
-<div class="gctas"><button class="gbtn" type="button" data-gto="g-apply">Apply now</button><button class="gbtn line" type="button" data-gto="g-how">How it works</button></div>
-</div>
-<div class="gart" id="gart" aria-hidden="true"><div class="cap"><span>Players</span><b>Creators</b></div></div>
-</div>
-</div>
-</section>
+<section class="band blue gband"><div class="wrap pback">
+<div id="gcart"></div>
+<div><div class="crumb"><a href="#home">Home</a> / Programs / GameON</div><span id="gbadge"></span>
+<h1 class="gh1"><span class="sr">GameON: From Players to Creators. </span><svg class="glogo" viewBox="0 0 528 204.1" aria-hidden="true"><use href="#gon-lockt"/></svg><span class="gbig">You play games. <span>Now learn how to make them.</span></span></h1>
+<p class="lead">A free, nine-month program for young people in Albania. Learn how games are designed, built, marketed and pitched, using Unity and practices from the U.S. game and technology industry.</p>
+<div class="ctas"><button class="gbtn" type="button" data-gto="g-apply">Apply now</button><button class="gbtn line" type="button" data-gto="g-how">How it works</button></div></div>
+</div></section><div class="qilim move" aria-hidden="true"></div>
 
-<section class="gfacts" aria-label="At a glance"><div class="gw">
-<div><b>Free</b><span>No cost to take part</span></div>
-<div><b>15–30</b><span>Years old, living in Albania</span></div>
-<div><b>3 cities</b><span>Tirana · Vlora · Kukës</span></div>
-<div><b>0</b><span>Experience needed</span></div>
-<div><b>~40</b><span>Creator Track places</span></div>
+<section class="band gspecs"><div class="wrap">
+<div class="specs" aria-label="At a glance"><div><span>Cost</span><b>Free of charge</b></div><div><span>Players</span><b>Ages 15–30, living in Albania</b></div><div><span>Where</span><b>American Corners in Tirana, Vlora and Kukës</b></div><div><span>Experience</span><b>None needed</b></div><div><span>Creator Track</span><b>About 40 places</b></div></div>
 </div></section>
 
-<section class="gsec" id="g-how"><div class="gw">
-<div class="ghead"><div><div class="geye">How it works</div><h2>Four levels, one playable game.</h2></div><p class="gmuted">Start with a free Discovery Day. If you want to go further, apply for the Creator Track and build a game with your team and mentors.</p></div>
-<div class="gsteps">
-<article class="gstep"><div class="lv"><i style="height:14px"></i></div><span class="when">December 2026</span><h3>Discovery Days</h3><p>One free event at each American Corner. See how games are made, the roles in a game team, a first look at Unity, and how indie developers publish and earn.</p><span class="who">Open to everyone who registers</span></article>
-<article class="gstep"><div class="lv"><i style="height:14px"></i><i style="height:28px"></i></div><span class="when">January 2027</span><h3>Creator Lab</h3><p>Four weeks, hybrid. Four modules: Building with Unity, Art &amp; Digital Content, Games as a Business, and Pitch Your Game. Starter toolkit, assignments and mentoring included.</p><span class="who">About 40 selected participants</span></article>
-<article class="gstep"><div class="lv"><i style="height:14px"></i><i style="height:28px"></i><i style="height:42px"></i></div><span class="when">February–March 2027</span><h3>GameON Challenge</h3><p>Teams of 3–5 build a small playable game on the theme “Build a Game Inspired by Your World”, working remotely with one-on-one mentor support and the GameON guidebook.</p><span class="who">Creator Track teams</span></article>
-<article class="gstep"><div class="lv"><i style="height:14px"></i><i style="height:28px"></i><i style="height:42px"></i><i style="height:56px"></i></div><span class="when">April 2027</span><h3>Build Day &amp; Demo Day</h3><p>A full day of final work, playtesting and mentoring in each city. Then all three cities meet in Tirana for the combined Demo Day: short pitches, jury feedback and awards.</p><span class="who">Teams from all three cities</span></article>
-</div>
-<p class="gnote">Exact dates and venues are confirmed with the American Corners and sent to everyone who registers.</p>
+<section class="gsec groute-sec" id="g-how"><div class="gw">
+<div class="ghead"><div><div class="geye">How it works</div><h2>Four levels. Three cities. One Demo Day.</h2></div><p class="gmuted">Every city runs its own Discovery Day, Creator Lab group and teams. At the end, all three cities meet in Tirana.</p></div>
+<div class="groute" id="groute"></div>
+<p class="gnote">Start with a free Discovery Day. To go further, apply for the Creator Track. Exact dates and venues are confirmed with the American Corners and sent to everyone who registers.</p>
 </div></section>
 
-<section class="gsec gnavy"><div class="gw">
-<div class="ghead"><div><div class="geye">Three cities</div><h2>Learn locally. Demo together.</h2></div><p class="gmuted">Each city runs its own Discovery Day, Creator Lab group and teams. You choose the American Corner closest to you when you apply.</p></div>
-<div class="gcities" id="gcities"></div>
-<div class="gfinal"><span class="arrows"><i></i><i></i><i></i></span><b>Combined Demo Day in Tirana</b><span>Teams from Tirana, Vlora and Kukës present their games together at the end of the program.</span></div>
-</div></section>
-
-<section class="gsec"><div class="gw">
+<section class="gsec" style="padding-top:0"><div class="gw">
 <div class="g3">
 <div class="gcard"><h3>Who can apply</h3><ul class="glist"><li>Young people aged 15 to 30 living in Albania</li><li>High school and university students, young professionals, and aspiring developers, artists, designers, storytellers, producers and tech entrepreneurs</li><li>No experience needed. Coding is one path: games also need artists, designers, writers, sound creators and organisers</li><li>Under 18? You’ll need consent from a parent or guardian</li></ul></div>
 <div class="gcard"><h3>What you get</h3><ul class="glist"><li>Practical skills in game development, digital content, game business and pitching</li><li>Mentoring from game developers and industry professionals</li><li>A playable prototype for your portfolio</li><li>Hands-on experience with U.S. technology, tools and industry practices</li><li>A place in the Albanian Gaming Community and its game jams and events</li><li>A certificate for completing the Creator Track</li></ul></div>
@@ -760,10 +793,10 @@ background:var(--gI);color:var(--gN);font:17px/1.6 Archivo,"Space Grotesk",syste
 </div>
 </div></section>
 
-<section class="gnavy gfoot"><div class="gw gfgrid">
-<div><svg class="glogo" viewBox="0 0 528 204.1" role="img" aria-label="GameON: From Players to Creators"><use href="#gon-lockt"/></svg>
-<div class="gcob" style="border:0;padding:0"><svg class="flag" viewBox="0 0 190 100" role="img" aria-label="Flag of the United States"><rect width="190" height="100" fill="#fff"/><rect y="0.00" width="190" height="7.69" fill="#B22234"/><rect y="15.38" width="190" height="7.69" fill="#B22234"/><rect y="30.77" width="190" height="7.69" fill="#B22234"/><rect y="46.15" width="190" height="7.69" fill="#B22234"/><rect y="61.54" width="190" height="7.69" fill="#B22234"/><rect y="76.92" width="190" height="7.69" fill="#B22234"/><rect y="92.31" width="190" height="7.69" fill="#B22234"/><rect width="76" height="53.85" fill="#3C3B6E"/><g fill="#fff"><polygon points="6.33,2.30 7.02,4.43 9.26,4.43 7.45,5.75 8.14,7.88 6.33,6.56 4.52,7.88 5.21,5.75 3.40,4.43 5.64,4.43"/><polygon points="19.00,2.30 19.69,4.43 21.93,4.43 20.12,5.75 20.81,7.88 19.00,6.56 17.19,7.88 17.88,5.75 16.07,4.43 18.31,4.43"/><polygon points="31.67,2.30 32.36,4.43 34.60,4.43 32.79,5.75 33.48,7.88 31.67,6.56 29.86,7.88 30.55,5.75 28.74,4.43 30.98,4.43"/><polygon points="44.33,2.30 45.02,4.43 47.26,4.43 45.45,5.75 46.14,7.88 44.33,6.56 42.52,7.88 43.21,5.75 41.40,4.43 43.64,4.43"/><polygon points="57.00,2.30 57.69,4.43 59.93,4.43 58.12,5.75 58.81,7.88 57.00,6.56 55.19,7.88 55.88,5.75 54.07,4.43 56.31,4.43"/><polygon points="69.67,2.30 70.36,4.43 72.60,4.43 70.79,5.75 71.48,7.88 69.67,6.56 67.86,7.88 68.55,5.75 66.74,4.43 68.98,4.43"/><polygon points="12.67,7.69 13.36,9.82 15.60,9.82 13.79,11.13 14.48,13.26 12.67,11.95 10.86,13.26 11.55,11.13 9.74,9.82 11.98,9.82"/><polygon points="25.33,7.69 26.02,9.82 28.26,9.82 26.45,11.13 27.14,13.26 25.33,11.95 23.52,13.26 24.21,11.13 22.40,9.82 24.64,9.82"/><polygon points="38.00,7.69 38.69,9.82 40.93,9.82 39.12,11.13 39.81,13.26 38.00,11.95 36.19,13.26 36.88,11.13 35.07,9.82 37.31,9.82"/><polygon points="50.67,7.69 51.36,9.82 53.60,9.82 51.79,11.13 52.48,13.26 50.67,11.95 48.86,13.26 49.55,11.13 47.74,9.82 49.98,9.82"/><polygon points="63.33,7.69 64.02,9.82 66.26,9.82 64.45,11.13 65.14,13.26 63.33,11.95 61.52,13.26 62.21,11.13 60.40,9.82 62.64,9.82"/><polygon points="6.33,13.07 7.02,15.20 9.26,15.20 7.45,16.52 8.14,18.65 6.33,17.33 4.52,18.65 5.21,16.52 3.40,15.20 5.64,15.20"/><polygon points="19.00,13.07 19.69,15.20 21.93,15.20 20.12,16.52 20.81,18.65 19.00,17.33 17.19,18.65 17.88,16.52 16.07,15.20 18.31,15.20"/><polygon points="31.67,13.07 32.36,15.20 34.60,15.20 32.79,16.52 33.48,18.65 31.67,17.33 29.86,18.65 30.55,16.52 28.74,15.20 30.98,15.20"/><polygon points="44.33,13.07 45.02,15.20 47.26,15.20 45.45,16.52 46.14,18.65 44.33,17.33 42.52,18.65 43.21,16.52 41.40,15.20 43.64,15.20"/><polygon points="57.00,13.07 57.69,15.20 59.93,15.20 58.12,16.52 58.81,18.65 57.00,17.33 55.19,18.65 55.88,16.52 54.07,15.20 56.31,15.20"/><polygon points="69.67,13.07 70.36,15.20 72.60,15.20 70.79,16.52 71.48,18.65 69.67,17.33 67.86,18.65 68.55,16.52 66.74,15.20 68.98,15.20"/><polygon points="12.67,18.46 13.36,20.59 15.60,20.59 13.79,21.90 14.48,24.03 12.67,22.72 10.86,24.03 11.55,21.90 9.74,20.59 11.98,20.59"/><polygon points="25.33,18.46 26.02,20.59 28.26,20.59 26.45,21.90 27.14,24.03 25.33,22.72 23.52,24.03 24.21,21.90 22.40,20.59 24.64,20.59"/><polygon points="38.00,18.46 38.69,20.59 40.93,20.59 39.12,21.90 39.81,24.03 38.00,22.72 36.19,24.03 36.88,21.90 35.07,20.59 37.31,20.59"/><polygon points="50.67,18.46 51.36,20.59 53.60,20.59 51.79,21.90 52.48,24.03 50.67,22.72 48.86,24.03 49.55,21.90 47.74,20.59 49.98,20.59"/><polygon points="63.33,18.46 64.02,20.59 66.26,20.59 64.45,21.90 65.14,24.03 63.33,22.72 61.52,24.03 62.21,21.90 60.40,20.59 62.64,20.59"/><polygon points="6.33,23.84 7.02,25.97 9.26,25.97 7.45,27.29 8.14,29.41 6.33,28.10 4.52,29.41 5.21,27.29 3.40,25.97 5.64,25.97"/><polygon points="19.00,23.84 19.69,25.97 21.93,25.97 20.12,27.29 20.81,29.41 19.00,28.10 17.19,29.41 17.88,27.29 16.07,25.97 18.31,25.97"/><polygon points="31.67,23.84 32.36,25.97 34.60,25.97 32.79,27.29 33.48,29.41 31.67,28.10 29.86,29.41 30.55,27.29 28.74,25.97 30.98,25.97"/><polygon points="44.33,23.84 45.02,25.97 47.26,25.97 45.45,27.29 46.14,29.41 44.33,28.10 42.52,29.41 43.21,27.29 41.40,25.97 43.64,25.97"/><polygon points="57.00,23.84 57.69,25.97 59.93,25.97 58.12,27.29 58.81,29.41 57.00,28.10 55.19,29.41 55.88,27.29 54.07,25.97 56.31,25.97"/><polygon points="69.67,23.84 70.36,25.97 72.60,25.97 70.79,27.29 71.48,29.41 69.67,28.10 67.86,29.41 68.55,27.29 66.74,25.97 68.98,25.97"/><polygon points="12.67,29.23 13.36,31.36 15.60,31.36 13.79,32.67 14.48,34.80 12.67,33.48 10.86,34.80 11.55,32.67 9.74,31.36 11.98,31.36"/><polygon points="25.33,29.23 26.02,31.36 28.26,31.36 26.45,32.67 27.14,34.80 25.33,33.48 23.52,34.80 24.21,32.67 22.40,31.36 24.64,31.36"/><polygon points="38.00,29.23 38.69,31.36 40.93,31.36 39.12,32.67 39.81,34.80 38.00,33.48 36.19,34.80 36.88,32.67 35.07,31.36 37.31,31.36"/><polygon points="50.67,29.23 51.36,31.36 53.60,31.36 51.79,32.67 52.48,34.80 50.67,33.48 48.86,34.80 49.55,32.67 47.74,31.36 49.98,31.36"/><polygon points="63.33,29.23 64.02,31.36 66.26,31.36 64.45,32.67 65.14,34.80 63.33,33.48 61.52,34.80 62.21,32.67 60.40,31.36 62.64,31.36"/><polygon points="6.33,34.61 7.02,36.74 9.26,36.74 7.45,38.06 8.14,40.18 6.33,38.87 4.52,40.18 5.21,38.06 3.40,36.74 5.64,36.74"/><polygon points="19.00,34.61 19.69,36.74 21.93,36.74 20.12,38.06 20.81,40.18 19.00,38.87 17.19,40.18 17.88,38.06 16.07,36.74 18.31,36.74"/><polygon points="31.67,34.61 32.36,36.74 34.60,36.74 32.79,38.06 33.48,40.18 31.67,38.87 29.86,40.18 30.55,38.06 28.74,36.74 30.98,36.74"/><polygon points="44.33,34.61 45.02,36.74 47.26,36.74 45.45,38.06 46.14,40.18 44.33,38.87 42.52,40.18 43.21,38.06 41.40,36.74 43.64,36.74"/><polygon points="57.00,34.61 57.69,36.74 59.93,36.74 58.12,38.06 58.81,40.18 57.00,38.87 55.19,40.18 55.88,38.06 54.07,36.74 56.31,36.74"/><polygon points="69.67,34.61 70.36,36.74 72.60,36.74 70.79,38.06 71.48,40.18 69.67,38.87 67.86,40.18 68.55,38.06 66.74,36.74 68.98,36.74"/><polygon points="12.67,40.00 13.36,42.13 15.60,42.13 13.79,43.44 14.48,45.57 12.67,44.25 10.86,45.57 11.55,43.44 9.74,42.13 11.98,42.13"/><polygon points="25.33,40.00 26.02,42.13 28.26,42.13 26.45,43.44 27.14,45.57 25.33,44.25 23.52,45.57 24.21,43.44 22.40,42.13 24.64,42.13"/><polygon points="38.00,40.00 38.69,42.13 40.93,42.13 39.12,43.44 39.81,45.57 38.00,44.25 36.19,45.57 36.88,43.44 35.07,42.13 37.31,42.13"/><polygon points="50.67,40.00 51.36,42.13 53.60,42.13 51.79,43.44 52.48,45.57 50.67,44.25 48.86,45.57 49.55,43.44 47.74,42.13 49.98,42.13"/><polygon points="63.33,40.00 64.02,42.13 66.26,42.13 64.45,43.44 65.14,45.57 63.33,44.25 61.52,45.57 62.21,43.44 60.40,42.13 62.64,42.13"/><polygon points="6.33,45.38 7.02,47.51 9.26,47.51 7.45,48.83 8.14,50.95 6.33,49.64 4.52,50.95 5.21,48.83 3.40,47.51 5.64,47.51"/><polygon points="19.00,45.38 19.69,47.51 21.93,47.51 20.12,48.83 20.81,50.95 19.00,49.64 17.19,50.95 17.88,48.83 16.07,47.51 18.31,47.51"/><polygon points="31.67,45.38 32.36,47.51 34.60,47.51 32.79,48.83 33.48,50.95 31.67,49.64 29.86,50.95 30.55,48.83 28.74,47.51 30.98,47.51"/><polygon points="44.33,45.38 45.02,47.51 47.26,47.51 45.45,48.83 46.14,50.95 44.33,49.64 42.52,50.95 43.21,48.83 41.40,47.51 43.64,47.51"/><polygon points="57.00,45.38 57.69,47.51 59.93,47.51 58.12,48.83 58.81,50.95 57.00,49.64 55.19,50.95 55.88,48.83 54.07,47.51 56.31,47.51"/><polygon points="69.67,45.38 70.36,47.51 72.60,47.51 70.79,48.83 71.48,50.95 69.67,49.64 67.86,50.95 68.55,48.83 66.74,47.51 68.98,47.51"/></g></svg><span>U.S. Embassy Tirana</span><i class="sep"></i><span>American Corners Tirana · Vlora · Kukës</span><i class="sep"></i><span>Albanian Gaming Community</span></div></div>
-<div class="gdisc"><b>Funding</b>This program is funded by a grant from the United States Department of State. The opinions, findings and conclusions stated herein are those of the author(s) and do not necessarily reflect those of the United States Department of State.</div>
+<section class="gpart" aria-label="Program partners"><div class="gw">
+<div class="glogos"><div class="gl" id="logo-embassy"><span>U.S. Embassy Tirana logo</span></div>
+<p class="gdisc2">GameON is a collaboration between the U.S. Embassy Tirana, the American Spaces in Albania and the Albanian Gaming Community.<br><small>This program was financially supported by a grant from the United States Department of State. The opinions, findings, and conclusions stated herein are those of the author(s) and do not necessarily reflect those of the United States Department of State.</small></p>
+<div class="gl" id="logo-spaces"><span>American Spaces logo</span></div></div>
 </div></section>
 </main>
 
@@ -822,8 +855,8 @@ next:"Game Jam Albania 4.0 is planned for 29 January–1 February 2027 in Tirana
 dates:[["29 Jan–1 Feb 2027","Game Jam Albania 4.0, Tirana"],["20 Feb 2027","Game Jam Playtest"]],
 partners:"Game Jam Albania is organized by AGC with support from mentors, partners, and the wider gaming community. Past supporters include EU Code Week, Junior Achievement of Albania, EU4Innovation, the Agency for the Creative Industries, Outerlynx, Tika Studio, LeFuture, Geekroom, and Coolab.",
 url:"https://gamejam.al",cta:["Everything about the jam lives on its own site","Past editions, the games, registration, and the Jammer Survival Guide.","Visit gamejam.al ↗","ext"],simple:1},
-"gameon":{name:"GameON: From Players to Creators",short:"Go from playing games to making them, with Unity, mentors, and a national showcase.",status:"soon",hero:"Play games. Learn how to make them.",sub:"GameON helps young people in Albania take their interest in games from playing to creating.",
-art:"on",specs:[["Players","15–30"],["Play time","Dec 2026–Jun 2027"],["Mode","Solo, then teams"],["Where","Tirana, Vlora, Kukës + online"],["Next","Registration 14 Dec"]],
+"gameon":{name:"GameON: From Players to Creators",short:"Go from playing games to making them, with Unity, mentors, and a Demo Day in Tirana.",status:"soon",hero:"Play games. Learn how to make them.",sub:"GameON helps young people in Albania take their interest in games from playing to creating.",
+art:"on",specs:[["Players","15–30"],["Play time","Dec 2026–Apr 2027"],["Mode","Solo, then teams"],["Where","Tirana, Vlora, Kukës + online"],["Next","Registration 14 Dec"]],
 about:"GameON: From Players to Creators builds practical skills in game development, digital content, and game entrepreneurship. Participants will work with tools such as Unity and learn from examples across the U.S. gaming industry.",
 who:"Young people aged 15–30, including high school and university students, young professionals, and aspiring tech creators interested in gaming and esports.",
 action:"The program will include public Discovery Days at the American Corners in Tirana, Vlora, and Kukës. Around 40 selected participants will join a four-week hybrid Creator Lab covering Unity, art and digital content, games as a business, and pitching. Around 10 teams will then develop game prototypes remotely, with one-on-one mentoring, before Build & Demo Days and a national showcase in Tirana.",
@@ -945,7 +978,7 @@ if(i>=cells.length){if(phase===0){phase=1;i=0;mid();cells.sort(()=>Math.random()
 
 /* router */
 const views=$$("[data-view]");let pending=null,first=true,cur="";
-function show(){const h=location.hash.slice(1)||"home";let v=h;if(h==="gameon"||h==="apply-gameon"){v="gameon";if(h==="apply-gameon")pending="g-apply"}else if(P[h]){v="program";renderProgram(h)}else if(!["home","about"].includes(h))v="home";cur=v;
+function show(){const h=location.hash.slice(1)||"home";let v=h;if(h==="gameon"||h==="apply-gameon"){v="gameon";window.gonTop&&gonTop();if(h==="apply-gameon")pending="g-apply"}else if(P[h]){v="program";renderProgram(h)}else if(!["home","about"].includes(h))v="home";cur=v;
 views.forEach(m=>m.classList.toggle("on",m.dataset.view===v));const m=$(`[data-view="${v}"]`);initPhotos(m);decode(m);
 if(pending){const id=pending;pending=null;requestAnimationFrame(()=>document.getElementById(id)?.scrollIntoView({behavior:"auto"}))}else window.scrollTo(0,0);
 closeNav();xp();scene.active(v==="home");if(typeof car!=="undefined")car.run()}
@@ -1104,25 +1137,22 @@ const TBA="date to be announced";
 gqa("[data-g]").forEach(w=>{const g=w.dataset.g,t=w.dataset.t;if(!w.dataset.o)return;
 w.insertAdjacentHTML("afterbegin",w.dataset.o.split("|").map((o,i)=>`<label class="gopt"><input type="${t}" name="${g}" value="${o.replace(/"/g,"&quot;")}"${i===0&&t==="radio"?"":""}><span>${o}</span></label>`).join(""))});
 /* cities and Discovery Day choices */
-const cities=[["Tirana","Tirana","1 1 0 1 1 1 0 1 0"],["Vlorë","Vlora","0 1 0 1 1 1 1 1 0"],["Kukës","Kukës","0 1 1 1 1 0 0 1 0"]];
-gq("#gcities").innerHTML=cities.map(([c,ac,px])=>`<article class="gcity"><span class="px">${px.split(" ").map(b=>`<i${b==="1"?' class="on"':""}></i>`).join("")}</span><span class="ac">American Corner ${ac}</span><h3>${c}</h3><dl><div><dt>Discovery Day</dt><dd>${GON.days[c]||"December 2026, "+TBA}</dd></div><div><dt>Creator Lab group</dt><dd>January 2027, hybrid</dd></div><div><dt>Build Day</dt><dd>April 2027, in ${c}</dd></div></dl></article>`).join("");
+const cities=[["Tirana","Tirana"],["Vlorë","Vlora"],["Kukës","Kukës"]];
+const STG=[["December 2026","Discovery Days","A free intro event: how games are made, the roles in a team and a first look at Unity.",1],
+["January 2027","Creator Lab","Four weeks, hybrid, for ~40 selected participants: Unity, art, game business and pitching.",2],
+["February–March 2027","GameON Challenge","Teams of 3–5 build a playable game on “Build a Game Inspired by Your World”, with mentors.",3],
+["April 2027","Build Day","A full day of final work, playtesting and mentoring in each city.",4]];
+const lv=n=>`<span class="lv">${Array.from({length:n},(_,i)=>`<i style="height:${(i+1)*8}px"></i>`).join("")}</span>`;
+gq("#groute").innerHTML=`<div class="h" aria-hidden="true"></div>`+STG.map(x=>`<div class="h">${lv(x[3])}<span class="when">${x[0]}</span><b>${x[1]}</b><p>${x[2]}</p></div>`).join("")
++`<div class="demo">${lv(5)}<span class="when">April 2027 · Tirana</span><b>Combined Demo Day</b><p>Teams from Tirana, Vlora and Kukës pitch their games together, with jury feedback and awards.</p></div>`
++cities.map(([c,ac])=>`<div class="city"><b>${c}</b><small>American Corner ${ac}</small></div>`+[GON.days[c]||"Date TBA","Local group","Local teams",`In ${c}`].map((t,i)=>`<div class="cell${i===0?" first":""}"><i></i><span>${t}</span></div>`).join("")).join("");
+window.gonTop=()=>{const el=gq("#gcart");if(el&&!el.innerHTML){el.innerHTML=cartHTML("gameon",P.gameon,"div");gq("#gbadge").innerHTML=badge(P.gameon.status)}};
+/* partner logos: drop the files into assets/partners/ and they appear */
+[["logo-embassy","assets/partners/us-embassy.png","U.S. Embassy Tirana"],["logo-spaces","assets/partners/american-spaces.png","American Spaces Albania"]].forEach(([id,src,alt])=>{const im=new Image();im.onload=()=>{gq("#"+id).innerHTML="";im.alt=alt;gq("#"+id).appendChild(im)};im.src=src});
 const dayW=gq('[data-g="day"]');
 function dayOpts(){const cr=val("track")==="creator";const cur=val("day");
 dayW.innerHTML=cities.map(([c])=>`<label class="gopt"><input type="radio" name="day" value="${c}"${cur===c?" checked":""}><span>${c} · ${GON.days[c]||TBA}</span></label>`).join("")+(cr?`<label class="gopt"><input type="radio" name="day" value="none"${cur==="none"?" checked":""}><span>I can’t attend, but I want to apply for the Creator Track</span></label>`:"")}
 gq("#gdl").innerHTML=`Creator Track deadline: <b>${GON.deadline||"to be announced"}</b>${GON.results?`<br>Results by ${GON.results}`:""}<br><span class="gmuted" style="font-weight:400">Discovery Day registration stays open until places are full.</span>`;
-
-/* hero art: scattered player pixels assemble into the mark */
-const art=gq("#gart"),MARK=[[0,0,""],[0,1,""],[0,2,""],[0,3,""],[0,4,""],[1,1,"g"],[1,2,"g"],[1,3,"g"],[2,2,"r"]],EXTRA=7;
-const cells=[];for(let k=0;k<MARK.length+EXTRA;k++){const i=document.createElement("i");art.appendChild(i);cells.push(i)}
-function place(assembled){const W=art.clientWidth||400,u=W*.15,gap=W*.018,ox=W*.5-(3*u+2*gap)/2,oy=W*.47-(5*u+4*gap)/2;
-cells.forEach((el,k)=>{const m=MARK[k];
-if(m){el.className=m[2];const x=ox+m[0]*(u+gap),y=oy+m[1]*(u+gap);
-if(assembled){el.style.transform=`translate(${x}px,${y}px)`;el.style.opacity=1}
-else{const a=(k*137.5)*Math.PI/180,r=W*(.28+.14*((k*7)%5)/5);el.style.transform=`translate(${W/2-u/2+Math.cos(a)*r}px,${W/2-u/2+Math.sin(a)*r}px) rotate(${(k%2?1:-1)*(10+k*7)}deg)`}}
-else{el.className="f";const a=(k*97+40)*Math.PI/180,r=W*(assembled?.47:.36);el.style.opacity=assembled?.5:.9;el.style.transform=`translate(${W/2-u/2+Math.cos(a)*r}px,${W/2-u/2+Math.sin(a)*r*.92}px) scale(${assembled?.55:.8})`}})}
-let built=false;const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!built){built=true;setTimeout(()=>place(true),reduce?0:350)}}),{threshold:.4});
-place(false);io.observe(art);addEventListener("resize",()=>place(built));
-art.addEventListener("mouseenter",()=>{if(!reduce){place(false);setTimeout(()=>place(true),450)}});
 
 gqa("[data-gto]").forEach(b=>b.addEventListener("click",()=>document.getElementById(b.dataset.gto).scrollIntoView({behavior:reduce?"auto":"smooth"})));
 

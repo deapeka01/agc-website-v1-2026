@@ -1150,7 +1150,7 @@ toast("Achievement unlocked","Joined the Albanian Gaming Community. +50 XP");rai
 $("#seepx").addEventListener("click",()=>{$("#qilim-sec").scrollIntoView({behavior:reduce?"auto":"smooth"});setTimeout(()=>Q.flash(idx),reduce?0:600)})});
 /* ===== GameON page ===== */
 /* Fill these in once the Embassy and the American Corners confirm them. Empty = "to be announced". */
-const GON={opens:"2026-12-14T00:00:00+01:00",openLabel:"14 December 2026",deadline:"",results:"",days:{"Tirana":"","Vlorë":"","Kukës":""}};
+const GON={opens:"",openLabel:"14 December 2026",deadline:"",results:"",days:{"Tirana":"","Vlorë":"","Kukës":""}};
 {
 const gq=s=>document.querySelector("#gon "+s),gqa=s=>[...document.querySelectorAll("#gon "+s)];
 const TBA="date to be announced";
@@ -1232,8 +1232,8 @@ ${mi?"<p>Because you’re under 18, we’ll also ask for a parent or guardian co
 gq("#gbox").scrollIntoView({behavior:reduce?"auto":"smooth"});
 if(typeof toast==="function")toast("Level up","Your GameON application is in.")});
 render();
-const lockUntil=Date.parse(GON.opens);
-if(Date.now()<lockUntil){const box=gq("#gbox"),saved=[...box.childNodes];box.classList.add("glocked");
+const lockUntil=GON.opens?Date.parse(GON.opens):0;
+if(lockUntil&&Date.now()<lockUntil){const box=gq("#gbox"),saved=[...box.childNodes];box.classList.add("glocked");
 const tick=()=>{const ms=lockUntil-Date.now();if(ms<=0){box.innerHTML="";saved.forEach(n=>box.appendChild(n));box.classList.remove("glocked");render();return}
 const d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60,sec=Math.floor(ms/1e3)%60;
 box.innerHTML=`<div class="gdone"><svg class="m" viewBox="0 0 120.8 204" aria-hidden="true" style="--gA:#0A3161"><use href="#gon-mark"/></svg><h3>Applications open ${GON.openLabel}</h3><p>The form unlocks here automatically. Come back then, or follow AGC to get a reminder.</p><div class="gcount" aria-label="Time until applications open">${[[d,"days"],[h,"hours"],[m,"min"],[sec,"sec"]].map(([v,l])=>`<span><b>${String(v).padStart(2,"0")}</b>${l}</span>`).join("")}</div></div>`;setTimeout(tick,1000)};tick()}

@@ -605,6 +605,29 @@ background:var(--gI);color:var(--gN);font:17px/1.6 Archivo,"Space Grotesk",syste
 .gpart .gdisc2{margin:0 auto!important;color:#fff;font-weight:400;font-size:15px;line-height:1.5;text-align:center;max-width:62ch}
 @media(max-width:760px){.gpart .glogos{grid-template-columns:1fr 1fr;justify-items:center}.gpart .gdisc2{grid-column:1/-1;grid-row:2}}
 
+
+#quests .wrap{max-width:1380px}
+#quests .eyebrow{font-size:16px}
+#quests h2{font-size:clamp(32px,4.6vw,60px)}
+#quests .sec-head .muted{font-size:18px;max-width:420px}
+#quests .carts{grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:30px}
+#quests .cart-label b,#quests .cart-label h3{font-size:1.12em}
+#quests .cart-label p{font-size:16px}
+#quests .cart-foot{font-size:15.5px}
+/* clean social icons */
+.soc svg{width:24px;height:24px}
+/* game jam page extras */
+.jtips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;counter-reset:jtip}
+.jtip{background:var(--card);border:2px solid var(--ink);padding:16px 16px 16px 58px;position:relative;font-weight:600;min-height:64px;display:flex;align-items:center}
+.jtip::before{counter-increment:jtip;content:counter(jtip);position:absolute;left:12px;top:50%;transform:translateY(-50%);width:32px;height:32px;background:var(--cobalt);color:#fff;font:14px/32px Silkscreen,monospace;text-align:center}
+.jtip:last-child::before{background:var(--lime);color:var(--navy)}
+.tiplines{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-top:28px}
+.tiplines p{margin:0;border-left:4px solid var(--cyan);padding:4px 0 4px 14px;font-size:16px}
+.people{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.names{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.names span{border:2px solid var(--ink);background:var(--card);padding:6px 10px;font-size:14.5px}
+.names span small{color:var(--ink2);margin-left:4px}
+@media(max-width:900px){.people{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -677,7 +700,7 @@ background:var(--gI);color:var(--gN);font:17px/1.6 Archivo,"Space Grotesk",syste
 </div></section>
 
 <section class="band alt" id="quests"><div class="wrap">
-<div class="sec-head"><div><div class="eyebrow">Where to start</div><h2>Learn. Meet. Make a game.</h2></div><p class="muted">Three ways into Albania’s games scene, in the order they happen: learn to make games with GameON, drop in to community events, then build one at Game Jam Albania.</p></div>
+<div class="sec-head"><div><div class="eyebrow">Programs</div><h2>Pick a cartridge.</h2></div><p class="muted">Three programs, one community. Each one is a different way in.</p></div>
 <div class="carts" id="carts"></div>
 </div></section>
 
@@ -882,19 +905,19 @@ document.addEventListener("click",e=>{if(e.target.closest("[data-snd],.btn.pri")
 
 /* data */
 const P={
-"game-jam":{name:"Game Jam Albania",short:"Make a game in 48 hours with a team, a secret theme, and mentors at your side.",status:"soon",hero:"Make a game. Find your team. Bring an idea to life.",sub:"Game Jam Albania brings people together to create original games in a collaborative, 48-hour sprint.",
-art:"jam",specs:[["Players","16–35"],["Play time","48 hours"],["Mode","Co-op, teams up to 4"],["Where","Tirana"],["Next","29 Jan–1 Feb 2027"]],
-about:"Organized by the Albanian Gaming Community, Game Jam Albania is a hands-on opportunity to meet other creators, experiment with ideas, and build a game together. Teams work from a shared prompt and develop a prototype during the jam.",
-who:"Young people aged 16–35 interested in games, including developers, designers, artists, writers, musicians, and first-time jammers.",
-action:"Participants form teams, develop their game concepts, and get support from mentors. The jam concludes with teams presenting their work to the community.",
-steps:["Discover the secret theme","Form your team","Build with mentors","Playtest","Present your game"],
-achs:[["150+","jammers in 2025"],["27","games shipped in 2025"],["~40%","women participants"],["12","mentors from the region"],["4","international jury members"],["Gamescom","trip for the 2024 winners"]],
-photos:[["gj3-edition-backdrop","Game Jam 3.0 backdrop","October 2025, Tirana"],["gj3-stage-storybook-presentation","Teams presenting","Game Jam 3.0 showcase"],["jammers-coding-film","Heads down","48 hours of building"],["gj3-participants-evening","Jam night","Snacks, energy drinks, ideas"]],
-next:"Game Jam Albania 4.0 is planned for 29 January–1 February 2027 in Tirana. Follow AGC for registration details and updates.",
+"game-jam":{name:"Game Jam Albania",short:"Make a game in 48 hours with a team, a secret theme, and mentors at your side.",status:"soon",hero:"Make a game. Find your team. Bring an idea to life.",sub:"Game Jam Albania is the country’s biggest yearly gathering for making games. Game Jam Albania 4.0 takes place 29 January–1 February 2027 in Tirana.",
+art:"jam",extra:"jam",specs:[["Players","16–35"],["Play time","48 hours"],["Mode","Co-op, teams up to 4"],["Where","Tirana"],["Next","29 Jan–1 Feb 2027"]],
+about:"What started as an experiment in 2023 is now Albania’s biggest yearly gathering for making games. Developers, artists, designers, writers, musicians, students and first-time creators get one challenge: build a game in 48 hours. Three editions in, hundreds of people have taken part, dozens of original games have been made, and mentors, jury members, studios and partners from Albania and the region have joined in.",
+who:"Young people aged 16–35 interested in games: developers, designers, artists, writers, musicians, producers and first-time jammers. You don’t need experience, only curiosity and the willingness to create. Come with a team or on your own, and we’ll help you find one.",
+action:"The jam opens with the secret theme. Teams of up to four brainstorm, build a playable game with mentors at their side, playtest it, and present it to the jury and the community at the closing showcase.",
+steps:["Register","Meet your team","Discover the secret theme","Build with mentors","Playtest","Present","Celebrate"],
+achs:[["3","editions since 2023"],["150+","jammers in 2025"],["27","games shipped in 2025"],["~40%","women participants"],["12","mentors from the region"],["4","international jury members"],["97%","of 3.0 jammers rated it excellent or very good"],["Gamescom","trip for the 2024 winners"]],achNote:"Game Jam Albania in numbers.",
+photos:[["gj3-winners-ceremony","Game Jam 3.0 awards","October 2025, Tirana"],["gj3-stage-storybook-presentation","Teams presenting","Game Jam 3.0 showcase"],["jammers-coding-film","Heads down","48 hours of building"],["gj3-participants-evening","Jam night","Snacks, energy drinks, ideas"],["game-jam-flag-cheers","Teamwork","Game Jam Albania"],["gj3-organizers-red-shirts","The crew","Game Jam 3.0 organisers and volunteers"],["team-selfie-gamescom","Gamescom","With the Game Jam 2.0 winners, 2024"],["gj3-edition-backdrop","Game Jam 3.0","Coolab, Tirana"]],photoNote:"Moments from past jams",
+next:"Game Jam Albania 4.0 takes place 29 January–1 February 2027 in Tirana. Registration details are coming soon: join the AGC community list to hear first.",
 dates:[["29 Jan–1 Feb 2027","Game Jam Albania 4.0, Tirana"],["20 Feb 2027","Game Jam Playtest"]],
-partners:"Game Jam Albania is organized by AGC with support from mentors, partners, and the wider gaming community. Past supporters include EU Code Week, Junior Achievement of Albania, EU4Innovation, the Agency for the Creative Industries, Outerlynx, Tika Studio, LeFuture, Geekroom, and Coolab.",
-url:"https://gamejam.al",cta:["Everything about the jam lives on its own site","Past editions, the games, registration, and the Jammer Survival Guide.","Visit gamejam.al ↗","ext"],simple:1},
-"gameon":{name:"GameON: From Players to Creators",short:"Go from playing games to making them, with Unity, mentors, and a national showcase.",status:"soon",hero:"Play games. Learn how to make them.",sub:"GameON helps young people in Albania take their interest in games from playing to creating.",
+partners:"Game Jam Albania is organized by AGC with mentors, partners and the wider gaming community. Past supporters include EU Code Week, Junior Achievement of Albania, EU4Innovation, the Agency for the Creative Industries, C4Communities, Outerlynx, Tika Studio, LeFuture, Geekroom and Coolab.",
+url:"https://gamejam.al",urlLabel:"Visit gamejam.al ↗",cta:["Ready to build your next game?","Game Jam Albania 4.0: 29 January–1 February 2027, Tirana. Get the registration details first.","Get updates","join"]},
+"gameon":{name:"GameON: From Players to Creators",liveNote:"Live · applications open 14 Dec",short:"Go from playing games to making them, with Unity, mentors, and a national showcase.",status:"live",hero:"Play games. Learn how to make them.",sub:"GameON helps young people in Albania take their interest in games from playing to creating.",
 art:"on",specs:[["Players","15–30"],["Play time","Dec 2026–Jun 2027"],["Mode","Solo, then teams"],["Where","Tirana, Vlora, Kukës + online"],["Next","Registration 14 Dec"]],
 about:"GameON: From Players to Creators builds practical skills in game development, digital content, and game entrepreneurship. Participants will work with tools such as Unity and learn from examples across the U.S. gaming industry.",
 who:"Young people aged 15–30, including high school and university students, young professionals, and aspiring tech creators interested in gaming and esports.",
@@ -920,6 +943,24 @@ dates:[["19 Dec 2026","Getting Started with Unity, Coolab"],["29 Jan–1 Feb 202
 partners:"A collaboration between the Albanian Gaming Community, ONE, and Coolab.",
 cta:["Join an upcoming activity","Tell us you’re interested and we’ll send you the details.","Get involved","join"]}
 };
+const EDITIONS=[
+{k:"1.0",yr:2023,theme:"Dreams",nums:[["60+","participants"],["10","teams"],["9","games"],["10","regional mentors"]],text:"The first Game Jam Albania set out to prove something simple: Albania has people who want to make games. For many it was their first game, their first team, or the first time they met others who wanted to make games. It was the start of a community.",win:"1st place: Dreamwalker",link:"https://itch.io/jam/game-jam-tirana/entries"},
+{k:"2.0",yr:2024,theme:"Once Upon a Time",nums:[["100+","participants"],["12","regional mentors"],["Gamescom","trip for the winners"]],text:"Game Jam came back bigger, with school sessions, workshops, mentoring and a public awards ceremony. The winning team took an Albanian-made game to Gamescom 2024 in Germany.",win:"1st place: In Memory of Guadalupe",link:"https://itch.io/jam/game-jam-tirana-20/entries"},
+{k:"3.0",yr:2025,theme:"Only one rule",nums:[["150+","participants"],["29","teams"],["27","games submitted"],["15","volunteers"]],text:"Bigger and more international, as part of EU Code Week 2025. Teams came from Albania, Kosovo and North Macedonia, with 12 mentors and a jury from four countries. Returning jammers brought stronger teams, and newcomers built their first games.",win:"Winners: ApeMafia, Kuzat, Made in Korça",link:"https://itch.io/jam/game-jam-3-0/entries"},
+{k:"4.0",yr:2027,theme:"Secret",lock:1,nums:[["29 Jan","–1 Feb 2027"],["?","theme revealed at the opening"]],text:"The next level: four days in Tirana, 29 January to 1 February 2027. Registration details are coming soon.",win:"Your team, maybe?"}];
+const GAMES=[
+["Dreamwalker","1.0 · Dreams","1st place 1.0. Lemmings meets Monument Valley: guide sleepwalkers safely to bed.","https://prisma-games-llc.itch.io/dreamwalker",1],
+["Rebirth","1.0 · Dreams","A first-person game about grief and loss, made in Unity.","https://aleks-p.itch.io/rebirth",1],
+["In Memory of Guadalupe","2.0 · Once Upon a Time","1st place 2.0. Gather flowers, candles and keepsakes in your grandma’s home to build an altar on the Day of the Dead.","https://itch.io/jam/game-jam-tirana-20/entries",2],
+["The Tales Experiment","2.0 · Once Upon a Time","Reverse time to solve puzzles in an eerie lab of broken fairy tales. Made in Unreal Engine 5.","https://itch.io/jam/game-jam-tirana-20/entries",2],
+["Quest for the Golden Jam","2.0 · Once Upon a Time","A Time Templar jumps between 1924, 2024 and 3024 to beat platforming challenges.","https://itch.io/jam/game-jam-tirana-20/entries",2],
+["Na ishte një shumëzim","2.0 · Once Upon a Time","A multiplication sign escapes Tirana’s park at dusk. A pun on “herë”, which means both “time” and “times”.","https://teamcloud.itch.io/cloudshumezimi",2],
+["The Three Brother Pigs","2.0 · Once Upon a Time","You’re the wolf hired to take down the pigs’ houses. Made with Unity, Blender and BeepBox.","https://nova0a.itch.io/the-three-little-pigs",2],
+["Curse of the Lost Loves","2.0 · Once Upon a Time","A pixelated ogre cracks door passcodes to find his love.","https://eziodafirenze.itch.io/curse-of-the-lost-loves",2],
+["All 27 games from 3.0","3.0 · Only one rule","Browse every game made at Game Jam Albania 3.0, including the winners ApeMafia, Kuzat and Made in Korça.","https://itch.io/jam/game-jam-3-0/entries",3]];
+const TIPS=["Set a goal for yourself","Learn from other jammers","Make a game you can finish","Keep it simple, seriously","Brainstorm after the theme","Prepare your tools","Use version control","Build smart, not perfect","Get a playable prototype ASAP","Playtest, playtest, playtest","Finish early","Have fun"];
+const MENTORS=["Kastriot Parduzi","Berat Hasani","Fatjon Gjata","Vangjus Premti","Ronaldo Cala","Renato Toni","Nertil Zhuri","Ivana Jovičić","Besmir Kthupi","Agnesa Belegu","Ivan Brankovic"];
+const JURY=[["Milica Todorovic","Serbia"],["Arianna Lona","Italy"],["Genc Buxhelli","Canada"],["Carolina Queiroz","Brazil"]];
 const QUOTES=[
 ["Soni Seli · winner 2.0","Hearing our game announced as the winner was surreal, and the opportunity to go to Gamescom 2024 was a dream come true."],
 ["Kristina Culaj · jammer 1.0 + 2.0","It’s a place where I’ve learned, met incredible people, created alongside passionate minds, and had a lot of fun in the process… I make sure to plan my calendar so I never miss the next one."],
@@ -951,7 +992,7 @@ function boxArt(k){
  else{bg="#00DDEB";body=`<rect x="20" y="58" width="88" height="6" fill="#111A3A"/>${spr(person("b"),22,22,4)}${spr(person("p"),54,18,4)}${spr(person("o"),86,22,4)}${spr(S.pad.slice(0,6).map(r=>r),46,52,1.5)}`}
  return `<svg viewBox="0 0 128 72" shape-rendering="crispEdges" aria-hidden="true"><rect width="128" height="72" fill="${bg}"/>${body}</svg>`;
 }
-const badge=s=>s==="live"?`<span class="badge b-live"><i></i>Live · ongoing</span>`:`<span class="badge b-soon">Loading… coming soon</span>`;
+const badge=(s,n)=>s==="live"?`<span class="badge b-live"><i></i>${n||"Live · ongoing"}</span>`:`<span class="badge b-soon">Loading… coming soon</span>`;
 const cartHTML=(k,p,tag="a")=>`<${tag} class="cart${k==="gameon"?" cart-gon":""}" ${tag==="a"?`href="#${k}"`:""} aria-label="${esc(p.name)}"><div class="sticker">${badge(p.status)}</div><div class="cart-body"><div class="px" style="color:#9aa6d8;font-size:11px">AGC · ${k==="game-jam"?"GJA-04":k==="gameon"?"GON-01":"CTM-01"}</div><div class="cart-label">${boxArt(p.art)}<h3>${esc(p.name)}</h3><p>${esc(p.short)}</p></div><div class="cart-foot"><span>${esc(p.specs[0][1])} · ${esc(p.specs[1][1])}</span><span>${tag==="a"?"Insert →":""}</span></div></div><div class="ridges"></div></${tag}>`;
 const ph=(f,t,s,ar="4/3",dt=0)=>`<figure class="ph${dt?" dt":""}"><div class="in" style="aspect-ratio:${ar}"${dt?' tabindex="0"':""}><img src="assets/photos/${f}.jpg" alt="${esc(t)}, ${esc(s)}" decoding="async" data-dither${dt?' data-mode="dt"':""}></div><figcaption><b>${esc(t)}</b> · ${esc(s)}</figcaption></figure>`;
 
@@ -961,8 +1002,11 @@ $("#carts").innerHTML=ORDER.map(k=>cartHTML(k,P[k])).join("");
 $("#moments").innerHTML=MOMENTS.map((m,i)=>ph(m[0],m[1],m[2],i===0?"16/9":i===1?"3/4":"4/3",1)).join("");
 $("#areas").innerHTML=AREAS.map(a=>`<div class="area">${icon7(a[0])}<h3>${a[1]}</h3><p>${a[2]}</p></div>`).join("");
 $("#journey").innerHTML=JOURNEY.map(j=>`<div class="jrow"><div class="yr">${j[0]}</div><ul>${j[1].map(x=>`<li>${esc(x)}</li>`).join("")}</ul>${ph(j[2][0],j[2][1],j[2][2],"4/3",1)}</div>`).join("");
-const SOC={instagram:["Instagram",["..111....",".1111111.","11.....11","1..111..1","1.1...1.1","1..111..1","11.....11",".1111111."]],linkedin:["LinkedIn",["...111...","..1...1..","111111111","1.......1","1111.1111","1.......1","1.......1","111111111"]],email:["Email",["111111111","11.....11","1.1...1.1","1..1.1..1","1...1...1","1.......1","111111111"]],discord:["Discord",["..11111..",".1111111.","1.11.1111","111111.11","1111.1111","11.....11"]]};
-const socSvg=m=>`<svg viewBox="0 0 9 ${m.length}" shape-rendering="crispEdges" aria-hidden="true">${m.map((r,y)=>[...r].map((c,x)=>c==="1"?`<rect x="${x}" y="${y}" width="1" height="1" fill="currentColor"/>`:"").join("")).join("")}</svg>`;
+const SOC={instagram:["Instagram",'<rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/>'],
+linkedin:["LinkedIn",'<rect x="2.5" y="2.5" width="19" height="19" rx="3" fill="currentColor"/><g fill="#10173a"><rect x="6" y="10" width="2.8" height="8"/><circle cx="7.4" cy="6.9" r="1.65"/><path d="M11 10h2.7v1.2c.5-.8 1.5-1.45 2.9-1.45 2.3 0 3.4 1.4 3.4 4V18h-2.8v-3.9c0-1.3-.45-2.1-1.6-2.1-1.2 0-1.8.85-1.8 2.1V18H11z"/></g>'],
+email:["Email",'<rect x="2.5" y="5" width="19" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 6.5l8.5 6.6 8.5-6.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>'],
+discord:["Discord",'<path fill="currentColor" d="M19.3 5.6A16 16 0 0 0 15.4 4.4l-.5 1a14.6 14.6 0 0 0-5.8 0l-.5-1a16 16 0 0 0-3.9 1.2C2.2 9.3 1.6 12.9 1.9 16.5a16 16 0 0 0 4.8 2.4l1-1.6c-.6-.2-1.1-.5-1.6-.8l.4-.3a11.4 11.4 0 0 0 9.9 0l.4.3c-.5.3-1 .6-1.6.8l1 1.6a16 16 0 0 0 4.8-2.4c.4-4.2-.6-7.8-2.7-10.9zM8.7 14.3c-.95 0-1.75-.9-1.75-2s.78-2 1.75-2 1.77.9 1.75 2c0 1.1-.78 2-1.75 2zm6.6 0c-.95 0-1.75-.9-1.75-2s.78-2 1.75-2 1.77.9 1.75 2c0 1.1-.78 2-1.75 2z"/>']};
+const socSvg=m=>`<svg viewBox="0 0 24 24" aria-hidden="true">${m}</svg>`;
 $("#socials").innerHTML=Object.entries(SOC).map(([k,v])=>`<button class="soc${k==="discord"?" discord":""}" ${k==="discord"?'id="discord"':`data-link="${k}"`} aria-label="${v[0]}" title="${v[0]}">${socSvg(v[1])}</button>`).join("");
 {let qi=0,qt;const qs=QUOTES;$("#fqdots").innerHTML=qs.map((q,i)=>`<button aria-label="Quote ${i+1}" aria-pressed="${i===0}"></button>`).join("");
 const setQ=i=>{qi=(i+qs.length)%qs.length;$("#fqwho").textContent=qs[qi][0];$("#fqtext").textContent="“"+qs[qi][1]+"”";$$("#fqdots button").forEach((b,j)=>b.setAttribute("aria-pressed",j===qi))};
@@ -972,12 +1016,22 @@ const nx=()=>{setQ(qi+1);beep(660,.05);auto()};$("#fqbox").addEventListener("cli
 
 const trophy=(locked)=>`<svg viewBox="0 0 9 9" shape-rendering="crispEdges" aria-hidden="true">${locked?spr(S.lock,0,0,1):spr(S.trophy,0,0,1)}</svg>`;
 function renderProgram(k){const p=P[k];const go=p.cta[3]==="join"?`href="#home" data-go="join"`:p.cta[3]==="ext"?`href="${p.url}" target="_blank" rel="noopener"`:`href="#${p.cta[3]}"`;
-if(p.simple){$("#prog").innerHTML=`<section class="band blue"><div class="wrap pback"><div>${cartHTML(k,p,"div")}</div><div><div class="crumb"><a href="#home">Home</a> / ${esc(p.name)}</div>${badge(p.status)}<h1 data-decode style="margin-top:16px">${esc(p.hero)}</h1><p class="lead">${esc(p.sub)}</p><div class="ctas"><a class="btn pri" ${go} data-snd>${esc(p.cta[2])}</a></div></div></div></section><div class="qilim move" aria-hidden="true"></div>
-<section class="band"><div class="wrap"><div class="specs" aria-label="At a glance">${p.specs.map(s=>`<div><span>${esc(s[0])}</span><b>${esc(s[1])}</b></div>`).join("")}</div><div class="two" style="margin-top:44px"><div><h2>About the jam</h2><p>${esc(p.about)}</p></div><div><h2>Who it’s for</h2><p>${esc(p.who)}</p></div></div></div></section>
-<section class="band ctaband"><div class="wrap"><div><h2>${esc(p.cta[0])}</h2><p>${esc(p.cta[1])}</p></div><a class="btn pri" ${go} data-snd>${esc(p.cta[2])}</a></div></section>`;paintQ();return}
+let extra="";
+if(p.extra==="jam"){
+extra=`<section class="band"><div class="wrap"><div class="sec-head"><div><div class="eyebrow">Level select</div><h2>Every edition so far</h2></div><p class="muted">Pick a level to see its theme, numbers and winners.</p></div>
+<div class="levels" role="group" aria-label="Editions">${EDITIONS.map((e,i)=>`<button class="lvl${e.lock?" lock":""}" data-lvl="${i}" aria-pressed="${i===3}"><span class="px">Game Jam ${e.k}</span><b>${e.yr}</b><span>Theme: ${e.lock?"secret":esc(e.theme)}</span></button>`).join("")}</div>
+<div class="lvl-panel" id="lvlp"></div></div></section>
+<section class="band alt"><div class="wrap"><div class="sec-head"><div><div class="eyebrow">Game shelf</div><h2>Made in 48 hours</h2></div><div class="shelf-nav"><button class="ic" id="shl" aria-label="Previous games">←</button><button class="ic" id="shr" aria-label="Next games">→</button></div></div>
+<div class="shelf" id="shelf" tabindex="0" aria-label="Games made at Game Jam Albania">${GAMES.map(g=>`<article class="game"><div class="spine e${g[4]}"><span class="px">GJ ${esc(g[1].split(" · ")[0])}</span><span>${esc(g[1].split(" · ")[1])}</span></div><div class="b"><h3>${esc(g[0])}</h3><p>${esc(g[2])}</p><a href="${g[3]}" target="_blank" rel="noopener">Play on itch.io ↗</a></div></article>`).join("")}</div></div></section>
+<section class="band"><div class="wrap"><div class="sec-head"><div><div class="eyebrow">Jammer survival guide</div><h2>12 tips for 48 hours</h2></div><p class="muted">Your goal isn’t to build everything. It’s to finish something worth playing.</p></div>
+<div class="jtips">${TIPS.map(t=>`<div class="jtip">${esc(t)}</div>`).join("")}</div>
+<div class="tiplines"><p><b>Start:</b> theme, brainstorm, pick one idea, find the core mechanic.</p><p><b>Middle:</b> get the core loop playable fast, then build and playtest.</p><p><b>End:</b> stop adding features, fix bugs, upload early and check your build works.</p></div></div></section>
+<section class="band alt"><div class="wrap people"><div><div class="eyebrow">Mentors</div><h2>Help at every table</h2><p class="muted">Game Jam 3.0 mentors from Albania and the region.</p><div class="names">${MENTORS.map(n=>`<span>${esc(n)}</span>`).join("")}</div></div>
+<div><div class="eyebrow">Jury</div><h2>An international jury</h2><p class="muted">Game Jam 3.0 jury.</p><div class="names">${JURY.map(j=>`<span>${esc(j[0])}<small>${esc(j[1])}</small></span>`).join("")}</div></div></div></section>
+<section class="band"><div class="wrap"><div class="eyebrow">Player voices</div><h2>What jammers say</h2><div class="quotes">${QUOTES.map(q=>`<div class="dbox"><span class="who">${esc(q[0])}</span><p>${esc(q[1])}</p></div>`).join("")}</div></div></section>`;}
 $("#prog").innerHTML=`<section class="band blue"><div class="wrap pback">
 <div>${cartHTML(k,p,"div")}</div>
-<div><div class="crumb"><a href="#home">Home</a> / Programs / ${esc(p.name)}</div>${badge(p.status)}<h1 data-decode style="margin-top:16px">${esc(p.hero)}</h1><p class="lead">${esc(p.sub)}</p><div class="ctas"><a class="btn pri" ${go} data-snd>${esc(p.cta[2])}</a></div></div>
+<div><div class="crumb"><a href="#home">Home</a> / Programs / ${esc(p.name)}</div>${badge(p.status,p.liveNote)}<h1 data-decode style="margin-top:16px">${esc(p.hero)}</h1><p class="lead">${esc(p.sub)}</p><div class="ctas"><a class="btn pri" ${go} data-snd>${esc(p.cta[2])}</a>${p.url&&p.cta[3]!=="ext"?`<a class="btn sec" href="${p.url}" target="_blank" rel="noopener">${esc(p.urlLabel||"Website ↗")}</a>`:""}</div></div>
 </div></section><div class="qilim move" aria-hidden="true"></div>
 <section class="band"><div class="wrap">
 <div class="specs" aria-label="At a glance">${p.specs.map(s=>`<div><span>${esc(s[0])}</span><b>${esc(s[1])}</b></div>`).join("")}</div>
@@ -987,10 +1041,14 @@ $("#prog").innerHTML=`<section class="band blue"><div class="wrap pback">
 <section class="band alt"><div class="wrap"><div class="sec-head"><div><div class="eyebrow">Achievements</div><h2>Highlights</h2></div>${p.achNote?`<p class="muted">${esc(p.achNote)}</p>`:""}</div>
 <div class="achs">${p.achs.map(a=>`<div class="ach${a[2]?" locked":""}">${trophy(a[2])}<div><b>${esc(a[0])}</b><span>${esc(a[1])}</span></div></div>`).join("")}</div></div></section>
 ${p.photos?`<section class="band"><div class="wrap"><div class="sec-head"><div><div class="eyebrow">Screenshots</div><h2>${esc(p.photoNote||"From the program")}</h2></div></div><div class="gallery">${p.photos.map(x=>ph(x[0],x[1],x[2])).join("")}</div></div></section>`:""}
+${extra}
 <section class="band"><div class="wrap two"><div><h2>Next level</h2><p>${esc(p.next)}</p><div class="tl" style="margin-top:20px">${p.dates.map(d=>`<div><b>${esc(d[0])}</b><span class="muted">${esc(d[1])}</span></div>`).join("")}</div>${p.contact?`<p class="note">${esc(p.contact)}</p>`:""}</div><div><h2>Partners and support</h2><p>${esc(p.partners)}</p>${p.legal?`<p class="note">${esc(p.legal)}</p>`:""}</div></div></section>
 <section class="band ctaband"><div class="wrap"><div><h2>${esc(p.cta[0])}</h2><p>${esc(p.cta[1])}</p></div><a class="btn pri" ${go} data-snd>${esc(p.cta[2])}</a></div></section>`;
 paintQ();
-
+if(p.extra==="jam"){const show=i=>{const e=EDITIONS[i];$$("[data-lvl]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lvl==i));$("#lvlp").innerHTML=`<div><span class="px" style="color:var(--cyanT)">Game Jam ${e.k} · ${e.yr}</span><h3 style="font-size:24px;margin-top:8px">Theme: ${e.lock?"secret until the opening":esc(e.theme)}</h3><p>${esc(e.text)}</p>${e.link?`<a href="${e.link}" target="_blank" rel="noopener">See all ${e.k} games on itch.io ↗</a>`:""}</div><div><div class="nums">${e.nums.map(n=>`<div><b>${esc(n[0])}</b><span>${esc(n[1])}</span></div>`).join("")}</div><span class="badge ${e.lock?"b-soon":"b-live"}">${esc(e.win)}</span></div>`;beep(520+i*90,.06)};
+$$("[data-lvl]").forEach(b=>b.addEventListener("click",()=>show(+b.dataset.lvl)));show(3);
+const sh=$("#shelf");$("#shl").onclick=()=>sh.scrollBy({left:-290,behavior:reduce?"auto":"smooth"});$("#shr").onclick=()=>sh.scrollBy({left:290,behavior:reduce?"auto":"smooth"});
+sh.addEventListener("keydown",e=>{if(e.key==="ArrowRight")sh.scrollBy({left:290});if(e.key==="ArrowLeft")sh.scrollBy({left:-290})});}
 }
 
 /* photos: resolve from small pixels on scroll; about sections use the cobalt pixel style with hover reveal */
@@ -1185,7 +1243,7 @@ const lv=n=>`<span class="lv">${Array.from({length:n},(_,i)=>`<i style="height:$
 gq("#groute").innerHTML=`<div class="h" aria-hidden="true"></div>`+STG.map(x=>`<div class="h">${lv(x[3])}<span class="when">${x[0]}</span><b>${x[1]}</b><p>${x[2]}</p></div>`).join("")
 +`<div class="demo">${lv(5)}<span class="when">${GON.when.demo} · Tirana</span><b>National showcase</b><p>The program closes in Tirana with the national showcase of the games built in GameON.</p></div>`
 +cities.map(([c,ac])=>`<div class="city"><b>${c}</b><small>American Corner ${ac}</small></div>`+[GON.days[c]||"Date TBA","100 places","Selected teams",GON.builds[c]||"Date TBA"].map((t,i)=>`<div class="cell${i===0?" first":""}"><i></i><span>${t}</span></div>`).join("")).join("");
-window.gonTop=()=>{const el=gq("#gcart");if(el&&!el.innerHTML){el.innerHTML=cartHTML("gameon",P.gameon,"div");gq("#gbadge").innerHTML=badge(P.gameon.status)}};
+window.gonTop=()=>{const el=gq("#gcart");if(el&&!el.innerHTML){el.innerHTML=cartHTML("gameon",P.gameon,"div");gq("#gbadge").innerHTML=badge(P.gameon.status,P.gameon.liveNote)}};
 const dayW=gq('[data-g="day"]');
 function dayOpts(){const cr=true;const cur=val("day");
 dayW.innerHTML=cities.map(([c])=>`<label class="gopt"><input type="radio" name="day" value="${c}"${cur===c?" checked":""}><span>${c} · ${GON.days[c]||TBA}</span></label>`).join("")+(cr?`<label class="gopt"><input type="radio" name="day" value="none"${cur==="none"?" checked":""}><span>I can’t attend any of these dates</span></label>`:"")}

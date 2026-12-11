@@ -10,7 +10,7 @@
 <meta property="og:type" content="website">
 <meta property="og:image" content="assets/photos/gj3-winners-ceremony.jpg">
 <meta name="theme-color" content="#124BD8">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Crect width='8' height='8' fill='%23124BD8'/%3E%3Cpath fill='%23fff' d='M1 6h1V3h1V2h2v1h1v3h1V2H6V1H2v1H1z'/%3E%3Crect x='5' y='5' width='2' height='1' fill='%23A5F500'/%3E%3C/svg%3E">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <script>window.AGC_API="https://agc-admin.lovable.app/api/public";</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -584,6 +584,27 @@ background:var(--gI);color:var(--gN);font:17px/1.6 Archivo,"Space Grotesk",syste
 
 .gl[hidden]{display:none}
 
+.gdob{display:grid;grid-template-columns:.8fr 1.4fr 1fr;gap:8px}
+.gtag{display:inline-block;background:var(--gG);color:var(--gN);font:800 11px/1 Archivo,sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:5px 7px;margin-right:6px;vertical-align:2px}
+/* same look in Chrome, Safari and Firefox */
+#gon{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+#gf input,#gf select,#gf textarea{-webkit-appearance:none;-moz-appearance:none;appearance:none;border-radius:0;box-shadow:none;font-family:Archivo,"Space Grotesk",system-ui,sans-serif}
+#gf select{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M0 0h12L6 8z' fill='%230A3161'/%3E%3C/svg%3E") no-repeat right 14px center;padding-right:38px;cursor:pointer}
+#gf select::-ms-expand{display:none}
+#gf input::placeholder,#gf textarea::placeholder{color:#8090ab;opacity:1}
+#gf input[type=checkbox]{-webkit-appearance:none;appearance:none;width:22px;height:22px;border:2px solid #9aa8c0;background:#fff;display:inline-grid;place-content:center;cursor:pointer}
+#gf input[type=checkbox]:checked{background:var(--gN);border-color:var(--gN)}
+#gf input[type=checkbox]:checked::after{content:"";width:10px;height:6px;border:solid var(--gG);border-width:0 0 3px 3px;transform:rotate(-45deg) translate(1px,-1px)}
+
+/* partner band v3 (reference layout): navy, Embassy left, disclaimer centre, American Spaces right */
+.gpart{background:var(--gN);border-top:0;padding:30px 0}
+.gpart .glogos{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(20px,4vw,56px);align-items:center;border:0}
+.gpart .gl{min-height:0;padding:0;background:none}
+#logo-embassy img{height:clamp(80px,9vw,112px);width:auto;max-width:none;max-height:none}
+#logo-spaces img{height:clamp(84px,9.5vw,118px);width:auto;max-width:none;max-height:none}
+.gpart .gdisc2{margin:0 auto!important;color:#fff;font-weight:400;font-size:15px;line-height:1.5;text-align:center;max-width:62ch}
+@media(max-width:760px){.gpart .glogos{grid-template-columns:1fr 1fr;justify-items:center}.gpart .gdisc2{grid-column:1/-1;grid-row:2}}
+
 </style>
 </head>
 <body>
@@ -728,31 +749,31 @@ background:var(--gI);color:var(--gN);font:17px/1.6 Archivo,"Space Grotesk",syste
 </div></section><div class="qilim move" aria-hidden="true"></div>
 
 <section class="band gspecs"><div class="wrap">
-<div class="specs" aria-label="At a glance"><div><span>Cost</span><b>Free of charge</b></div><div><span>Players</span><b>Ages 15–30, living in Albania</b></div><div><span>Where</span><b>American Corners in Tirana, Vlora and Kukës</b></div><div><span>Experience</span><b>None needed</b></div><div><span>Creator Track</span><b>About 40 places</b></div></div>
+<div class="specs" aria-label="At a glance"><div><span>Cost</span><b>Free, no experience needed</b></div><div><span>Players</span><b>Ages 15–30, living in Albania</b></div><div><span>Where</span><b>American Corners in Tirana, Vlora and Kukës</b></div><div><span>Creator Lab</span><b>100 places in each city</b></div><div><span>Creator Track</span><b>40 places in total</b></div></div>
 </div></section>
 
 <section class="gsec groute-sec" id="g-how"><div class="gw">
 <div class="ghead"><div><div class="geye">How it works</div><h2>Four levels. Three cities. One Demo Day.</h2></div><p class="gmuted">Every city runs its own Discovery Day, Creator Lab group and teams. At the end, all three cities meet in Tirana.</p></div>
 <div class="groute" id="groute"></div>
-<p class="gnote">Everyone applies with one form and starts with the Discovery Day and the online bootcamp; participants for the hands-on Creator Track are selected from there. Exact dates and venues are confirmed with the American Corners and sent to everyone who registers.</p>
+<p class="gnote">Everyone applies with one form and joins the Discovery Day in their city. Up to 100 participants per city continue to the Creator Lab, and 40 participants in total from all three cities are selected for the hands-on Creator Track. Exact dates and venues are confirmed with the American Corners and sent to everyone who registers.</p>
 </div></section>
 
 <section class="gsec" style="padding-top:0"><div class="gw">
 <div class="g3">
-<div class="gcard"><h3>Who can apply</h3><ul class="glist"><li>Young people aged 15 to 30 living in Albania</li><li>High school and university students, young professionals, and aspiring developers, artists, designers, storytellers, producers and tech entrepreneurs</li><li>No experience needed. Coding is one path: games also need artists, designers, writers, sound creators and organisers</li><li>Under 18? You’ll need consent from a parent or guardian</li></ul></div>
-<div class="gcard"><h3>What you get</h3><ul class="glist"><li>Practical skills in game development, digital content, game business and pitching</li><li>Mentoring from game developers and industry professionals</li><li>A playable prototype for your portfolio</li><li>Hands-on experience with U.S. technology, tools and industry practices</li><li>A place in the Albanian Gaming Community and its game jams and events</li><li>A certificate for completing the Creator Track</li></ul></div>
-<div class="gcard alt"><h3>What we ask</h3><ul class="glist"><li>Attend the Creator Lab sessions and complete the assignments, about 4–6 hours a week for 4 weeks</li><li>Work actively with your team during the two-month Challenge</li><li>Join the Build Day and Demo Day</li><li>Access to a computer that can run Unity. If that’s a barrier, tell us in the form</li></ul></div>
+<div class="gcard"><h3>Who can apply</h3><ul class="glist"><li>Young people aged 15 to 30 living in Albania</li><li>High school and university students, young professionals, and aspiring developers, artists, designers, storytellers, producers and tech entrepreneurs</li><li>No experience needed. Coding is one path: games also need artists, designers, writers, sound creators and organisers</li></ul></div>
+<div class="gcard"><h3>What you get</h3><ul class="glist"><li>Practical skills in game development, digital content, game business and pitching</li><li>Mentoring on game design and the gaming industry</li><li>Hands-on experience with U.S. technology, tools and industry practices</li><li>A place in the Albanian Gaming Community and its game jams and events</li><li>A certificate for completing the Creator Track</li></ul></div>
+<div class="gcard alt"><h3>What we ask</h3><ul class="glist"><li>Attend the Creator Lab sessions in February and complete the assignments, about 4–6 hours a week</li><li>If you’re selected for the Creator Track, work actively with your team for two months, March to April</li><li>Join the Build Day and Demo Day</li><li>Access to a computer that can run Unity. If that’s a barrier, tell us in the form</li></ul></div>
 </div>
-<div class="gsel"><div><div class="geye">Selection</div><h2>How we choose the Creator Track.</h2></div><div><p>The ~40 Creator Track places are awarded on merit: motivation, commitment and availability, and skills or clear potential in at least one game-development role.</p><p>We aim for a mix of roles (programming, art, design, sound, storytelling and production) so every team can finish a game, and for participants from all three cities. Everyone who applies hears back by email.</p></div></div>
+<div class="gsel"><div><div class="geye">Selection</div><h2>How we choose the Creator Track.</h2></div><div><p>Up to 100 participants in each city join the Creator Lab, the online bootcamp in February. From them, 40 participants in total from all three cities are selected for the hands-on Creator Track, on merit: motivation, commitment and availability, progress in the Creator Lab, and skills or clear potential in at least one game-development role.</p><p>We aim for a mix of roles (programming, art, design, sound, storytelling and production) so every team can finish a game, and for participants from all three cities. Everyone who applies hears back by email.</p></div></div>
 </div></section>
 
 <section class="gsec" id="g-apply" style="background:#e9ecf2"><div class="gw gapply">
 <div class="gside">
 <div class="geye">Apply</div><h2>Join GameON.</h2>
 <p class="gmuted">One form for the whole program. It takes about 10 minutes.</p>
-<div class="paths"><div><b>1. Apply</b><span class="gmuted">Tell us about you and your game idea</span></div><div><b>2. Discovery Day and online bootcamp</b><span class="gmuted">Everyone starts here</span></div><div><b>3. Hands-on Creator Track</b><span class="gmuted">Participants are selected to build a game with a team and mentors</span></div></div>
+<div class="paths"><div><b>1. Apply and join the Discovery Day</b><span class="gmuted">In your city: Tirana, Vlora or Kukës</span></div><div><b>2. Creator Lab, February</b><span class="gmuted">Online bootcamp, 100 places in each city</span></div><div><b>3. Creator Track, March–April</b><span class="gmuted">40 selected participants build a game in teams, with mentors</span></div></div>
 <div class="gdl" id="gdl"></div>
-<p class="gnote">Questions? Write to <a href="mailto:hello@agc.al">hello@agc.al</a> or the GameON coordinator, Lorena Gjana, at <a href="mailto:lorena.gjana@gmail.com">lorena.gjana@gmail.com</a>.</p>
+<p class="gnote">Questions? Write to <a href="mailto:hello@agc.al">hello@agc.al</a>.</p>
 </div>
 <div class="gform" id="gbox">
 <ol class="gprog" id="gprog" aria-hidden="true"></ol>
@@ -762,32 +783,28 @@ background:var(--gI);color:var(--gN);font:17px/1.6 Archivo,"Space Grotesk",syste
 <fieldset data-s="about"><legend>About you</legend>
 <div class="g2"><div><label for="g-name">Full name</label><input type="text" id="g-name" autocomplete="name"><div class="gerr" data-e="g-name"></div></div>
 <div><label for="g-email">Email</label><input type="email" id="g-email" autocomplete="email"><div class="gerr" data-e="g-email"></div></div></div>
-<div class="g2"><div><label for="g-phone">Phone number <span class="opt">(WhatsApp if possible)</span></label><input type="tel" id="g-phone" autocomplete="tel" inputmode="tel" placeholder="+355 6X XXX XXXX"><div class="gerr" data-e="g-phone"></div></div>
-<div><label for="g-dob">Date of birth</label><input type="date" id="g-dob" autocomplete="bday"><div class="hint">To confirm you’re 15–30.</div><div class="gerr" data-e="g-dob"></div></div></div>
+<div class="g2"><div><label for="g-phone">Phone number <span class="opt">(WhatsApp if possible)</span></label><input type="tel" id="g-phone" autocomplete="tel" inputmode="tel" placeholder="+355 6X XXX XXXX"><div class="gerr" data-e="g-phone"></div></div><div></div></div>
+<div class="g2" style="grid-template-columns:1fr"><div style="max-width:440px"><span class="gq" id="q-dob">Date of birth</span><div class="gdob" role="group" aria-labelledby="q-dob"><select id="g-dd" aria-label="Day"><option value="">Day</option></select><select id="g-dm" aria-label="Month"><option value="">Month</option></select><select id="g-dy" aria-label="Year"><option value="">Year</option></select></div><div class="gerr" data-e="g-dob"></div></div></div>
 <div><span class="gq" id="q-sex">Sex <span class="opt">(optional, used only for anonymised reporting)</span></span><div class="gopts" role="radiogroup" aria-labelledby="q-sex" data-g="sex" data-t="radio" data-o="Female|Male|Prefer not to say"></div></div>
-<div><label for="g-res">City where you live</label><input type="text" id="g-res" autocomplete="address-level2" placeholder="e.g. Shkodër"><div class="gerr" data-e="g-res"></div></div>
-<div><span class="gq" id="q-corner">Which American Corner is closest to you?</span><div class="gopts" role="radiogroup" aria-labelledby="q-corner" data-g="corner" data-t="radio" data-o="Tirana|Vlorë|Kukës|None is close, I can join online or travel"></div><div class="gerr" data-e="corner"></div></div>
+<div><span class="gq" id="q-city">Which city are you in?</span><div class="gopts" role="radiogroup" aria-labelledby="q-city" data-g="corner" data-t="radio" data-o="Tirana|Vlorë|Kukës"></div><div class="hint">Your Discovery Day and program activities take place at the American Corner in this city.</div><div class="gerr" data-e="corner"></div></div>
 <div class="g2"><div><label for="g-status">Current status</label><select id="g-status"><option value="">Choose one</option><option>High school student</option><option>University student</option><option>Employed</option><option>Self-employed / freelancer</option><option>Not currently studying or working</option><option>Other</option></select><div class="gerr" data-e="g-status"></div></div>
 <div><label for="g-inst">School, university or workplace <span class="opt">(optional)</span></label><input type="text" id="g-inst" placeholder="And your field, if any"></div></div>
-<div><span class="gq" id="q-day">Which Discovery Day will you attend?</span><div class="gopts" role="radiogroup" aria-labelledby="q-day" data-g="day" data-t="radio"></div><div class="gerr" data-e="day"></div></div>
 </fieldset>
 
 <fieldset data-s="creator"><legend>Your game-making profile</legend>
-<p class="intro">Rough ideas are welcome. We look at motivation and creativity, not polish.</p>
+<p class="intro">At this stage everyone applies individually; teams are formed later in the program. Rough ideas are welcome. We look at motivation and creativity, not polish.</p>
 <div><span class="gq" id="q-roles">Which roles interest you most?</span><div class="gopts" role="group" aria-labelledby="q-roles" data-g="roles" data-t="checkbox" data-o="Programming|Game design|2D/3D art &amp; animation|UI/UX|Sound &amp; music|Storytelling &amp; writing|Production / project management|Marketing &amp; business|Not sure yet"></div><div class="gerr" data-e="roles"></div></div>
-<div><span class="gq" id="q-exp">Your experience in your main role</span><div class="gscale" role="radiogroup" aria-labelledby="q-exp" data-g="exp" data-t="radio" data-o="1|2|3|4|5"></div><div class="gscale"><span class="ends"><span>1 = complete beginner</span><span>5 = I’ve finished projects</span></span></div><div class="gerr" data-e="exp"></div></div>
+<div><span class="gq" id="q-exp">How much experience do you have with gaming and making games?</span><div class="gscale" role="radiogroup" aria-labelledby="q-exp" data-g="exp" data-t="radio" data-o="1|2|3|4|5"></div><div class="gscale"><span class="ends"><span>1 = I mostly just play</span><span>5 = I’ve made and finished games</span></span></div><div class="gerr" data-e="exp"></div></div>
 <div><span class="gq" id="q-tools">Which tools have you used? <span class="opt">(optional)</span></span><div class="gopts" role="group" aria-labelledby="q-tools" data-g="tools" data-t="checkbox" data-o="Unity|Unreal Engine|Godot|Roblox Studio|Scratch|Blender|Photoshop / Krita / Procreate|Figma|Audacity / FL Studio|None yet|Other"></div></div>
 <div><label for="g-jam">Have you taken part in a game jam or a team creative or tech project? <span class="opt">(optional)</span></label><textarea id="g-jam" placeholder="e.g. Game Jam Albania, hackathons, school projects"></textarea></div>
 <div><label for="g-port">Portfolio or work sample <span class="opt">(optional link)</span></label><input type="url" id="g-port" placeholder="GitHub, itch.io, ArtStation, Behance, Drive folder…"><div class="gerr" data-e="g-port"></div></div>
-<div><label for="g-why">Why do you want to join GameON, and what do you hope to do with what you learn? <span class="cnt" id="g-why-c">0 / 150 words</span></label><textarea id="g-why"></textarea><div class="gerr" data-e="g-why"></div></div>
-<div><label for="g-idea">Theme: “Build a Game Inspired by Your World”. Describe a game idea in 2–3 sentences.</label><textarea id="g-idea" placeholder="A puzzle game where you restore the colours of an old Kukës bazaar…"></textarea><div class="gerr" data-e="g-idea"></div></div>
-<div><span class="gq" id="q-team">Do you already have a team?</span><div class="gopts" role="radiogroup" aria-labelledby="q-team" data-g="team" data-t="radio" data-o="No, match me with a team|Yes"></div><div class="gerr" data-e="team"></div></div>
-<div id="g-mates-w" hidden><label for="g-mates">Teammates’ names <span class="opt">(each must apply individually)</span></label><input type="text" id="g-mates"></div>
+<div><label for="g-why">Why do you want to join GameON, and what do you hope to do with what you learn?</label><textarea id="g-why"></textarea><div class="gerr" data-e="g-why"></div></div>
+<div><label for="g-idea"><span class="gtag">Exercise</span> Theme: “Build a Game Inspired by Your World”. Describe a game idea in up to 5 sentences.</label><div class="hint" style="margin:-2px 0 8px">A short creative exercise to see how you think. There’s no right answer, and it doesn’t have to be the game you’ll build later.</div><textarea id="g-idea" rows="6" placeholder="A puzzle game where you restore the colours of an old Kukës bazaar…"></textarea><div class="gerr" data-e="g-idea"></div></div>
 </fieldset>
 
 <fieldset data-s="commit"><legend>Commitment and access</legend>
-<div><span class="gq" id="q-lab">Can you commit about 4–6 hours a week during the four-week Creator Lab (January 2027)?</span><div class="gopts" role="radiogroup" aria-labelledby="q-lab" data-g="lab" data-t="radio" data-o="Yes|Mostly|No"></div><div class="gerr" data-e="lab"></div></div>
-<div><span class="gq" id="q-chal">Can you work with your team for the two-month Challenge (February–March 2027)?</span><div class="gopts" role="radiogroup" aria-labelledby="q-chal" data-g="chal" data-t="radio" data-o="Yes|Mostly|No"></div><div class="gerr" data-e="chal"></div></div>
+<div><span class="gq" id="q-lab">Can you commit about 4–6 hours a week during the Creator Lab (February 2027)?</span><div class="gopts" role="radiogroup" aria-labelledby="q-lab" data-g="lab" data-t="radio" data-o="Yes|Mostly|No"></div><div class="gerr" data-e="lab"></div></div>
+<div><span class="gq" id="q-chal">If you’re selected for the Creator Track, can you work with a team for two months (March–April 2027)?</span><div class="gopts" role="radiogroup" aria-labelledby="q-chal" data-g="chal" data-t="radio" data-o="Yes|Mostly|No"></div><div class="gerr" data-e="chal"></div></div>
 <div><span class="gq" id="q-demo">Can you attend the in-person Build Day and Demo Day (April 2027)?</span><div class="gopts" role="radiogroup" aria-labelledby="q-demo" data-g="demo" data-t="radio" data-o="Yes|Not sure|No"></div><div class="gerr" data-e="demo"></div></div>
 <div><span class="gq" id="q-pc">Do you have access to a computer that can run Unity?</span><div class="gopts" role="radiogroup" aria-labelledby="q-pc" data-g="pc" data-t="radio" data-o="Yes, a laptop|Yes, a desktop|Only a shared or older computer|No, I’d need help"></div><div class="gerr" data-e="pc"></div></div>
 <div><span class="gq" id="q-en">How comfortable are you with learning materials in English?</span><div class="gscale" role="radiogroup" aria-labelledby="q-en" data-g="en" data-t="radio" data-o="1|2|3|4|5"></div><div class="gscale"><span class="ends"><span>1 = not comfortable</span><span>5 = very comfortable</span></span></div><div class="hint">This helps us plan support. It doesn’t affect selection.</div><div class="gerr" data-e="en"></div></div>
@@ -815,9 +832,10 @@ background:var(--gI);color:var(--gN);font:17px/1.6 Archivo,"Space Grotesk",syste
 </div>
 </div></section>
 
-<section class="gpart" aria-label="Program partners"><div class="gw">
-<div class="glogos"><div class="gl" id="logo-embassy"><span>U.S. Embassy Tirana logo</span></div><div class="gl" id="logo-spaces"><span>American Spaces logo (colour)</span></div></div>
-<p class="gdisc2">GameON is a collaboration between the U.S. Embassy Tirana, American Spaces in Albania and the Albanian Gaming Community.<br><small>This program was financially supported by a grant from the United States Department of State. The opinions, findings, and conclusions stated herein are those of the author(s) and do not necessarily reflect those of the United States Department of State.</small></p>
+<section class="gpart" aria-label="Program partners and funding"><div class="gw glogos">
+<div class="gl" id="logo-embassy"><img src="assets/partners/us-embassy-tirana-white.svg" alt="U.S. Embassy Tirana"></div>
+<p class="gdisc2">This program was financially supported by a grant from the United States Department of State. The opinions, findings, and conclusions stated herein are those of the author(s) and do not necessarily reflect those of the United States Department of State.</p>
+<div class="gl" id="logo-spaces"><img src="assets/partners/american-spaces-white.svg" alt="American Spaces"></div>
 </div></section>
 </main>
 
@@ -906,11 +924,11 @@ const QUOTES=[
 ["Soni Seli · winner 2.0","Hearing our game announced as the winner was surreal, and the opportunity to go to Gamescom 2024 was a dream come true."],
 ["Kristina Culaj · jammer 1.0 + 2.0","It’s a place where I’ve learned, met incredible people, created alongside passionate minds, and had a lot of fun in the process… I make sure to plan my calendar so I never miss the next one."],
 ["Justi Hysi · volunteer 2.0","3 unforgettable days (and sleepless nights) full of joy, games, dancing and deep conversations until the early mornings."]];
-const MOMENTS=[["gj3-winners-ceremony","Game Jam 3.0 awards","October 2025"],["team-selfie-gamescom","Gamescom","With the Game Jam 2.0 winners, 2024"],["group-photo-banner","Game Divas","Women in games, Tirana 2025"],["kate-edwards-gamechangers","GameChangers with Kate Edwards","2024"],["meetup-poster-8-aug","Carnival of Souls meetup","Coolab, August 2024"]];
+const MOMENTS=[["panel-american-corner-vlora","GameChangers at the American Corner Vlora","2024"],["game-jam-flag-cheers","Game Jam 3.0","October 2025"],["talk-speaker-laughing","Game Divas","Women in games, Tirana 2025"],["game-screenshot-desert","A game from the Carnival of Souls meetup","Coolab, August 2024"],["duo-with-cosplayers","Gamescom","With the Game Jam 2.0 winners, 2024"]];
 const JOURNEY=[
 [2023,["AGC starts as a grassroots initiative","Game Jam Albania 1.0, theme “Dreams”: 60+ creatives, 9 games"],["gj2-registration-poster","Game Jam Tirana posters","Where it started"]],
-[2024,["Game Jam 2.0 (April), theme “Once Upon a Time”","Playing Narratives meetup (June) and Carnival of Souls gaming meetup (August) at Coolab","Gamescom in Germany with the 2.0 winners (August)","GameChangers with Kate Edwards, with the U.S. Embassy Tirana (September)"],["talk-embassy-audience","GameChangers with Kate Edwards","Tirana, 2024"]],
-[2025,["Game Divas: empowering women in the gaming industry (June)","Game Jam 3.0 (October): 150+ jammers, 27 games, part of EU Code Week"],["gj3-organizers-red-shirts","The Game Jam 3.0 crew","October 2025"]],
+[2024,["Game Jam 2.0 (April), theme “Once Upon a Time”","Playing Narratives meetup (June) and Carnival of Souls gaming meetup (August) at Coolab","Gamescom in Germany with the 2.0 winners (August)","GameChangers with Kate Edwards, with the U.S. Embassy Tirana (September)"],["pubg-booth-playing","Gamescom","Germany, 2024"]],
+[2025,["Game Divas: empowering women in the gaming industry (June)","Game Jam 3.0 (October): 150+ jammers, 27 games, part of EU Code Week"],["talk-speaker-banner","Game Divas","Tirana, June 2025"]],
 [2026,["Community that Matters by One with ONE and Coolab: Community Spotlight Podcast, AGC Talks","GameON: From Players to Creators opens registration (December)"],["coolab-workshop-group","Community night at Coolab","2025"]]];
 const AREAS=[["skill","Build skills and knowledge","We create opportunities for people to learn game design, development, and how the games industry works."],["link","Connect creators and studios","We connect Albanian indie developers and studios with one another and with regional and international networks, opening paths to collaboration and global markets."],["star","Raise awareness and support","We help institutions understand the potential of games, the people building them in Albania, and how they can contribute to the industry’s development."]];
 
@@ -980,7 +998,7 @@ const STEPS=[22,40,72,130];
 function frameAt(img,c,w){const box=img.parentElement;const ar=box.clientWidth/box.clientHeight||4/3;const h=Math.max(4,Math.round(w/ar));c.width=w;c.height=h;const g=c.getContext("2d");const iw=img.naturalWidth,ih=img.naturalHeight;let sw=iw,sh=iw/ar;if(sh>ih){sh=ih;sw=ih*ar}g.drawImage(img,(iw-sw)/2,(ih-sh)/2,sw,sh,0,0,w,h);return g}
 const pio=("IntersectionObserver" in window)?new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;pio.unobserve(en.target);const img=en.target,c=img.nextElementSibling;if(!c||c.tagName!=="CANVAS")return;let k=1;const step=()=>{if(k<STEPS.length){frameAt(img,c,STEPS[k++]);setTimeout(step,55)}else{c.classList.add("gone");setTimeout(()=>c.remove(),220)}};setTimeout(step,60)}),{threshold:.3}):null;
 const DP=[[17,26,58],[18,75,216],[0,221,235],[238,242,255]],BAY=[[0,8,2,10],[12,4,14,6],[3,11,1,9],[15,7,13,5]];
-function cobalt(img){const box=img.parentElement;const w=Math.max(90,Math.min(340,Math.round(box.clientWidth/2.4)));try{const c=document.createElement("canvas");c.setAttribute("aria-hidden","true");const g=frameAt(img,c,w);const d=g.getImageData(0,0,c.width,c.height),a=d.data;
+function cobalt(img){const box=img.parentElement;const w=Math.max(160,Math.min(720,Math.round(box.clientWidth/1.15)));try{const c=document.createElement("canvas");c.setAttribute("aria-hidden","true");const g=frameAt(img,c,w);const d=g.getImageData(0,0,c.width,c.height),a=d.data;
 for(let y=0;y<c.height;y++)for(let x=0;x<c.width;x++){const i=(y*c.width+x)*4;let L=(a[i]*.3+a[i+1]*.59+a[i+2]*.11)/255;L=Math.min(1,Math.max(0,L*1.12-.04+(BAY[y%4][x%4]/16-.5)*.22));const q=DP[Math.min(3,Math.floor(L*4))];a[i]=q[0];a[i+1]=q[1];a[i+2]=q[2]}
 g.putImageData(d,0,0);img.after(c);box.addEventListener("click",()=>box.parentElement.classList.toggle("open"))}catch(e){}}
 function prep(img){if(img.dataset.done)return;img.dataset.done=1;if(img.dataset.mode==="dt"){cobalt(img);return}if(reduce||!pio)return;try{const c=document.createElement("canvas");c.setAttribute("aria-hidden","true");frameAt(img,c,STEPS[0]);img.after(c);pio.observe(img)}catch(e){}}
@@ -1150,7 +1168,7 @@ toast("Achievement unlocked","Joined the Albanian Gaming Community. +50 XP");rai
 $("#seepx").addEventListener("click",()=>{$("#qilim-sec").scrollIntoView({behavior:reduce?"auto":"smooth"});setTimeout(()=>Q.flash(idx),reduce?0:600)})});
 /* ===== GameON page ===== */
 /* Fill these in once the Embassy and the American Corners confirm them. Empty = "to be announced". */
-const GON={opens:"",openLabel:"14 December 2026",deadline:"",results:"",days:{"Tirana":"","Vlorë":"","Kukës":""}};
+const GON={when:{discovery:"January 2027",build:"End of April 2027",demo:"End of April 2027"},opens:"",openLabel:"14 December 2026",deadline:"",results:"",days:{"Tirana":"","Vlorë":"","Kukës":""}};
 {
 const gq=s=>document.querySelector("#gon "+s),gqa=s=>[...document.querySelectorAll("#gon "+s)];
 const TBA="date to be announced";
@@ -1159,17 +1177,15 @@ gqa("[data-g]").forEach(w=>{const g=w.dataset.g,t=w.dataset.t;if(!w.dataset.o)re
 w.insertAdjacentHTML("afterbegin",w.dataset.o.split("|").map((o,i)=>`<label class="gopt"><input type="${t}" name="${g}" value="${o.replace(/"/g,"&quot;")}"${i===0&&t==="radio"?"":""}><span>${o}</span></label>`).join(""))});
 /* cities and Discovery Day choices */
 const cities=[["Tirana","Tirana"],["Vlorë","Vlora"],["Kukës","Kukës"]];
-const STG=[["December 2026","Discovery Days","A free intro event: how games are made, the roles in a team and a first look at Unity.",1],
-["January 2027","Creator Lab","Four weeks, hybrid, for ~40 selected participants: Unity, art, game business and pitching.",2],
-["February–March 2027","GameON Challenge","Teams of 3–5 build a playable game on “Build a Game Inspired by Your World”, with mentors.",3],
-["April 2027","Build Day","A full day of final work, playtesting and mentoring in each city.",4]];
+const STG=[[GON.when.discovery,"Discovery Days","A free intro event in each city: how games are made, the roles in a team and a first look at Unity.",1],
+["February 2027","Creator Lab","Online bootcamp for up to 100 participants in each city: Unity, art, game business and pitching.",2],
+["March–April 2027","Creator Track","40 participants selected from all three cities build a playable game in teams, with mentors.",3],
+[GON.when.build,"Build Day","A full day of final work, playtesting and mentoring in each city.",4]];
 const lv=n=>`<span class="lv">${Array.from({length:n},(_,i)=>`<i style="height:${(i+1)*8}px"></i>`).join("")}</span>`;
 gq("#groute").innerHTML=`<div class="h" aria-hidden="true"></div>`+STG.map(x=>`<div class="h">${lv(x[3])}<span class="when">${x[0]}</span><b>${x[1]}</b><p>${x[2]}</p></div>`).join("")
-+`<div class="demo">${lv(5)}<span class="when">April 2027 · Tirana</span><b>Combined Demo Day</b><p>Teams from Tirana, Vlora and Kukës pitch their games together, with jury feedback and awards.</p></div>`
-+cities.map(([c,ac])=>`<div class="city"><b>${c}</b><small>American Corner ${ac}</small></div>`+[GON.days[c]||"Date TBA","Local group","Local teams",`In ${c}`].map((t,i)=>`<div class="cell${i===0?" first":""}"><i></i><span>${t}</span></div>`).join("")).join("");
++`<div class="demo">${lv(5)}<span class="when">${GON.when.demo} · Tirana</span><b>Combined Demo Day</b><p>Teams from Tirana, Vlora and Kukës pitch their games together, with jury feedback and awards.</p></div>`
++cities.map(([c,ac])=>`<div class="city"><b>${c}</b><small>American Corner ${ac}</small></div>`+[GON.days[c]||"Date TBA","100 places","Selected teams",`In ${c}`].map((t,i)=>`<div class="cell${i===0?" first":""}"><i></i><span>${t}</span></div>`).join("")).join("");
 window.gonTop=()=>{const el=gq("#gcart");if(el&&!el.innerHTML){el.innerHTML=cartHTML("gameon",P.gameon,"div");gq("#gbadge").innerHTML=badge(P.gameon.status)}};
-/* partner logos: drop the files into assets/partners/ and they appear */
-[["logo-embassy","assets/partners/us-embassy-tirana","U.S. Embassy Tirana"],["logo-spaces","assets/partners/american-spaces","American Spaces"]].forEach(([id,base,alt])=>{const tryExt=([e,...rest])=>{if(!e){gq("#"+id).hidden=true;return}const im=new Image();im.onload=()=>{gq("#"+id).innerHTML="";im.alt=alt;gq("#"+id).appendChild(im)};im.onerror=()=>tryExt(rest);im.src=`${base}.${e}`};tryExt(["svg","png"])});
 const dayW=gq('[data-g="day"]');
 function dayOpts(){const cr=true;const cur=val("day");
 dayW.innerHTML=cities.map(([c])=>`<label class="gopt"><input type="radio" name="day" value="${c}"${cur===c?" checked":""}><span>${c} · ${GON.days[c]||TBA}</span></label>`).join("")+(cr?`<label class="gopt"><input type="radio" name="day" value="none"${cur==="none"?" checked":""}><span>I can’t attend any of these dates</span></label>`:"")}
@@ -1181,7 +1197,12 @@ gqa("[data-gto]").forEach(b=>b.addEventListener("click",()=>document.getElementB
 const F=gq("#gf"),NAMES={about:"About you",creator:"Your profile",commit:"Commitment",guardian:"Guardian",consent:"Consents"};
 function val(n){const c=F.querySelector(`input[name="${n}"]:checked`);return c?c.value:""}
 function vals(n){return [...F.querySelectorAll(`input[name="${n}"]:checked`)].map(c=>c.value)}
-const $v=id=>gq("#"+id).value.trim();
+const $v=id=>id==="g-dob"?dob():gq("#"+id).value.trim();
+const MON=["January","February","March","April","May","June","July","August","September","October","November","December"],YNOW=new Date().getFullYear();
+gq("#g-dd").insertAdjacentHTML("beforeend",Array.from({length:31},(_,i)=>`<option>${i+1}</option>`).join(""));
+gq("#g-dm").insertAdjacentHTML("beforeend",MON.map((m,i)=>`<option value="${i+1}">${m}</option>`).join(""));
+gq("#g-dy").insertAdjacentHTML("beforeend",Array.from({length:YNOW-1939},(_,i)=>`<option>${YNOW-i}</option>`).join(""));
+function dob(){const d=gq("#g-dd").value,m=gq("#g-dm").value,y=gq("#g-dy").value;if(!d||!m||!y)return"";const dt=new Date(Date.UTC(+y,+m-1,+d));if(dt.getUTCMonth()!==+m-1)return"bad";return`${y}-${String(m).padStart(2,"0")}-${String(d).padStart(2,"0")}`}
 function age(d){if(!d)return NaN;const b=new Date(d+"T00:00:00"),n=new Date();let a=n.getFullYear()-b.getFullYear();if(n.getMonth()<b.getMonth()||(n.getMonth()===b.getMonth()&&n.getDate()<b.getDate()))a--;return a}
 const minor=()=>{const a=age($v("g-dob"));return a>=15&&a<18};
 function seq(){return["about","creator","commit",...(minor()?["guardian"]:[]),"consent"]}
@@ -1191,22 +1212,20 @@ gqa("#gf fieldset").forEach(f=>f.classList.toggle("on",f.dataset.s===name));
 gq("#gprog").innerHTML=s.map((_,i)=>`<li class="${i<at?"done":i===at?"cur":""}"></li>`).join("");
 gq("#gsn").textContent=NAMES[name];gq("#gsc").textContent=`Step ${at+1} of ${s.length}`;
 gq("#g-back").hidden=at===0;gq("#g-next").textContent=at===s.length-1?"Submit application":"Continue";
-if(name==="about")dayOpts()}
+}
 const words=t=>(t.trim().match(/\S+/g)||[]).length;
-gq("#g-why").addEventListener("input",e=>{const n=words(e.target.value),c=gq("#g-why-c");c.textContent=`${n} / 150 words`;c.classList.toggle("over",n>150)});
-F.addEventListener("change",e=>{if(e.target.name==="team")gq("#g-mates-w").hidden=val("team")!=="Yes";
+F.addEventListener("change",e=>{if(/^g-d[dmy]$/.test(e.target.id)){const er=gq('[data-e="g-dob"]');if(er)er.textContent=""}
 const k=e.target.name||e.target.id;const er=gq(`[data-e="${k}"]`);if(er)er.textContent=""});
 F.addEventListener("input",e=>{const er=gq(`[data-e="${e.target.id}"]`);if(er)er.textContent=""});
 function err(k,m){const e=gq(`[data-e="${k}"]`);if(e)e.textContent=m;return[k,m]}
 function check(name){const E=[];const req=(k,ok,m)=>{if(!ok)E.push(err(k,m))};
 if(name==="about"){req("g-name",$v("g-name").length>1,"Enter your full name");req("g-email",/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test($v("g-email")),"Enter a valid email");
 req("g-phone",$v("g-phone").replace(/\D/g,"").length>=9,"Enter a phone number with at least 9 digits");
-const a=age($v("g-dob"));req("g-dob",$v("g-dob"),"Enter your date of birth");if($v("g-dob")&&!(a>=15&&a<=30))E.push(err("g-dob","GameON is for young people aged 15–30"));
-req("g-res",$v("g-res"),"Enter the city where you live");req("corner",val("corner"),"Choose the closest American Corner");req("g-status",$v("g-status"),"Choose your current status");req("day",val("day"),"Choose a Discovery Day")}
+const dv=$v("g-dob");req("g-dob",dv,"Choose your day, month and year of birth");if(dv==="bad")E.push(err("g-dob","That date doesn’t exist. Check the day and month"));
+req("corner",val("corner"),"Choose your city");req("g-status",$v("g-status"),"Choose your current status")}
 if(name==="creator"){req("roles",vals("roles").length,"Pick at least one role");req("exp",val("exp"),"Choose a number from 1 to 5");
 if($v("g-port")&&!/^https?:\/\/\S+\.\S+/.test($v("g-port")))E.push(err("g-port","Enter a full link, starting with https://"));
-const w=words($v("g-why"));req("g-why",w>=10,"Tell us a bit more (at least 10 words)");if(w>150)E.push(err("g-why","Keep it to 150 words or fewer"));
-req("g-idea",words($v("g-idea"))>=5,"Describe your idea in a sentence or two");req("team",val("team"),"Choose one")}
+req("g-why",$v("g-why").length>0,"Tell us why you want to join");req("g-idea",$v("g-idea").length>0,"Describe your idea for the exercise")}
 if(name==="commit"){req("lab",val("lab"),"Choose one");req("chal",val("chal"),"Choose one");req("demo",val("demo"),"Choose one");req("pc",val("pc"),"Choose one");req("en",val("en"),"Choose a number from 1 to 5")}
 if(name==="guardian"){req("g-gname",$v("g-gname").length>1,"Enter your parent or guardian’s name");req("g-gcontact",$v("g-gcontact").length>5,"Enter their phone and email");req("g-gok",gq("#g-gok").checked,"Your parent or guardian needs to agree")}
 if(name==="consent"){req("g-ok",gq("#g-ok").checked,"Tick the box to continue");req("photo",val("photo"),"Choose one");req("heard",vals("heard").length,"Pick at least one")}
@@ -1218,13 +1237,13 @@ F.addEventListener("submit",async e=>{e.preventDefault();gq("#g-send-e").textCon
 if(at<s.length-1){at++;render();gq("#gbox").scrollIntoView({behavior:reduce?"auto":"smooth"});return}
 const cr=true,mi=minor(),low=v=>v.toLowerCase();
 const p={form:"gameon-application",program:"gameon",track:"creator",full_name:$v("g-name"),email:$v("g-email"),phone:$v("g-phone"),date_of_birth:$v("g-dob"),
-gender:val("sex")||undefined,residence_city:$v("g-res"),city:CORNER[val("corner")]||val("corner"),occupation:$v("g-status"),institution:$v("g-inst")||undefined,discovery_day:val("day"),
+gender:val("sex")||undefined,residence_city:val("corner"),city:val("corner"),occupation:$v("g-status"),institution:$v("g-inst")||undefined,discovery_day:val("corner"),
 consent:true,photo_consent:val("photo")==="I agree",updates_optin:gq("#g-news").checked,heard_about:vals("heard"),show_name:false,website:$v("g-hp")};
 if(cr)Object.assign(p,{interests:vals("roles"),experience_level:val("exp"),tools:vals("tools"),jam_experience:$v("g-jam")||undefined,portfolio_url:$v("g-port")||undefined,message:$v("g-why"),game_idea:$v("g-idea"),
-has_team:val("team")==="Yes",teammates:val("team")==="Yes"?$v("g-mates")||undefined:undefined,commit_lab:low(val("lab")),commit_challenge:low(val("chal")),commit_demo:low(val("demo")),computer_access:PC[val("pc")],english_level:val("en")});
+commit_lab:low(val("lab")),commit_challenge:low(val("chal")),commit_demo:low(val("demo")),computer_access:PC[val("pc")],english_level:val("en")});
 if(mi)Object.assign(p,{guardian_name:$v("g-gname"),guardian_contact:$v("g-gcontact"),guardian_agrees:true});
 try{await send(p,gq("#g-next"))}catch(er){gq("#g-send-e").textContent=er.msg;return}
-const day=val("day");
+const day=val("corner");
 gq("#gbox").innerHTML=`<div class="gdone"><svg class="m" viewBox="0 0 120.8 204" aria-hidden="true" style="--gA:#0A3161"><use href="#gon-mark"/></svg><h3>Thanks for applying to GameON!</h3>
 <p>${day==="none"?"":`Details for the ${esc(day)} Discovery Day will reach you by email. `}Everyone starts with the Discovery Day and the online bootcamp. We’ll email you about the next steps, including selection for the hands-on Creator Track.</p>
 ${mi?"<p>Because you’re under 18, we’ll also ask for a parent or guardian consent form, signed before your first activity.</p>":""}

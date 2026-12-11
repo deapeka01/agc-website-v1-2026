@@ -1,0 +1,44 @@
+# Albanian Gaming Community (AGC)
+
+> AGC is Albania’s community for people who play, make and support video games. Founded in 2023 in Tirana, it brings together developers, artists, designers, writers, musicians, students and first-time creators. Website: https://agc.al · Contact: hello@agc.al
+
+AGC runs three programs:
+
+- [GameON: From Players to Creators](https://agc.al/gameon/): a free game development program for ages 15–30 in Albania, with the U.S. Embassy Tirana and the American Corners. Discovery Days: Tirana 9 January 2027, Vlora 16 January 2027, Kukës 22 January 2027. Creator Lab (online, up to 100 places per city) in February 2027. Creator Track (40 participants in total, teams, Unity and mentors) in March–April 2027. Build & Demo Days: Vlora 22 May, Kukës 28 May, Tirana 5 June 2027, with the national showcase in Tirana on 5 June 2027. Applications open 14 December 2026.
+- [Game Jam Albania](https://agc.al/game-jam/): Albania’s biggest game jam, held yearly since 2023. Teams of up to four make a video game in 48 hours around a secret theme, with mentors. Ages 16–35. Game Jam Albania 4.0: 29 January–1 February 2027, Tirana. Past editions: 1.0 (2023, theme “Dreams”, 60+ participants, 9 games), 2.0 (2024, “Once Upon a Time”, 100+ participants, winners went to Gamescom 2024), 3.0 (October 2025, “Only one rule”, 150+ participants, 27 games, part of EU Code Week).
+- [Community that Matters by One](https://agc.al/community/): talks, workshops, podcasts and playtests at Coolab in Tirana, with ONE and Coolab.
+
+## Facts
+
+- Name: Albanian Gaming Community (AGC, AGC Albania)
+- Based in: Tirana, Albania; GameON also runs in Vlora and Kukës
+- Founded: 2023
+- No experience is needed to join AGC events.
+
+## FAQ
+
+### What is the Albanian Gaming Community (AGC)?
+AGC is a community in Albania for people who play, make and support video games. Since 2023 it has brought together developers, artists, designers, writers, musicians, students and first-time creators through Game Jam Albania, the GameON program, workshops, talks and meetups in Tirana.
+
+### Do I need experience to join?
+No. AGC events and programs are open to beginners. Coding is one path, but games also need artists, designers, writers, sound creators and organisers.
+
+### What is GameON: From Players to Creators?
+GameON is a free program for young people aged 15–30 in Albania, run by AGC with the U.S. Embassy Tirana and the American Corners. It starts with Discovery Days in Tirana (9 January 2027), Vlora (16 January) and Kukës (22 January), continues with the Creator Lab in February and the Creator Track in March–April, and ends with a national showcase in Tirana on 5 June 2027. Applications open 14 December 2026.
+
+### When is Game Jam Albania 4.0?
+Game Jam Albania 4.0 takes place 29 January–1 February 2027 in Tirana. Teams of up to four make a video game in 48 hours around a secret theme, with mentors. It is open to ages 16–35.
+
+### Where does AGC meet?
+Most AGC events take place in Tirana, often at Coolab. GameON also runs at the American Corners in Vlora and Kukës.
+
+### How can I get involved or contact AGC?
+Join the community list on agc.al to hear about events first, or write to hello@agc.al.
+
+## Pages
+
+- [Home](https://agc.al/)
+- [About AGC](https://agc.al/about/)
+- [GameON](https://agc.al/gameon/)
+- [Game Jam Albania](https://agc.al/game-jam/)
+- [Community that Matters](https://agc.al/community/)

@@ -604,6 +604,8 @@ background:var(--gI);color:var(--gN);font:17px/1.6 Archivo,"Space Grotesk",syste
 #logo-spaces img{height:clamp(84px,9.5vw,118px);width:auto;max-width:none;max-height:none}
 .gpart .gdisc2{margin:0 auto!important;color:#fff;font-weight:400;font-size:15px;line-height:1.5;text-align:center;max-width:62ch}
 @media(max-width:760px){.gpart .glogos{grid-template-columns:1fr 1fr;justify-items:center}.gpart .gdisc2{grid-column:1/-1;grid-row:2}}
+#gon .gbtn:disabled,#gon .gbtn[disabled]{opacity:.55;cursor:not-allowed;transform:none;box-shadow:none}
+#gon .gsoon{background:#FFF6D6;border:2px solid #F2B705;color:#0A3161;padding:12px 14px;margin-bottom:18px;font-size:15px;line-height:1.45}
 
 
 #quests .wrap{max-width:1380px}
@@ -1226,7 +1228,8 @@ toast("Achievement unlocked","Joined the Albanian Gaming Community. +50 XP");rai
 $("#seepx").addEventListener("click",()=>{$("#qilim-sec").scrollIntoView({behavior:reduce?"auto":"smooth"});setTimeout(()=>Q.flash(idx),reduce?0:600)})});
 /* ===== GameON page ===== */
 /* Fill these in once the Embassy and the American Corners confirm them. Empty = "to be announced". */
-const GON={when:{discovery:"9–22 January 2027",build:"22 May – 5 June 2027",demo:"5 June 2027"},opens:"",openLabel:"14 December 2026",deadline:"",results:"",days:{"Tirana":"Sat 9 January","Vlorë":"Sat 16 January","Kukës":"Fri 22 January"},builds:{"Tirana":"Sat 5 June","Vlorë":"Sat 22 May","Kukës":"Fri 28 May"}};
+const GON={when:{discovery:"9–22 January 2027",build:"22 May – 5 June 2027",demo:"5 June 2027"},opens:"2026-12-14T00:00:00+01:00",openLabel:"14 December 2026",deadline:"",results:"",days:{"Tirana":"Sat 9 January","Vlorë":"Sat 16 January","Kukës":"Fri 22 January"},builds:{"Tirana":"Sat 5 June","Vlorë":"Sat 22 May","Kukës":"Fri 28 May"}};
+const gClosed=()=>!!GON.opens&&Date.now()<Date.parse(GON.opens)&&!/[?&]test=1/.test(location.search);
 {
 const gq=s=>document.querySelector("#gon "+s),gqa=s=>[...document.querySelectorAll("#gon "+s)];
 const TBA="date to be announced";
@@ -1269,7 +1272,7 @@ function render(){const s=seq();if(at>=s.length)at=s.length-1;const name=s[at];
 gqa("#gf fieldset").forEach(f=>f.classList.toggle("on",f.dataset.s===name));
 gq("#gprog").innerHTML=s.map((_,i)=>`<li class="${i<at?"done":i===at?"cur":""}"></li>`).join("");
 gq("#gsn").textContent=NAMES[name];gq("#gsc").textContent=`Step ${at+1} of ${s.length}`;
-gq("#g-back").hidden=at===0;gq("#g-next").textContent=at===s.length-1?"Submit application":"Continue";
+gq("#g-back").hidden=at===0;gq("#g-next").textContent=at===s.length-1?"Submit application":"Continue";if(gClosed()){gq("#g-next").disabled=true;gq("#g-next").textContent="Opens 14 December"}
 }
 const words=t=>(t.trim().match(/\S+/g)||[]).length;
 F.addEventListener("change",e=>{if(/^g-d[dmy]$/.test(e.target.id)){const er=gq('[data-e="g-dob"]');if(er)er.textContent=""}
@@ -1291,7 +1294,7 @@ if(E.length){const f=gq(`#${E[0][0]}`)||gq(`[name="${E[0][0]}"]`);f?.focus({prev
 return!E.length}
 gq("#g-back").addEventListener("click",()=>{at--;render();gq("#gbox").scrollIntoView({behavior:reduce?"auto":"smooth"})});
 const CORNER={"None is close, I can join online or travel":"Online"},PC={"Yes, a laptop":"laptop","Yes, a desktop":"desktop","Only a shared or older computer":"shared","No, I’d need help":"none"};
-F.addEventListener("submit",async e=>{e.preventDefault();gq("#g-send-e").textContent="";const s=seq();if(!check(s[at]))return;
+F.addEventListener("submit",async e=>{e.preventDefault();if(gClosed())return;gq("#g-send-e").textContent="";const s=seq();if(!check(s[at]))return;
 if(at<s.length-1){at++;render();gq("#gbox").scrollIntoView({behavior:reduce?"auto":"smooth"});return}
 const cr=true,mi=minor(),low=v=>v.toLowerCase();
 const p={form:"gameon-application",program:"gameon",track:"creator",full_name:$v("g-name"),email:$v("g-email"),phone:$v("g-phone"),date_of_birth:$v("g-dob"),
@@ -1309,11 +1312,12 @@ ${mi?"<p>Because you’re under 18, we’ll also ask for a parent or guardian co
 gq("#gbox").scrollIntoView({behavior:reduce?"auto":"smooth"});
 if(typeof toast==="function")toast("Level up","Your GameON application is in.")});
 render();
-const lockUntil=GON.opens?Date.parse(GON.opens):0;
-if(lockUntil&&Date.now()<lockUntil){const box=gq("#gbox"),saved=[...box.childNodes];box.classList.add("glocked");
-const tick=()=>{const ms=lockUntil-Date.now();if(ms<=0){box.innerHTML="";saved.forEach(n=>box.appendChild(n));box.classList.remove("glocked");render();return}
-const d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60,sec=Math.floor(ms/1e3)%60;
-box.innerHTML=`<div class="gdone"><svg class="m" viewBox="0 0 120.8 204" aria-hidden="true" style="--gA:#0A3161"><use href="#gon-mark"/></svg><h3>Applications open ${GON.openLabel}</h3><p>The form unlocks here automatically. Come back then, or follow AGC to get a reminder.</p><div class="gcount" aria-label="Time until applications open">${[[d,"days"],[h,"hours"],[m,"min"],[sec,"sec"]].map(([v,l])=>`<span><b>${String(v).padStart(2,"0")}</b>${l}</span>`).join("")}</div></div>`;setTimeout(tick,1000)};tick()}
+{const hb=gq('.ctas [data-gto="g-apply"]'),nb=gq("#g-next"),box=gq("#gbox");
+if(gClosed()){hb.disabled=true;hb.textContent="Applications open 14 Dec";
+const note=document.createElement("div");note.className="gsoon";note.setAttribute("role","status");box.prepend(note);
+const tick=()=>{const ms=Date.parse(GON.opens)-Date.now();if(ms<=0){note.remove();hb.disabled=false;hb.textContent="Apply now";nb.disabled=false;render();return}
+const d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60;
+note.innerHTML=`<b>Applications open ${GON.openLabel}.</b> The form unlocks here automatically in ${d} day${d===1?"":"s"}, ${h} h ${m} min.`;setTimeout(tick,30000)};tick()}}
 }
 
 /* pixel rain + konami */

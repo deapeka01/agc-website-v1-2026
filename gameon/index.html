@@ -1306,7 +1306,7 @@ req("g-phone",$v("g-phone").replace(/\D/g,"").length>=9,"Enter a phone number wi
 const dv=$v("g-dob");req("g-dob",dv,"Choose your day, month and year of birth");if(dv==="bad")E.push(err("g-dob","That date doesn’t exist. Check the day and month"));
 req("corner",val("corner"),"Choose your city");req("g-status",$v("g-status"),"Choose your education or employment status")}
 if(name==="creator"){req("roles",vals("roles").length,"Pick at least one role");req("exp",val("exp"),"Choose a number from 1 to 5");
-if($v("g-port")&&!/^https?:\/\/\S+\.\S+/.test($v("g-port")))E.push(err("g-port","Enter a full link, starting with https://"));
+if($v("g-port")&&!/^(https?:\/\/)?[^\s.]+(\.[^\s.]+)+\S*$/i.test($v("g-port")))E.push(err("g-port","Enter a link, for example itch.io/yourname"));
 req("g-why",$v("g-why").length>0,"Tell us why you want to join");req("g-idea",$v("g-idea").length>0,"Describe your idea for the exercise")}
 if(name==="commit"){req("lab",val("lab"),"Choose one");req("chal",val("chal"),"Choose one");req("demo",val("demo"),"Choose one");req("pc",val("pc"),"Choose one");req("en",val("en"),"Choose a number from 1 to 5")}
 if(name==="guardian"){req("g-gname",$v("g-gname").length>1,"Enter your parent or guardian’s name");req("g-gcontact",$v("g-gcontact").length>5,"Enter their phone and email");req("g-gok",gq("#g-gok").checked,"Your parent or guardian needs to agree")}
@@ -1321,7 +1321,7 @@ const cr=true,mi=minor(),low=v=>v.toLowerCase();
 const p={form:"gameon-application",program:"gameon",track:"creator",full_name:$v("g-name"),email:$v("g-email"),phone:$v("g-phone"),date_of_birth:$v("g-dob"),
 gender:val("sex")||undefined,residence_city:val("corner"),city:val("corner"),occupation:$v("g-status"),institution:$v("g-inst")||undefined,discovery_day:val("corner"),
 consent:true,photo_consent:val("photo")==="I agree",updates_optin:gq("#g-news").checked,heard_about:vals("heard"),show_name:false,website:$v("g-hp")};
-if(cr)Object.assign(p,{interests:vals("roles"),experience_level:val("exp"),tools:vals("tools"),jam_experience:$v("g-jam")||undefined,portfolio_url:$v("g-port")||undefined,message:$v("g-why"),game_idea:$v("g-idea"),
+if(cr)Object.assign(p,{interests:vals("roles"),experience_level:val("exp"),tools:vals("tools"),jam_experience:$v("g-jam")||undefined,portfolio_url:$v("g-port")?(/^https?:\/\//i.test($v("g-port"))?$v("g-port"):"https://"+$v("g-port")):undefined,message:$v("g-why"),game_idea:$v("g-idea"),
 commit_lab:low(val("lab")),commit_challenge:low(val("chal")),commit_demo:low(val("demo")),computer_access:PC[val("pc")],english_level:val("en")});
 if(mi)Object.assign(p,{guardian_name:$v("g-gname"),guardian_contact:$v("g-gcontact"),guardian_agrees:true});
 try{await send(p,gq("#g-next"))}catch(er){gq("#g-send-e").textContent=er.msg;return}
